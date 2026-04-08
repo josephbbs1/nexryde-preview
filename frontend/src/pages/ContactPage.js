@@ -191,7 +191,8 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <p className="text-xs text-gray-500 font-['Chivo'] mb-0.5">Available In</p>
-                        <p className="text-sm text-gray-300 font-['Chivo']">Lagos • Abuja • Port Harcourt</p>
+                        <p className="text-sm text-white font-bold font-['Chivo']">All Cities of Nigeria</p>
+                        <p className="text-xs text-gray-500 font-['Chivo'] mt-0.5">36 States + FCT — Nationwide</p>
                       </div>
                     </div>
                   </div>
