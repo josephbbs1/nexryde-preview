@@ -10,6 +10,20 @@ import SafetyPage from "./pages/SafetyPage";
 import DownloadPage from "./pages/DownloadPage";
 import ContactPage from "./pages/ContactPage";
 
+// Permanently remove the injected badge
+function useBadgeRemover() {
+  useEffect(() => {
+    const remove = () => {
+      const badge = document.getElementById("emergent-badge");
+      if (badge) badge.remove();
+    };
+    remove();
+    const observer = new MutationObserver(remove);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, []);
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
@@ -17,6 +31,7 @@ function ScrollToTop() {
 }
 
 function AppLayout() {
+  useBadgeRemover();
   return (
     <div className="App min-h-screen bg-[#0a0e1a]">
       <ScrollToTop />

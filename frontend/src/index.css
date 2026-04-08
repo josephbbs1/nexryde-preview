@@ -1,5 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;800;900&family=Chivo:wght@300;400;500;700&display=swap');
 
+/* Hide platform badge */
+#emergent-badge,
+a[href*="emergent.sh"],
+a[id*="emergent"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: fixed !important;
+  left: -9999px !important;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
