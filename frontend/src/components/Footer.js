@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, Globe, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 
 const ICON_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/bsbdyixh_nexryde%20icon.jpeg";
 
@@ -29,10 +29,6 @@ export default function Footer() {
               <a href="tel:+2348108899392" data-testid="footer-phone" className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#4ade80] transition-colors">
                 <Phone size={14} className="text-[#4ade80]" />
                 +234 810 889 9392
-              </a>
-              <a href="https://www.admoblordgroup.com" target="_blank" rel="noopener noreferrer" data-testid="footer-website" className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#4ade80] transition-colors">
-                <Globe size={14} className="text-[#4ade80]" />
-                www.admoblordgroup.com
               </a>
             </div>
           </div>

@@ -186,10 +186,6 @@ export default function AboutPage() {
               <a href="mailto:admoblordgroup@gmail.com" data-testid="about-email-link" className="text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
                 admoblordgroup@gmail.com
               </a>
-              <span className="hidden sm:block text-gray-600">|</span>
-              <a href="https://www.admoblordgroup.com" target="_blank" rel="noopener noreferrer" data-testid="about-website-link" className="text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
-                www.admoblordgroup.com
-              </a>
             </div>
             <div className="mt-8">
               <Link
