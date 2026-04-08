@@ -1,0 +1,173 @@
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { CheckCircle, Target, Heart, ArrowRight } from "lucide-react";
+import { RevealSection, SectionLabel, ParticleBackground } from "../components/UIHelpers";
+
+const ABOUT_IMG = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/i2or5ogc_nex.jpg";
+const DRIVER_IMG = "https://images.unsplash.com/photo-1721197909676-6c14edf77e6f?crop=entropy&cs=srgb&fm=jpg&w=800&q=80";
+
+const values = [
+  { icon: Heart, title: "Driver First", desc: "We built NEXRYDE with one goal: to give Nigerian drivers the earnings they deserve. Zero per-trip cuts, ever." },
+  { icon: Target, title: "Fair for Riders", desc: "Competitive, transparent fares. Riders set offers, drivers choose. A marketplace built on fairness." },
+  { icon: CheckCircle, title: "Safety Obsessed", desc: "Every driver is verified. Every trip is tracked. SOS tools are always within reach." },
+];
+
+const team = [
+  { name: "ADMOBLORDGROUP", role: "Technology & Operations", desc: "Building Nigeria's most driver-friendly transport technology platform." },
+];
+
+export default function AboutPage() {
+  return (
+    <div className="bg-[#0a0e1a] pt-20" data-testid="about-page">
+      {/* Hero */}
+      <section className="relative py-24 sm:py-32 neon-grid overflow-hidden">
+        <ParticleBackground />
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#4ade80]/5 blur-[120px] pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+          <RevealSection>
+            <SectionLabel text="About NEXRYDE" />
+            <h1 className="font-['Unbounded'] font-black text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6 max-w-3xl">
+              Built for{" "}
+              <span className="text-[#4ade80]" style={{ textShadow: "0 0 30px rgba(74,222,128,0.6)" }}>
+                Nigeria.
+              </span>
+              <br />Built for You.
+            </h1>
+            <p className="text-gray-300 text-lg font-['Chivo'] leading-relaxed max-w-2xl">
+              NEXRYDE is Nigeria's driver-first ride-hailing platform, designed to empower drivers with full earnings while delivering safe, affordable rides to passengers across the country.
+            </p>
+          </RevealSection>
+        </div>
+      </section>
+
+      {/* Story */}
+      <section className="py-24" data-testid="about-story">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <RevealSection className="lg:col-span-5">
+              <div className="relative">
+                <div className="absolute inset-0 rounded-2xl bg-[#4ade80]/10 blur-2xl" />
+                <img
+                  src={ABOUT_IMG}
+                  alt="NEXRYDE App"
+                  data-testid="about-app-image"
+                  className="relative rounded-2xl w-full object-cover shadow-[0_0_40px_rgba(74,222,128,0.15)] border border-[#4ade80]/10"
+                />
+              </div>
+            </RevealSection>
+            <RevealSection className="lg:col-span-7" delay={0.2}>
+              <SectionLabel text="Our Story" />
+              <h2 className="font-['Unbounded'] font-bold text-2xl sm:text-3xl lg:text-4xl text-white mb-6">
+                Why We Built NEXRYDE
+              </h2>
+              <div className="space-y-4 text-gray-300 font-['Chivo'] leading-relaxed">
+                <p>
+                  Nigerian drivers are the backbone of urban mobility — yet traditional ride-hailing platforms take significant cuts from every single trip. Drivers work long hours only to see a large portion of their earnings deducted as commission.
+                </p>
+                <p>
+                  NEXRYDE was built to change that. We believe drivers deserve to keep what they earn. Our flat subscription model means drivers pay a simple monthly fee and keep{" "}
+                  <strong className="text-[#4ade80]">100% of every fare</strong>.
+                </p>
+                <p>
+                  At the same time, riders get safe, affordable, and reliable transportation with live tracking, verified drivers, and multiple payment options — all built specifically for the Nigerian market.
+                </p>
+              </div>
+            </RevealSection>
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="py-24 bg-[#060a14]" data-testid="about-values">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+          <RevealSection>
+            <div className="text-center mb-16">
+              <SectionLabel text="Our Values" />
+              <h2 className="font-['Unbounded'] font-bold text-2xl sm:text-3xl text-white">
+                What Drives Us
+              </h2>
+            </div>
+          </RevealSection>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {values.map((val, i) => (
+              <RevealSection key={i} delay={i * 0.15}>
+                <div
+                  data-testid={`value-card-${i}`}
+                  className="bg-[#0d1426] border border-white/5 hover:border-[#4ade80]/40 rounded-2xl p-8 transition-all duration-300 text-center"
+                >
+                  <div className="w-14 h-14 rounded-full bg-[#4ade80]/10 flex items-center justify-center mx-auto mb-5 border border-[#4ade80]/20">
+                    <val.icon size={24} className="text-[#4ade80]" />
+                  </div>
+                  <h3 className="font-['Unbounded'] font-bold text-lg text-white mb-3">{val.title}</h3>
+                  <p className="text-sm text-gray-400 font-['Chivo'] leading-relaxed">{val.desc}</p>
+                </div>
+              </RevealSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mission & Vision */}
+      <section className="py-24" data-testid="about-mission">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <RevealSection>
+              <div className="bg-[#0d1426] border border-[#4ade80]/20 rounded-2xl p-8 h-full" data-testid="mission-card">
+                <SectionLabel text="Our Mission" />
+                <h3 className="font-['Unbounded'] font-bold text-xl sm:text-2xl text-white mb-4">
+                  Empowering Nigeria's Drivers
+                </h3>
+                <p className="text-gray-400 font-['Chivo'] leading-relaxed">
+                  To create Nigeria's most fair and driver-friendly ride-hailing platform — where drivers keep 100% of their earnings and riders enjoy safe, reliable, affordable transportation in every major city.
+                </p>
+              </div>
+            </RevealSection>
+            <RevealSection delay={0.15}>
+              <div className="bg-[#0d1426] border border-[#3b82f6]/20 rounded-2xl p-8 h-full" data-testid="vision-card">
+                <span className="inline-block text-xs tracking-[0.25em] uppercase font-bold text-[#3b82f6] mb-3 font-['Chivo']">Our Vision</span>
+                <h3 className="font-['Unbounded'] font-bold text-xl sm:text-2xl text-white mb-4">
+                  Nigeria's #1 Ride Platform
+                </h3>
+                <p className="text-gray-400 font-['Chivo'] leading-relaxed">
+                  To expand across every major Nigerian city and become the nation's most trusted, most used, and most loved ride-hailing platform — built by Nigerians, for Nigerians.
+                </p>
+              </div>
+            </RevealSection>
+          </div>
+        </div>
+      </section>
+
+      {/* Developer */}
+      <section className="py-24 bg-[#060a14]" data-testid="about-developer">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-center">
+          <RevealSection>
+            <SectionLabel text="Developed By" />
+            <h2 className="font-['Unbounded'] font-bold text-2xl sm:text-3xl text-white mb-4">ADMOBLORDGROUP</h2>
+            <p className="text-gray-400 font-['Chivo'] max-w-xl mx-auto mb-8 leading-relaxed">
+              A Nigerian technology company dedicated to building impactful digital products for the African market.
+              NEXRYDE is our flagship mobility platform.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a href="mailto:admoblordgroup@gmail.com" data-testid="about-email-link" className="text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
+                admoblordgroup@gmail.com
+              </a>
+              <span className="hidden sm:block text-gray-600">|</span>
+              <a href="https://www.admoblordgroup.com" target="_blank" rel="noopener noreferrer" data-testid="about-website-link" className="text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
+                www.admoblordgroup.com
+              </a>
+            </div>
+            <div className="mt-8">
+              <Link
+                to="/contact"
+                data-testid="about-contact-cta"
+                className="inline-flex items-center gap-2 bg-[#4ade80] hover:bg-[#22c55e] text-[#0a0e1a] font-black font-['Unbounded'] text-xs py-3 px-7 rounded-full transition-all duration-300 hover:shadow-[0_0_25px_rgba(74,222,128,0.4)]"
+              >
+                Get in Touch <ArrowRight size={14} />
+              </Link>
+            </div>
+          </RevealSection>
+        </div>
+      </section>
+    </div>
+  );
+}
