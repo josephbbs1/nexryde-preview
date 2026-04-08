@@ -78,10 +78,13 @@ export default function Footer() {
               </div>
             </a>
             <div className="mt-4">
-              <p className="text-xs text-[#4ade80] font-['Unbounded'] tracking-widest uppercase mb-2">Now Available In</p>
-              {["Lagos", "Abuja", "Port Harcourt"].map(city => (
-                <p key={city} className="flex items-center gap-2 text-sm text-gray-400 font-['Chivo'] mb-1">
-                  <MapPin size={12} className="text-[#4ade80]" /> {city}
+              <p className="text-xs text-[#4ade80] font-['Unbounded'] tracking-widest uppercase mb-2">Available Nationwide</p>
+              <p className="text-sm text-gray-400 font-['Chivo'] mb-1">
+                Every city across all 36 states + FCT
+              </p>
+              {["Lagos", "Abuja", "Port Harcourt", "Kano", "+ more"].map(city => (
+                <p key={city} className="flex items-center gap-2 text-xs text-gray-500 font-['Chivo'] mb-0.5">
+                  <MapPin size={10} className="text-[#4ade80]" /> {city}
                 </p>
               ))}
             </div>

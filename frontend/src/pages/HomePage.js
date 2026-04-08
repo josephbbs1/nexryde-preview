@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import {
   MapPin, Shield, Zap, Star, Users, TrendingUp, Clock,
   CheckCircle, ArrowRight, Phone, MessageCircle, CreditCard,
-  Navigation, Award, Activity
+  Navigation, Award, Activity, Mic, Brain, Globe
 } from "lucide-react";
 import { ParticleBackground, RevealSection, SectionLabel } from "../components/UIHelpers";
 
@@ -25,6 +25,7 @@ const riderFeatures = [
   { icon: MessageCircle, title: "In-App Chat & Call", desc: "Communicate directly with your driver without sharing personal numbers." },
   { icon: Users, title: "Book for Others", desc: "Book rides for family and loved ones with ease." },
   { icon: Star, title: "Set Your Fare", desc: "Set your preferred fare and receive offers from nearby drivers." },
+  { icon: Mic, title: "Voice Booking", desc: "Simply speak to book your ride hands-free. Nigeria's first AI-powered voice booking — Coming Soon.", comingSoon: true },
 ];
 
 const driverFeatures = [
@@ -40,7 +41,7 @@ const stats = [
   { value: "0%", label: "Commission", sub: "Per trip" },
   { value: "100%", label: "Driver Earnings", sub: "Kept by you" },
   { value: "48hr", label: "Free Trial", sub: "For new drivers" },
-  { value: "3", label: "Cities", sub: "& expanding" },
+  { value: "All", label: "Nigeria", sub: "Nationwide" },
 ];
 
 export default function HomePage() {
@@ -66,7 +67,7 @@ export default function HomePage() {
                 transition={{ duration: 0.5 }}
               >
                 <span className="inline-block text-xs tracking-[0.25em] uppercase font-bold text-[#4ade80] mb-4 font-['Chivo'] border border-[#4ade80]/30 rounded-full px-4 py-1">
-                  Nigeria's Driver-First App
+                  Nigeria's #1 AI-Advanced Ride App
                 </span>
               </motion.div>
 
@@ -90,7 +91,8 @@ export default function HomePage() {
               >
                 Book affordable rides in seconds or drive and keep{" "}
                 <strong className="text-[#4ade80]">100% of your earnings</strong>.
-                Nigeria's fairest ride-hailing platform — zero per-trip commission.
+                Nigeria's fastest, most reliable ride-hailing platform —{" "}
+                <strong className="text-white">available in every city across Nigeria</strong>. Zero per-trip commission.
               </motion.p>
 
               <motion.div
@@ -120,19 +122,16 @@ export default function HomePage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
-                className="mt-8 flex items-center gap-6 text-sm text-gray-400 font-['Chivo']"
+                className="mt-8 flex items-center gap-3 flex-wrap text-sm text-gray-400 font-['Chivo']"
               >
-                <div className="flex items-center gap-1.5">
-                  <MapPin size={14} className="text-[#4ade80]" />
-                  <span>Lagos</span>
+                <div className="flex items-center gap-1.5 bg-[#4ade80]/10 border border-[#4ade80]/20 rounded-full px-3 py-1">
+                  <Globe size={13} className="text-[#4ade80]" />
+                  <span className="text-[#4ade80] font-bold text-xs">Nationwide Coverage</span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <MapPin size={14} className="text-[#4ade80]" />
-                  <span>Abuja</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <MapPin size={14} className="text-[#4ade80]" />
-                  <span>Port Harcourt</span>
+                <span className="text-gray-600 text-xs">All Cities of Nigeria</span>
+                <div className="flex items-center gap-1 text-xs text-gray-500">
+                  <Brain size={12} className="text-[#3b82f6]" />
+                  <span>AI-Powered</span>
                 </div>
               </motion.div>
             </div>
@@ -193,16 +192,26 @@ export default function HomePage() {
           </RevealSection>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             {riderFeatures.map((feat, i) => (
-              <RevealSection key={i} delay={i * 0.08} className={i === 0 ? "md:col-span-8" : i === 1 ? "md:col-span-4" : "md:col-span-4"}>
+              <RevealSection key={i} delay={i * 0.08} className={i === 0 ? "md:col-span-8" : i === 6 ? "md:col-span-12" : "md:col-span-4"}>
                 <div
                   data-testid={`rider-feature-${i}`}
-                  className="group bg-[#0d1426] border border-white/5 hover:border-[#4ade80]/40 rounded-2xl p-6 transition-all duration-300 h-full cursor-default"
+                  className={`group bg-[#0d1426] border rounded-2xl p-6 transition-all duration-300 h-full cursor-default relative overflow-hidden ${feat.comingSoon ? "border-[#4ade80]/30" : "border-white/5 hover:border-[#4ade80]/40"}`}
                   style={{ transition: "border-color 0.3s, box-shadow 0.3s" }}
                   onMouseEnter={e => e.currentTarget.style.boxShadow = "0 0 30px rgba(74,222,128,0.08)"}
                   onMouseLeave={e => e.currentTarget.style.boxShadow = "none"}
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#4ade80]/10 flex items-center justify-center mb-4">
-                    <feat.icon size={20} className="text-[#4ade80]" />
+                  {feat.comingSoon && (
+                    <div className="absolute inset-0 bg-gradient-to-br from-[#4ade80]/5 to-[#3b82f6]/5 pointer-events-none rounded-2xl" />
+                  )}
+                  <div className="flex items-start justify-between mb-4">
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${feat.comingSoon ? "bg-[#4ade80]/20" : "bg-[#4ade80]/10"}`}>
+                      <feat.icon size={20} className="text-[#4ade80]" />
+                    </div>
+                    {feat.comingSoon && (
+                      <span className="text-[10px] font-black font-['Unbounded'] text-[#0a0e1a] bg-[#4ade80] px-2.5 py-1 rounded-full">
+                        COMING SOON
+                      </span>
+                    )}
                   </div>
                   <h3 className="font-['Unbounded'] font-bold text-base text-white mb-2">{feat.title}</h3>
                   <p className="text-sm text-gray-400 font-['Chivo'] leading-relaxed">{feat.desc}</p>
@@ -305,48 +314,82 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CITY COVERAGE */}
+      {/* NATIONWIDE COVERAGE */}
       <section data-testid="cities-section" className="py-24 bg-[#060a14]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <RevealSection>
-            <div className="text-center mb-12">
-              <SectionLabel text="Available Cities" />
-              <h2 className="font-['Unbounded'] font-bold text-2xl sm:text-3xl text-white mb-3">
-                Now Serving 3 Cities
+            <div className="text-center mb-14">
+              <SectionLabel text="Coverage" />
+              <h2 className="font-['Unbounded'] font-bold text-2xl sm:text-3xl lg:text-4xl text-white mb-4">
+                Available{" "}
+                <span className="text-[#4ade80]" style={{ textShadow: "0 0 20px rgba(74,222,128,0.5)" }}>
+                  Nationwide
+                </span>
               </h2>
-              <p className="text-gray-400 font-['Chivo']">Expanding to more Nigerian cities soon.</p>
+              <p className="text-gray-400 font-['Chivo'] max-w-xl mx-auto text-lg">
+                NEXRYDE is available in <strong className="text-white">every city across Nigeria</strong> — fast, reliable, and always near you.
+              </p>
             </div>
           </RevealSection>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              { name: "Lagos", desc: "Nigeria's commercial capital. Fast, reliable rides across the city.", active: true },
-              { name: "Abuja", desc: "The nation's capital. Premium rides for business and leisure.", active: true },
-              { name: "Port Harcourt", desc: "The Garden City. Connect across Rivers State with NEXRYDE.", active: true },
-            ].map((city, i) => (
-              <RevealSection key={i} delay={i * 0.1}>
-                <div
-                  data-testid={`city-card-${city.name.toLowerCase().replace(/\s+/g, "-")}`}
-                  className="relative group overflow-hidden rounded-2xl border border-white/5 hover:border-[#4ade80]/40 transition-all duration-300"
-                >
-                  <div
-                    className="h-48 bg-cover bg-center"
-                    style={{ backgroundImage: `url(${CITY_IMG})` }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e1a] via-[#0a0e1a]/60 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <div className="flex items-center gap-2 mb-1">
-                      <MapPin size={14} className="text-[#4ade80]" />
-                      <h3 className="font-['Unbounded'] font-bold text-white text-lg">{city.name}</h3>
+
+          {/* Hero Nationwide Card */}
+          <RevealSection>
+            <div
+              data-testid="nationwide-card"
+              className="relative rounded-3xl overflow-hidden mb-8 border border-[#4ade80]/20"
+              style={{ background: "linear-gradient(135deg, #0d1426 0%, #0a0e1a 50%, #0d1426 100%)" }}
+            >
+              <div className="absolute inset-0 neon-grid opacity-50" />
+              <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-[#4ade80]/5 blur-[80px]" />
+              <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-[#3b82f6]/5 blur-[60px]" />
+              <div className="relative z-10 px-8 sm:px-12 py-12 sm:py-16 flex flex-col sm:flex-row items-center justify-between gap-8">
+                <div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#4ade80]/15 border border-[#4ade80]/30 flex items-center justify-center">
+                      <Globe size={24} className="text-[#4ade80]" />
                     </div>
-                    <p className="text-gray-400 text-sm font-['Chivo']">{city.desc}</p>
-                    <span className="inline-block mt-2 text-xs text-[#4ade80] font-bold font-['Chivo'] border border-[#4ade80]/30 rounded-full px-3 py-0.5">
-                      Active
-                    </span>
+                    <span className="text-xs tracking-[0.25em] uppercase font-bold text-[#4ade80] font-['Chivo']">All States & Cities</span>
                   </div>
+                  <h3 className="font-['Unbounded'] font-black text-2xl sm:text-3xl text-white mb-3">
+                    Every Corner of Nigeria
+                  </h3>
+                  <p className="text-gray-400 font-['Chivo'] max-w-lg leading-relaxed">
+                    From Lagos Island to Kano, Enugu to Sokoto — NEXRYDE connects riders with drivers everywhere. One app, the whole nation.
+                  </p>
+                </div>
+                <div className="flex-shrink-0 text-center">
+                  <div className="font-['Unbounded'] font-black text-6xl sm:text-7xl text-[#4ade80] leading-none" style={{ textShadow: "0 0 40px rgba(74,222,128,0.6)" }}>
+                    36
+                  </div>
+                  <div className="text-white font-bold font-['Chivo'] text-sm mt-1">States + FCT</div>
+                  <div className="text-gray-500 text-xs font-['Chivo']">Nationwide</div>
+                </div>
+              </div>
+            </div>
+          </RevealSection>
+
+          {/* Key Cities Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {[
+              "Lagos", "Abuja", "Port Harcourt", "Kano", "Ibadan", "Benin City",
+              "Enugu", "Kaduna", "Onitsha", "Warri", "Owerri", "Abeokuta",
+            ].map((city, i) => (
+              <RevealSection key={i} delay={i * 0.04}>
+                <div
+                  data-testid={`city-badge-${city.toLowerCase().replace(/\s+/g, "-")}`}
+                  className="bg-[#0d1426] border border-white/5 hover:border-[#4ade80]/40 rounded-xl px-3 py-3 text-center transition-all duration-200 group"
+                >
+                  <MapPin size={14} className="text-[#4ade80] mx-auto mb-1.5 group-hover:scale-110 transition-transform" />
+                  <p className="text-xs text-gray-300 font-['Chivo'] font-medium">{city}</p>
                 </div>
               </RevealSection>
             ))}
           </div>
+          <RevealSection delay={0.4}>
+            <p className="text-center text-sm text-gray-500 font-['Chivo'] mt-6">
+              + hundreds more cities & towns across all 36 states
+            </p>
+          </RevealSection>
         </div>
       </section>
 
@@ -364,10 +407,20 @@ export default function HomePage() {
               </span>
               ?
             </h2>
-            <p className="text-gray-300 font-['Chivo'] text-lg mb-8">
-              NEXRYDE is coming to the Google Play Store very soon.
-              Join the waitlist to be the first to know when we launch.
+            <p className="text-gray-300 font-['Chivo'] text-lg mb-6">
+              Nigeria's #1 AI-advanced ride-hailing app is coming to the Google Play Store very soon.
+              Available <strong className="text-white">nationwide</strong> — every city across all 36 states.
             </p>
+            {/* Voice Booking Teaser */}
+            <div className="inline-flex items-center gap-3 bg-[#3b82f6]/10 border border-[#3b82f6]/30 rounded-2xl px-5 py-3 mb-8">
+              <div className="w-8 h-8 rounded-full bg-[#3b82f6]/20 flex items-center justify-center">
+                <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4 text-[#3b82f6]" stroke="currentColor" strokeWidth="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
+              </div>
+              <div className="text-left">
+                <p className="text-[#3b82f6] font-black font-['Unbounded'] text-xs">Voice Booking — Coming Soon</p>
+                <p className="text-gray-400 text-xs font-['Chivo']">Say "Book a ride" and NEXRYDE AI handles the rest</p>
+              </div>
+            </div>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 to="/download"

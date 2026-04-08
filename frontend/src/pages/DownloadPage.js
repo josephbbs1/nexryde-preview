@@ -210,6 +210,7 @@ export default function DownloadPage() {
                   "In-app call & chat with driver",
                   "SOS emergency button",
                   "Book rides for others",
+                  "Voice Booking — Coming Soon (AI-powered)",
                 ],
               },
               {

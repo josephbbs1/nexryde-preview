@@ -69,7 +69,7 @@ export default function AboutPage() {
                   <strong className="text-[#4ade80]">100% of every fare</strong>.
                 </p>
                 <p>
-                  At the same time, riders get safe, affordable, and reliable transportation with live tracking, verified drivers, and multiple payment options — all built specifically for the Nigerian market.
+                  Powered by advanced AI technology, NEXRYDE is available in <strong className="text-white">every city across Nigeria</strong> — all 36 states and the FCT. Riders get safe, affordable, and reliable transportation with live tracking, verified drivers, multiple payment options, and AI-powered voice booking coming soon.
                 </p>
               </div>
             </RevealSection>
@@ -115,10 +115,10 @@ export default function AboutPage() {
               <div className="bg-[#0d1426] border border-[#4ade80]/20 rounded-2xl p-8 h-full" data-testid="mission-card">
                 <SectionLabel text="Our Mission" />
                 <h3 className="font-['Unbounded'] font-bold text-xl sm:text-2xl text-white mb-4">
-                  Empowering Nigeria's Drivers
+                  Empowering Every Nigerian
                 </h3>
                 <p className="text-gray-400 font-['Chivo'] leading-relaxed">
-                  To create Nigeria's most fair and driver-friendly ride-hailing platform — where drivers keep 100% of their earnings and riders enjoy safe, reliable, affordable transportation in every major city.
+                  To build Nigeria's most fair, AI-advanced, and driver-first ride-hailing platform — available in every city across the nation, where drivers keep 100% of their earnings and riders enjoy safe, reliable, affordable transportation everywhere.
                 </p>
               </div>
             </RevealSection>
@@ -126,10 +126,10 @@ export default function AboutPage() {
               <div className="bg-[#0d1426] border border-[#3b82f6]/20 rounded-2xl p-8 h-full" data-testid="vision-card">
                 <span className="inline-block text-xs tracking-[0.25em] uppercase font-bold text-[#3b82f6] mb-3 font-['Chivo']">Our Vision</span>
                 <h3 className="font-['Unbounded'] font-bold text-xl sm:text-2xl text-white mb-4">
-                  Nigeria's #1 Ride Platform
+                  Nigeria's #1 AI-Advanced Ride Platform
                 </h3>
                 <p className="text-gray-400 font-['Chivo'] leading-relaxed">
-                  To expand across every major Nigerian city and become the nation's most trusted, most used, and most loved ride-hailing platform — built by Nigerians, for Nigerians.
+                  To be Nigeria's number one AI-advanced ride-hailing platform — fast, reliable, and available in every city across all 36 states. Voice booking, smart matching, and cutting-edge technology built for every Nigerian.
                 </p>
               </div>
             </RevealSection>
