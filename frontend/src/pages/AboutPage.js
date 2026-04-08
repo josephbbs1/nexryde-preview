@@ -20,23 +20,58 @@ export default function AboutPage() {
   return (
     <div className="bg-[#0a0e1a] pt-20" data-testid="about-page">
       {/* Hero */}
-      <section className="relative py-24 sm:py-32 neon-grid overflow-hidden">
+      <section className="relative pt-32 pb-20 neon-grid overflow-hidden">
         <ParticleBackground />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#4ade80]/5 blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#3b82f6]/5 blur-[100px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <RevealSection>
-            <SectionLabel text="About NEXRYDE" />
-            <h1 className="font-['Unbounded'] font-black text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6 max-w-3xl">
-              Built for{" "}
-              <span className="text-[#4ade80]" style={{ textShadow: "0 0 30px rgba(74,222,128,0.6)" }}>
-                Nigeria.
-              </span>
-              <br />Built for You.
-            </h1>
-            <p className="text-gray-300 text-lg font-['Chivo'] leading-relaxed max-w-2xl">
-              NEXRYDE is Nigeria's driver-first ride-hailing platform, designed to empower drivers with full earnings while delivering safe, affordable rides to passengers across the country.
-            </p>
-          </RevealSection>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left */}
+            <RevealSection className="lg:col-span-6">
+              <SectionLabel text="About NEXRYDE" />
+              <h1 className="font-['Unbounded'] font-black text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6">
+                Built for{" "}
+                <span className="text-[#4ade80]" style={{ textShadow: "0 0 30px rgba(74,222,128,0.6)" }}>
+                  Nigeria.
+                </span>
+                <br />Built for You.
+              </h1>
+              <p className="text-gray-300 text-base sm:text-lg font-['Chivo'] leading-relaxed max-w-xl">
+                Nigeria's driver-first ride-hailing platform — empowering drivers with full earnings while delivering safe, affordable rides to passengers across every city in the country.
+              </p>
+            </RevealSection>
+
+            {/* Right — floating stat badges */}
+            <RevealSection className="lg:col-span-6" delay={0.2}>
+              <div className="relative flex items-center justify-center h-64 lg:h-80">
+                {/* Center glow */}
+                <div className="absolute w-48 h-48 rounded-full bg-[#4ade80]/8 blur-[60px]" />
+                {/* Stat badges */}
+                <div className="relative grid grid-cols-2 gap-4 w-full max-w-sm">
+                  {[
+                    { value: "100%", label: "Driver Earnings", color: "#4ade80" },
+                    { value: "0%", label: "Commission", color: "#4ade80" },
+                    { value: "All", label: "Nigerian Cities", color: "#3b82f6" },
+                    { value: "48hr", label: "Free Trial", color: "#3b82f6" },
+                  ].map((s, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.3 + i * 0.12, duration: 0.5 }}
+                      className="bg-[#0d1426] border rounded-2xl p-5 text-center"
+                      style={{ borderColor: `${s.color}25` }}
+                    >
+                      <div className="font-['Unbounded'] font-black text-3xl mb-1" style={{ color: s.color, textShadow: `0 0 20px ${s.color}50` }}>
+                        {s.value}
+                      </div>
+                      <div className="text-gray-400 text-xs font-['Chivo']">{s.label}</div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </RevealSection>
+          </div>
         </div>
       </section>
 

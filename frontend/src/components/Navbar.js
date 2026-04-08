@@ -38,19 +38,15 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between h-16 sm:h-20">
         {/* Logo */}
-        <Link to="/" data-testid="navbar-logo" className="flex items-center gap-2">
-          {/* Icon — always visible */}
+        <Link to="/" data-testid="navbar-logo" className="flex items-center gap-2.5">
           <img
             src={ICON_URL}
             alt="NEXRYDE Icon"
-            className="h-9 w-9 rounded-xl object-cover"
+            className="h-9 w-9 rounded-xl object-cover flex-shrink-0"
           />
-          {/* Full wordmark — hidden on very small screens */}
-          <img
-            src={LOGO_URL}
-            alt="NEXRYDE"
-            className="hidden sm:block h-8 w-auto object-contain"
-          />
+          <span className="font-['Unbounded'] font-black text-lg tracking-tight hidden sm:block">
+            <span className="text-white">NEX</span><span className="text-[#4ade80]" style={{ textShadow: "0 0 12px rgba(74,222,128,0.7)" }}>RYDE</span>
+          </span>
         </Link>
 
         {/* Desktop Nav */}

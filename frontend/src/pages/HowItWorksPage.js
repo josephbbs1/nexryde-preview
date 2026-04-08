@@ -18,7 +18,7 @@ const riderSteps = [
     step: "02",
     icon: MapPin,
     title: "Set Your Location",
-    desc: "Enter your pickup point and destination. NEXRYDE uses GPS to locate you precisely, anywhere in Lagos, Abuja, or Port Harcourt.",
+    desc: "Enter your pickup point and destination. NEXRYDE uses GPS to locate you precisely, anywhere in Nigeria — nationwide coverage across all 36 states.",
   },
   {
     step: "03",
@@ -93,20 +93,20 @@ export default function HowItWorksPage() {
   return (
     <div className="bg-[#0a0e1a] pt-20" data-testid="how-it-works-page">
       {/* Hero */}
-      <section className="relative py-24 neon-grid overflow-hidden">
+      <section className="relative pt-32 pb-16 neon-grid overflow-hidden">
         <ParticleBackground />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-[#4ade80]/5 blur-[100px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-center">
           <RevealSection>
             <SectionLabel text="How It Works" />
-            <h1 className="font-['Unbounded'] font-black text-4xl sm:text-5xl lg:text-6xl text-white mb-6">
+            <h1 className="font-['Unbounded'] font-black text-4xl sm:text-5xl lg:text-6xl text-white mb-5">
               Simple.{" "}
               <span className="text-[#4ade80]" style={{ textShadow: "0 0 30px rgba(74,222,128,0.6)" }}>
                 Fast.
               </span>
               {" "}Smart.
             </h1>
-            <p className="text-gray-300 font-['Chivo'] text-lg max-w-2xl mx-auto leading-relaxed">
+            <p className="text-gray-300 font-['Chivo'] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
               Whether you're booking a ride or driving to earn, NEXRYDE makes every step effortless.
             </p>
           </RevealSection>

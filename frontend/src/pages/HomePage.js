@@ -157,12 +157,14 @@ export default function HomePage() {
       </section>
 
       {/* STATS STRIP */}
-      <section data-testid="stats-section" className="bg-[#0d1426] border-y border-white/5 py-12">
+      <section data-testid="stats-section" className="relative bg-[#0d1426] border-y border-white/5 py-10">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#4ade80]/3 via-transparent to-[#3b82f6]/3 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat, i) => (
               <RevealSection key={i} delay={i * 0.1}>
-                <div data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, "-")}`} className="text-center">
+                <div data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, "-")}`} className="text-center relative">
+                  {i < 3 && <div className="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 w-px h-8 bg-white/5" />}
                   <div className="font-['Unbounded'] font-black text-3xl sm:text-4xl text-[#4ade80] mb-1" style={{ textShadow: "0 0 20px rgba(74,222,128,0.4)" }}>
                     {stat.value}
                   </div>
@@ -176,16 +178,16 @@ export default function HomePage() {
       </section>
 
       {/* FOR RIDERS */}
-      <section data-testid="riders-section" className="py-24 sm:py-32">
+      <section data-testid="riders-section" className="py-20 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <RevealSection>
-            <div className="text-center mb-16">
+            <div className="text-center mb-12">
               <SectionLabel text="For Riders" />
               <h2 className="font-['Unbounded'] font-bold text-2xl sm:text-3xl lg:text-4xl text-white mb-4">
                 Your Ride, Your Rules
               </h2>
-              <p className="text-gray-400 max-w-xl mx-auto font-['Chivo']">
-                Book affordable, safe rides in minutes. Set your fare and get matched with verified drivers near you.
+              <p className="text-gray-400 max-w-xl mx-auto font-['Chivo'] text-sm sm:text-base">
+                Book affordable, safe rides in minutes. Set your fare and get matched with verified drivers near you — anywhere in Nigeria.
               </p>
             </div>
           </RevealSection>
@@ -253,7 +255,7 @@ export default function HomePage() {
       </section>
 
       {/* FOR DRIVERS */}
-      <section data-testid="drivers-section" className="py-24 sm:py-32 bg-[#0a0e1a]">
+      <section data-testid="drivers-section" className="py-20 sm:py-28 bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
             <RevealSection className="lg:col-span-6">

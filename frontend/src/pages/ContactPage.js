@@ -33,19 +33,19 @@ export default function ContactPage() {
   return (
     <div className="bg-[#0a0e1a] pt-20" data-testid="contact-page">
       {/* Hero */}
-      <section className="relative py-24 neon-grid overflow-hidden">
+      <section className="relative pt-32 pb-16 neon-grid overflow-hidden">
         <ParticleBackground />
         <div className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full bg-[#4ade80]/5 blur-[120px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-center">
           <RevealSection>
             <SectionLabel text="Contact Us" />
-            <h1 className="font-['Unbounded'] font-black text-4xl sm:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+            <h1 className="font-['Unbounded'] font-black text-4xl sm:text-5xl lg:text-6xl text-white mb-5 leading-tight">
               Let's{" "}
               <span className="text-[#4ade80]" style={{ textShadow: "0 0 30px rgba(74,222,128,0.6)" }}>
                 Talk
               </span>
             </h1>
-            <p className="text-gray-300 font-['Chivo'] text-lg max-w-xl mx-auto leading-relaxed">
+            <p className="text-gray-300 font-['Chivo'] text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
               Have a question, feedback, or partnership idea? We'd love to hear from you.
             </p>
           </RevealSection>

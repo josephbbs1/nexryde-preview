@@ -70,19 +70,19 @@ export default function SafetyPage() {
   return (
     <div className="bg-[#0a0e1a] pt-20" data-testid="safety-page">
       {/* Hero */}
-      <section className="relative py-24 sm:py-32 overflow-hidden neon-grid">
+      <section className="relative pt-32 pb-16 overflow-hidden neon-grid">
         <ParticleBackground />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#3b82f6]/5 blur-[120px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-center">
           <RevealSection>
             <SectionLabel text="Safety First" />
-            <h1 className="font-['Unbounded'] font-black text-4xl sm:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+            <h1 className="font-['Unbounded'] font-black text-4xl sm:text-5xl lg:text-6xl text-white mb-5 leading-tight">
               Your Safety Is{" "}
               <span className="text-[#3b82f6]" style={{ textShadow: "0 0 30px rgba(59,130,246,0.6)" }}>
                 Our Priority
               </span>
             </h1>
-            <p className="text-gray-300 font-['Chivo'] text-lg max-w-2xl mx-auto leading-relaxed">
+            <p className="text-gray-300 font-['Chivo'] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
               NEXRYDE is built with safety at its core. Every feature is designed to protect riders and drivers, giving you peace of mind on every trip.
             </p>
           </RevealSection>

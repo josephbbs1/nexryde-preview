@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, Globe, MapPin } from "lucide-react";
 
-const LOGO_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/jmnsa9le_%20NEXRYDE.png";
 const ICON_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/bsbdyixh_nexryde%20icon.jpeg";
 
 export default function Footer() {
@@ -13,9 +12,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
           {/* Brand Column */}
           <div className="md:col-span-4">
-            <div className="flex items-center gap-3 mb-4">
-              <img src={ICON_URL} alt="NEXRYDE Icon" className="h-10 w-10 rounded-xl object-cover" />
-              <img src={LOGO_URL} alt="NEXRYDE" className="h-8 w-auto object-contain" />
+            <div className="flex items-center gap-2.5 mb-4">
+              <img src={ICON_URL} alt="NEXRYDE Icon" className="h-10 w-10 rounded-xl object-cover flex-shrink-0" />
+              <span className="font-['Unbounded'] font-black text-xl tracking-tight">
+                <span className="text-white">NEX</span><span className="text-[#4ade80]" style={{ textShadow: "0 0 12px rgba(74,222,128,0.7)" }}>RYDE</span>
+              </span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-6 font-['Chivo']">
               Nigeria's driver-first ride hailing app. Book affordable rides or drive and keep 100% of your earnings.
