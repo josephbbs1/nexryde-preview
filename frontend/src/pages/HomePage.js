@@ -15,7 +15,7 @@ const APP_SCREENSHOTS = [
   "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/kixbzavj_nex5.jpg",
 ];
 const CITY_IMG = "https://images.unsplash.com/photo-1707011017057-e80acf66ddeb?crop=entropy&cs=srgb&fm=jpg&w=800&q=80";
-const DRIVER_IMG = "https://images.unsplash.com/photo-1721197909676-6c14edf77e6f?crop=entropy&cs=srgb&fm=jpg&w=800&q=80";
+const DRIVER_IMG = "https://images.pexels.com/photos/8425407/pexels-photo-8425407.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940";
 
 const riderFeatures = [
   { icon: Zap, title: "Book in Seconds", desc: "Request a ride instantly. Economy, Comfort, XL, or Premium — all available." },
