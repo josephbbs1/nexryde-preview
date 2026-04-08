@@ -167,13 +167,13 @@ export default function ContactPage() {
                         <p className="text-sm text-gray-300 group-hover:text-white transition-colors font-['Chivo']">admoblordgroup@gmail.com</p>
                       </div>
                     </a>
-                    <a href="tel:+2348108899392" data-testid="contact-phone-link" className="flex items-start gap-4 group">
+                    <a href="tel:+2348089297811" data-testid="contact-phone-link" className="flex items-start gap-4 group">
                       <div className="w-10 h-10 rounded-xl bg-[#4ade80]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#4ade80]/20 transition-colors">
                         <Phone size={18} className="text-[#4ade80]" />
                       </div>
                       <div>
                         <p className="text-xs text-gray-500 font-['Chivo'] mb-0.5">Phone</p>
-                        <p className="text-sm text-gray-300 group-hover:text-white transition-colors font-['Chivo']">+234 810 889 9392</p>
+                        <p className="text-sm text-gray-300 group-hover:text-white transition-colors font-['Chivo']">+234 808 929 7811</p>
                       </div>
                     </a>
                     <div className="flex items-start gap-4">

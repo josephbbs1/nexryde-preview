@@ -42,9 +42,9 @@ export default function Footer() {
                 <Mail size={14} className="text-[#4ade80]" />
                 admoblordgroup@gmail.com
               </a>
-              <a href="tel:+2348108899392" data-testid="footer-phone" className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#4ade80] transition-colors">
+              <a href="tel:+2348089297811" data-testid="footer-phone" className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#4ade80] transition-colors">
                 <Phone size={14} className="text-[#4ade80]" />
-                +234 810 889 9392
+                +234 808 929 7811
               </a>
             </div>
 
