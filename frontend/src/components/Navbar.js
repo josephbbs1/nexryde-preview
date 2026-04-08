@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const LOGO_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/jmnsa9le_%20NEXRYDE.png";
+const ICON_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/bsbdyixh_nexryde%20icon.jpeg";
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -37,11 +38,18 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between h-16 sm:h-20">
         {/* Logo */}
-        <Link to="/" data-testid="navbar-logo" className="flex items-center">
+        <Link to="/" data-testid="navbar-logo" className="flex items-center gap-2">
+          {/* Icon — always visible */}
+          <img
+            src={ICON_URL}
+            alt="NEXRYDE Icon"
+            className="h-9 w-9 rounded-xl object-cover"
+          />
+          {/* Full wordmark — hidden on very small screens */}
           <img
             src={LOGO_URL}
             alt="NEXRYDE"
-            className="h-10 sm:h-12 w-auto object-contain"
+            className="hidden sm:block h-8 w-auto object-contain"
           />
         </Link>
 

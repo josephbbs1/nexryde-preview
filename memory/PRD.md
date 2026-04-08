@@ -13,6 +13,13 @@ App is under Play Store review (Coming Soon). No pricing page.
 
 ## What's Been Implemented (v1.0 — Feb 2026)
 
+### Icon & SEO Update (Feb 2026)
+- Favicon: nexryde icon.jpeg (N logo with green/blue glow) used as browser tab icon and Apple touch icon
+- Page title updated: "NEXRYDE — Ride Smart. Ride Safe."
+- Full SEO meta tags added: description, keywords, Open Graph (Facebook/WhatsApp), Twitter Card
+- Navbar updated: N icon + NEXRYDE wordmark (icon always visible, wordmark hidden on very small screens)
+- Footer updated: N icon + NEXRYDE wordmark side by side
+
 ### Pages
 - `/` — Homepage: Hero, Stats strip, Riders features, App screenshots marquee, Drivers section, City coverage, Download CTA
 - `/about` — About Us: Story, Values, Mission/Vision, Developer info
