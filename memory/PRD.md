@@ -1,0 +1,75 @@
+# NEXRYDE Marketing Website — PRD
+
+## Original Problem Statement
+Build a professional, highly standard marketing website for NEXRYDE — Nigeria's driver-first ride hailing app.
+The site should be strictly English, mobile-optimized, dark navy + neon green theme matching brand screenshots.
+App is under Play Store review (Coming Soon). No pricing page.
+
+## Architecture
+- **Frontend**: React 19 + Tailwind CSS + Framer Motion + React Router
+- **Backend**: FastAPI + MongoDB (pymongo)
+- **Design**: Dark navy #0a0e1a, neon green #4ade80, blue #3b82f6 — Electric & Neon archetype
+- **Fonts**: Unbounded (headings) + Chivo (body) from Google Fonts
+
+## What's Been Implemented (v1.0 — Feb 2026)
+
+### Pages
+- `/` — Homepage: Hero, Stats strip, Riders features, App screenshots marquee, Drivers section, City coverage, Download CTA
+- `/about` — About Us: Story, Values, Mission/Vision, Developer info
+- `/how-it-works` — How It Works: Tab switcher (Riders / Drivers), 6-step timeline each
+- `/safety` — Safety: 8 safety features, SOS highlight, Commitment list
+- `/download` — Download: Waitlist form (POST /api/waitlist), App screenshots grid, Coming Soon Play Store
+- `/contact` — Contact: Full form (POST /api/contact), Contact info, Legal links
+
+### Components
+- `Navbar.js` — Sticky, backdrop blur, mobile hamburger, active link indicator
+- `Footer.js` — Logo, nav links, contact info, legal links (Privacy, Terms, Support)
+- `UIHelpers.js` — ParticleBackground, RevealSection, SectionLabel, NexRydeLogo
+
+### Backend Endpoints
+- `GET /api/` — Health check
+- `POST /api/contact` — Contact form submission → MongoDB
+- `POST /api/waitlist` — Email waitlist → MongoDB
+
+### Brand Assets Used
+- Logo: CDN URL (NEXRYDE.png)
+- App Screenshots: 5 CDN screenshots (nex.jpg – nex5.jpg)
+- Privacy Policy: https://nexryde-backend-993913300770.us-central1.run.app/privacy-policy
+- Terms of Service: https://nexryde-backend-993913300770.us-central1.run.app/terms-of-service
+- Support: https://nexryde-backend-993913300770.us-central1.run.app/support-page
+- Contact: admoblordgroup@gmail.com | +234 810 889 9392
+
+## User Personas
+1. **Nigerian Riders** — Age 18-45, urban, Lagos/Abuja/PH, want safe affordable rides
+2. **Nigerian Drivers** — Want to earn more without per-trip commission deductions
+
+## Core Requirements (Static)
+- Dark navy + neon green brand identity
+- English only
+- Mobile responsive
+- No pricing page
+- "Coming Soon" Play Store CTA (upgrade to live link when app launches)
+- Professional and visually stunning
+
+## Prioritized Backlog
+
+### P0 (Done)
+- [x] Full 6-page marketing website
+- [x] Contact form + waitlist backend
+- [x] App screenshots showcase
+- [x] Mobile-responsive navbar
+
+### P1 (Next)
+- [ ] Live Play Store link (when app launches) — update href in Navbar, Footer, DownloadPage, HomePage
+- [ ] Replace stock images with actual Nigerian driver photos
+- [ ] Add social media links (Facebook, Twitter, Instagram)
+- [ ] Add blog/news section
+- [ ] SEO meta tags (title, description, OG tags)
+
+### P2 (Future)
+- [ ] Switch to async MongoDB (motor) for production performance
+- [ ] Admin dashboard to view contact/waitlist submissions
+- [ ] Email notification when contact form submitted (Resend/SendGrid)
+- [ ] Cookie consent banner (GDPR compliance)
+- [ ] Multi-city expansion announcement section
+- [ ] App deep-link integration when Play Store is live
