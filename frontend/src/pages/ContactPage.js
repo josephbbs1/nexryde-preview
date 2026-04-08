@@ -1,7 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { motion } from "framer-motion";
-import { Mail, Phone, Globe, MapPin, CheckCircle, Send } from "lucide-react";
+import { Mail, Phone, MapPin, CheckCircle, Send } from "lucide-react";
 import { RevealSection, SectionLabel, ParticleBackground } from "../components/UIHelpers";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -174,15 +174,6 @@ export default function ContactPage() {
                       <div>
                         <p className="text-xs text-gray-500 font-['Chivo'] mb-0.5">Phone</p>
                         <p className="text-sm text-gray-300 group-hover:text-white transition-colors font-['Chivo']">+234 810 889 9392</p>
-                      </div>
-                    </a>
-                    <a href="https://www.admoblordgroup.com" target="_blank" rel="noopener noreferrer" data-testid="contact-website-link" className="flex items-start gap-4 group">
-                      <div className="w-10 h-10 rounded-xl bg-[#4ade80]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#4ade80]/20 transition-colors">
-                        <Globe size={18} className="text-[#4ade80]" />
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-500 font-['Chivo'] mb-0.5">Website</p>
-                        <p className="text-sm text-gray-300 group-hover:text-white transition-colors font-['Chivo']">www.admoblordgroup.com</p>
                       </div>
                     </a>
                     <div className="flex items-start gap-4">
