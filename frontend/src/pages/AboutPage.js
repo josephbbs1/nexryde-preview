@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { CheckCircle, Target, Heart, ArrowRight } from "lucide-react";
 import { RevealSection, SectionLabel, ParticleBackground } from "../components/UIHelpers";
 
-const ABOUT_IMG = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/i2or5ogc_nex.jpg";
+const ABOUT_IMG = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/7l80k71g_nex2.jpg";
 const DRIVER_IMG = "https://images.unsplash.com/photo-1721197909676-6c14edf77e6f?crop=entropy&cs=srgb&fm=jpg&w=800&q=80";
 
 const values = [

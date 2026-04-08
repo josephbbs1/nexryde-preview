@@ -9,7 +9,6 @@ import { ParticleBackground, RevealSection, SectionLabel } from "../components/U
 
 const LOGO_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/jmnsa9le_%20NEXRYDE.png";
 const APP_SCREENSHOTS = [
-  "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/i2or5ogc_nex.jpg",
   "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/7l80k71g_nex2.jpg",
   "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/5h5hf1or_nex3.jpg",
   "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/3w8up2k7_nex4.jpg",
@@ -146,7 +145,7 @@ export default function HomePage() {
               >
                 <div className="absolute inset-0 rounded-3xl bg-[#4ade80]/10 blur-3xl" />
                 <img
-                  src={APP_SCREENSHOTS[1]}
+                  src={APP_SCREENSHOTS[0]}
                   alt="NEXRYDE App"
                   data-testid="hero-app-screenshot"
                   className="relative rounded-3xl w-full max-w-sm lg:max-w-md shadow-[0_0_60px_rgba(74,222,128,0.2)]"

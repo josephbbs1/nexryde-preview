@@ -7,7 +7,6 @@ import { RevealSection, SectionLabel, ParticleBackground } from "../components/U
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
 const APP_SCREENSHOTS = [
-  "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/i2or5ogc_nex.jpg",
   "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/7l80k71g_nex2.jpg",
   "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/5h5hf1or_nex3.jpg",
   "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/3w8up2k7_nex4.jpg",
