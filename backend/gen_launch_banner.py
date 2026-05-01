@@ -123,17 +123,22 @@ def fetch_icon(size):
 
 
 # ------------------------------------------------------------------ STEP 3: text helpers
-def load_font(size, bold=False):
-    # Try common system fonts (DejaVu is bundled on most Linux images)
-    candidates = (
-        ["/usr/share/fonts/truetype/dejavu/DejaVu-Sans-Bold.ttf",
-         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
-        if bold else
-        ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
-    )
-    for c in candidates:
-        if Path(c).exists():
-            return ImageFont.truetype(c, size)
+FONT_DIR = Path(__file__).parent / "fonts"
+
+# Unbounded is the NEXRYDE brand display font (Google Fonts)
+FONT_MAP = {
+    "display":      FONT_DIR / "Unbounded-Black.ttf",    # big captions, headlines
+    "display_bold": FONT_DIR / "Unbounded-Bold.ttf",     # medium-weight display
+    "body_bold":    FONT_DIR / "Unbounded-Bold.ttf",     # bold body (same family)
+    "body":         FONT_DIR / "Unbounded-Medium.ttf",   # regular body
+}
+
+
+def load_font(size, weight="display"):
+    """Load a NEXRYDE brand font. Falls back to default only if file missing."""
+    path = FONT_MAP.get(weight)
+    if path and path.exists():
+        return ImageFont.truetype(str(path), size)
     return ImageFont.load_default()
 
 
@@ -183,60 +188,59 @@ def build_portrait():
         gdraw.rectangle((0, 820 - 300 + i, W, 820 - 300 + i + 1), fill=(10, 14, 26, alpha))
     canvas.paste(grad, (0, hero_y), grad)
 
-    # TOP BAR — logo + brand
+    # TOP BAR — wordmark only (matches designer's style — no icon here)
     draw = ImageDraw.Draw(canvas)
-    # icon
-    icon = fetch_icon(84)
-    canvas.paste(icon, (50, 38), icon)
-    # wordmark — manually render NEX (white) RYDE (neon)
-    font_brand = load_font(58, bold=True)
+    font_brand = load_font(72, "display")          # Unbounded Black
     nex_text = "NEX"
     ryde_text = "RYDE"
     nex_w = draw.textlength(nex_text, font=font_brand)
-    draw_text_left(draw, (150, 55), nex_text, font_brand, WHITE)
-    draw_text_left(draw, (150 + nex_w, 55), ryde_text, font_brand, NEON)
+    brand_x = 60
+    brand_y = 46
+    draw_text_left(draw, (brand_x, brand_y), nex_text, font_brand, WHITE)
+    draw_text_left(draw, (brand_x + nex_w, brand_y), ryde_text, font_brand, NEON)
 
     # "NOW LIVE" chip on top right
     chip_text = "NOW LIVE"
-    font_chip = load_font(22, bold=True)
+    font_chip = load_font(26, "display_bold")
     ctw = draw.textlength(chip_text, font=font_chip)
-    chip_box = (W - 50 - ctw - 40, 55, W - 50, 55 + 44)
-    rounded_rect(draw, chip_box, radius=22, fill=NEON)
+    chip_h = 52
+    chip_box = (W - 60 - ctw - 48, 60, W - 60, 60 + chip_h)
+    rounded_rect(draw, chip_box, radius=chip_h // 2, fill=NEON)
     draw_text_center(draw, ((chip_box[0] + chip_box[2]) // 2, (chip_box[1] + chip_box[3]) // 2),
                      chip_text, font_chip, NAVY)
 
     # CAPTION — below hero
     caption_y = hero_y + 820 + 50   # = 1020
-    font_caption_1 = load_font(58, bold=True)
-    font_caption_2 = load_font(38, bold=True)
+    font_caption_1 = load_font(68, "display")       # Unbounded Black
+    font_caption_2 = load_font(44, "display_bold")  # Unbounded Bold
 
     # Line 1: "NEXRYDE is now LIVE"
-    draw_text_center(draw, (W // 2, caption_y), "NEXRYDE is now LIVE", font_caption_1, WHITE)
+    draw_text_center(draw, (W // 2, caption_y), "NEXRYDE IS NOW LIVE", font_caption_1, WHITE)
     # Line 2: "on Google Play Store"
-    draw_text_center(draw, (W // 2, caption_y + 60), "on Google Play Store", font_caption_2, NEON)
+    draw_text_center(draw, (W // 2, caption_y + 74), "on Google Play Store", font_caption_2, NEON)
 
     # CTA sub-caption
-    font_sub = load_font(24)
-    draw_text_center(draw, (W // 2, caption_y + 110),
+    font_sub = load_font(26, "body")
+    draw_text_center(draw, (W // 2, caption_y + 136),
                      "Scan the code below to download now", font_sub, GREY_300)
 
     # QR section
-    qr_size = 400
-    qr_img = make_qr(target_size=qr_size)
+    qr_target = 420
+    qr_img = make_qr(target_size=qr_target)
     qr_size = qr_img.size[0]   # use actual size after generation
     qr_x = (W - qr_size) // 2
-    qr_y = caption_y + 160
+    qr_y = caption_y + 180
     # White card behind QR
-    card_pad = 22
+    card_pad = 24
     rounded_rect(draw,
                  (qr_x - card_pad, qr_y - card_pad, qr_x + qr_size + card_pad, qr_y + qr_size + card_pad),
-                 radius=24, fill=WHITE)
+                 radius=26, fill=WHITE)
     canvas.paste(qr_img, (qr_x, qr_y))
 
-    # Tagline at bottom
-    font_tag = load_font(20, bold=True)
-    tag = "RIDE SMART.  RIDE SAFE.  —  0% COMMISSION.  20 FREE TRIPS."
-    draw_text_center(draw, (W // 2, H - 40), tag, font_tag, NEON_DIM)
+    # Tagline at bottom — use em-dashes and pipes (no bullets)
+    font_tag = load_font(22, "body_bold")
+    tag = "RIDE SMART  |  RIDE SAFE  |  0% COMMISSION  |  20 FREE TRIPS"
+    draw_text_center(draw, (W // 2, H - 42), tag, font_tag, NEON_DIM)
 
     out = OUT_DIR / "nexryde-launch-banner.jpg"
     canvas.convert("RGB").save(out, "JPEG", quality=96, optimize=True, subsampling=0)
@@ -246,80 +250,90 @@ def build_portrait():
     print(f"[portrait] saved {png_out} ({png_out.stat().st_size/1024:.1f} KB)  [{W}x{H}]")
 
 
-# ------------------------------------------------------------------ STEP 5: 1200x630 landscape variant
+# ------------------------------------------------------------------ STEP 5: 1600x900 blog-hero banner
 def build_landscape():
-    W, H = 1200, 630
+    W, H = 1600, 900
     canvas = Image.new("RGB", (W, H), NAVY)
 
-    # Left: hero scene
+    # Left 60% is the hero photo, right 40% is the text panel
+    PHOTO_W = 960
+
+    # Left: hero scene (cover-crop into 960x900)
     scene = Image.open(SCENE_PATH).convert("RGB")
-    hero = cover_resize(scene, (720, H))
+    hero = cover_resize(scene, (PHOTO_W, H))
     canvas.paste(hero, (0, 0))
-    # Gradient fade on right edge of photo -> navy
-    fade = Image.new("RGBA", (200, H), (0, 0, 0, 0))
+    # Soft gradient fade from photo into navy panel (160px wide)
+    fade = Image.new("RGBA", (240, H), (0, 0, 0, 0))
     fd = ImageDraw.Draw(fade)
-    for i in range(200):
-        alpha = int(255 * (i / 200))
+    for i in range(240):
+        alpha = int(255 * (i / 240))
         fd.rectangle((i, 0, i + 1, H), fill=(10, 14, 26, alpha))
-    canvas.paste(fade, (520, 0), fade)
+    canvas.paste(fade, (PHOTO_W - 120, 0), fade)
 
     draw = ImageDraw.Draw(canvas)
 
-    # Right panel content (from x=720)
-    PX = 760
-    icon = fetch_icon(60)
-    canvas.paste(icon, (PX, 55), icon)
-    font_brand = load_font(42, bold=True)
-    nex_w = draw.textlength("NEX", font=font_brand)
-    draw_text_left(draw, (PX + 72, 65), "NEX", font_brand, WHITE)
-    draw_text_left(draw, (PX + 72 + nex_w, 65), "RYDE", font_brand, NEON)
+    # RIGHT PANEL geometry
+    PX = PHOTO_W + 90       # left edge of right-panel content
 
-    # Chip
-    font_chip = load_font(18, bold=True)
+    # 1. Wordmark only (no icon) — matches designer's style
+    font_brand = load_font(72, "display")
+    nex_w = draw.textlength("NEX", font=font_brand)
+    draw_text_left(draw, (PX, 80), "NEX", font_brand, WHITE)
+    draw_text_left(draw, (PX + nex_w, 80), "RYDE", font_brand, NEON)
+
+    # 2. NOW LIVE chip
+    font_chip = load_font(22, "display_bold")
     chip_text = "NOW LIVE ON PLAY STORE"
     ctw = draw.textlength(chip_text, font=font_chip)
-    chip_box = (PX, 150, PX + ctw + 30, 150 + 34)
-    rounded_rect(draw, chip_box, radius=17, fill=NEON)
+    chip_box = (PX, 210, PX + ctw + 40, 210 + 48)
+    rounded_rect(draw, chip_box, radius=24, fill=NEON)
     draw_text_center(draw, ((chip_box[0] + chip_box[2]) // 2, (chip_box[1] + chip_box[3]) // 2),
                      chip_text, font_chip, NAVY)
 
-    # Headline
-    font_headline = load_font(40, bold=True)
-    draw_text_left(draw, (PX, 210), "Download NEXRYDE", font_headline, WHITE)
-    draw_text_left(draw, (PX, 260), "right now.", font_headline, NEON)
+    # 3. Headline
+    font_h1 = load_font(70, "display")
+    draw_text_left(draw, (PX, 290), "NEXRYDE", font_h1, NEON)
+    draw_text_left(draw, (PX, 378), "is now LIVE.", font_h1, WHITE)
 
-    # Sub
-    font_sub = load_font(18)
-    draw_text_left(draw, (PX, 325),
-                   "0% commission • 20 free trips", font_sub, GREY_300)
-    draw_text_left(draw, (PX, 350),
-                   "12 safety features • Nationwide", font_sub, GREY_300)
+    font_h2 = load_font(34, "display_bold")
+    draw_text_left(draw, (PX, 482), "Download it right now.", font_h2, WHITE)
 
-    # QR + card
-    qr_size = 220
-    qr_img = make_qr(target_size=qr_size)
+    # 4. Feature strap — use pipes instead of bullets
+    font_sub = load_font(20, "body_bold")
+    draw_text_left(draw, (PX, 542), "0% COMMISSION  |  20 FREE TRIPS", font_sub, GREY_300)
+
+    # 5. QR card
+    qr_target = 240
+    qr_img = make_qr(target_size=qr_target)
     qr_size = qr_img.size[0]
     qr_x = PX
-    qr_y = 410
-    card_pad = 14
+    qr_y = H - qr_size - 90
+    pad = 18
     rounded_rect(draw,
-                 (qr_x - card_pad, qr_y - card_pad, qr_x + qr_size + card_pad, qr_y + qr_size + card_pad),
-                 radius=14, fill=WHITE)
+                 (qr_x - pad, qr_y - pad, qr_x + qr_size + pad, qr_y + qr_size + pad),
+                 radius=20, fill=WHITE)
     canvas.paste(qr_img, (qr_x, qr_y))
 
-    # "Scan to install"
-    font_scan_title = load_font(18, bold=True)
-    font_scan_sub = load_font(14)
-    draw_text_left(draw, (qr_x + qr_size + 30, qr_y + 30),
-                   "Scan to install", font_scan_title, WHITE)
-    draw_text_left(draw, (qr_x + qr_size + 30, qr_y + 60),
-                   "Point your camera at the code", font_scan_sub, GREY_300)
-    draw_text_left(draw, (qr_x + qr_size + 30, qr_y + 80),
-                   "— opens Play Store instantly.", font_scan_sub, GREY_300)
+    # 6. Scan instruction beside QR
+    font_scan_h = load_font(32, "display_bold")
+    font_scan_s = load_font(20, "body")
+    scan_x = qr_x + qr_size + 48
+    draw_text_left(draw, (scan_x, qr_y + 20), "Scan to install", font_scan_h, WHITE)
+    draw_text_left(draw, (scan_x, qr_y + 72), "Point your camera at", font_scan_s, GREY_300)
+    draw_text_left(draw, (scan_x, qr_y + 100), "the code to open the", font_scan_s, GREY_300)
+    draw_text_left(draw, (scan_x, qr_y + 128), "Play Store instantly.", font_scan_s, GREY_300)
 
-    out = OUT_DIR / "nexryde-launch-banner-wide.jpg"
-    canvas.convert("RGB").save(out, "JPEG", quality=92, optimize=True)
-    print(f"[landscape] saved {out} ({out.stat().st_size/1024:.1f} KB)  [{W}x{H}]")
+    # 7. Bottom tagline
+    font_tag = load_font(18, "body_bold")
+    tag = "RIDE SMART  |  RIDE SAFE  |  NIGERIA'S #1 DRIVER-FIRST RIDE-HAILING APP"
+    draw_text_center(draw, (W // 2, H - 32), tag, font_tag, NEON_DIM)
+
+    out_jpg = OUT_DIR / "nexryde-launch-banner-wide.jpg"
+    out_png = OUT_DIR / "nexryde-launch-banner-wide.png"
+    canvas.convert("RGB").save(out_jpg, "JPEG", quality=96, optimize=True, subsampling=0)
+    canvas.convert("RGB").save(out_png, "PNG", optimize=True)
+    print(f"[blog-hero] saved {out_jpg} ({out_jpg.stat().st_size/1024:.1f} KB)  [{W}x{H}]")
+    print(f"[blog-hero] saved {out_png} ({out_png.stat().st_size/1024:.1f} KB)  [{W}x{H}]")
 
 
 # ------------------------------------------------------------------ utilities
@@ -347,7 +361,7 @@ async def main():
     build_portrait()
     build_landscape()
     print("\nDONE.  Files:")
-    for p in sorted(OUT_DIR.glob("nexryde-launch-banner*.jpg")):
+    for p in sorted(OUT_DIR.glob("nexryde-launch-banner*.jpg")) + sorted(OUT_DIR.glob("nexryde-launch-banner*.png")):
         print(f"  - {p}  ({p.stat().st_size/1024:.1f} KB)")
 
 
