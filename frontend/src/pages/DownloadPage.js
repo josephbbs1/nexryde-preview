@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { useLocation } from "react-router-dom";
+import { useMemo } from "react";
 import { CheckCircle, Smartphone, ArrowRight, Apple, QrCode, Sparkles } from "lucide-react";
 import { RevealSection, SectionLabel, ParticleBackground } from "../components/UIHelpers";
 import { PLAY_STORE_URL, PLAY_STORE_QR } from "../config/appLinks";
@@ -11,8 +13,26 @@ const APP_SCREENSHOTS = [
 ];
 
 export default function DownloadPage() {
+  const { search } = useLocation();
+  const isIos = useMemo(() => new URLSearchParams(search).get("ios") === "1", [search]);
+
   return (
     <div className="bg-[#0a0e1a] pt-20" data-testid="download-page">
+      {isIos && (
+        <div
+          data-testid="ios-banner"
+          className="bg-[#3b82f6]/15 border-y border-[#3b82f6]/40"
+        >
+          <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12 py-3.5 flex items-center justify-center gap-3 text-center">
+            <Apple size={18} className="text-[#3b82f6] flex-shrink-0" />
+            <p className="text-sm text-gray-100 font-['Chivo']">
+              <strong className="text-[#3b82f6]">iOS coming soon.</strong>{" "}
+              NEXRYDE is live on Google Play — we'll ping you the moment the App Store build drops.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Hero */}
       <section className="relative min-h-screen flex items-center justify-center neon-grid overflow-hidden py-24">
         <ParticleBackground />

@@ -1,11 +1,14 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr
 from typing import Optional, Annotated
 from bson import ObjectId
 from pymongo import MongoClient
 from datetime import datetime, timezone
+from urllib.parse import urlencode, urlparse
 import os
+import re
 
 app = FastAPI(title="NEXRYDE API")
 
@@ -74,3 +77,78 @@ async def join_waitlist(form: WaitlistForm):
 @app.get("/api/health")
 async def health():
     return {"status": "healthy"}
+
+
+# ----- Smart App Redirect (ASO deep-link) -----
+PLAY_STORE_BASE = "https://play.google.com/store/apps/details"
+PLAY_STORE_PACKAGE = "com.nexryde.app"
+UTM_KEYS = ("utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content")
+
+
+def _detect_platform(ua: str) -> str:
+    ua = (ua or "").lower()
+    if re.search(r"android", ua):
+        return "android"
+    if re.search(r"iphone|ipad|ipod", ua) or ("mac" in ua and "mobile" in ua):
+        return "ios"
+    return "desktop"
+
+
+def _frontend_origin(request: Request) -> str:
+    """Fall back to the request's own origin so the redirect stays on the same host."""
+    referer = request.headers.get("referer")
+    if referer:
+        p = urlparse(referer)
+        if p.scheme and p.netloc:
+            return f"{p.scheme}://{p.netloc}"
+    host = request.headers.get("host", "")
+    scheme = request.headers.get("x-forwarded-proto", "https")
+    return f"{scheme}://{host}" if host else ""
+
+
+@app.get("/api/app")
+async def smart_app_redirect(request: Request):
+    qp = dict(request.query_params)
+    utms = {k: qp[k] for k in UTM_KEYS if k in qp and qp[k]}
+
+    ua = request.headers.get("user-agent", "")
+    platform = _detect_platform(ua)
+
+    # Log the click
+    try:
+        db.app_clicks.insert_one({
+            "platform": platform,
+            "user_agent": ua[:500],
+            "utms": utms,
+            "referrer": request.headers.get("referer", ""),
+            "ip": request.client.host if request.client else None,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        })
+    except Exception:
+        # Tracking must never block the redirect
+        pass
+
+    if platform == "android":
+        params = {"id": PLAY_STORE_PACKAGE}
+        if utms:
+            # Play Install Referrer picks up utm_* inside the `referrer` query arg
+            params["referrer"] = urlencode(utms)
+        return RedirectResponse(url=f"{PLAY_STORE_BASE}?{urlencode(params)}", status_code=302)
+
+    # iOS and desktop → bounce back to the download page
+    origin = _frontend_origin(request)
+    ios_flag = "ios=1" if platform == "ios" else "desktop=1"
+    extras = urlencode(utms)
+    tail = f"?{ios_flag}" + (f"&{extras}" if extras else "")
+    target = f"{origin}/download{tail}" if origin else f"/download{tail}"
+    return RedirectResponse(url=target, status_code=302)
+
+
+@app.get("/api/app/stats")
+async def app_click_stats():
+    """Lightweight public counter — total installs triggered via the smart link."""
+    total = db.app_clicks.count_documents({})
+    android = db.app_clicks.count_documents({"platform": "android"})
+    ios = db.app_clicks.count_documents({"platform": "ios"})
+    desktop = db.app_clicks.count_documents({"platform": "desktop"})
+    return {"total": total, "android": android, "ios": ios, "desktop": desktop}

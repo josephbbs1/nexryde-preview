@@ -9,6 +9,7 @@ import HowItWorksPage from "./pages/HowItWorksPage";
 import SafetyPage from "./pages/SafetyPage";
 import DownloadPage from "./pages/DownloadPage";
 import ContactPage from "./pages/ContactPage";
+import SmartAppRedirect from "./pages/SmartAppRedirect";
 
 // Permanently remove the injected badge
 function useBadgeRemover() {
@@ -32,10 +33,13 @@ function ScrollToTop() {
 
 function AppLayout() {
   useBadgeRemover();
+  const { pathname } = useLocation();
+  const isSplash = pathname === "/app";
+
   return (
     <div className="App min-h-screen bg-[#0a0e1a]">
       <ScrollToTop />
-      <Navbar />
+      {!isSplash && <Navbar />}
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -44,9 +48,10 @@ function AppLayout() {
           <Route path="/safety" element={<SafetyPage />} />
           <Route path="/download" element={<DownloadPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/app" element={<SmartAppRedirect />} />
         </Routes>
       </main>
-      <Footer />
+      {!isSplash && <Footer />}
     </div>
   );
 }
