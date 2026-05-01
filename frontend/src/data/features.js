@@ -122,7 +122,7 @@ export const TIERS = [
     icon: Sparkles,
     desc: "Small touches that make daily rides effortless.",
     features: [
-      { icon: Home, title: "Gate Code Entry", desc: "Store gate codes for gated communities — shared with your driver." },
+      { icon: Home, title: "Estate Gate Codes", desc: "Save your estate gate code once. When a driver arrives, the code appears in their app so they can show it to security — no calls or explanations needed." },
       { icon: Mic, title: "Voice Booking", desc: "Book rides hands-free using natural voice commands." },
       { icon: Smile, title: "Mood-Based Rides", desc: "Pick ride type based on your mood — party, chill, or work." },
       { icon: Accessibility, title: "Disability Mode", desc: "Accessible interface and ride options for riders with disabilities." },
