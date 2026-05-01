@@ -161,6 +161,14 @@ def rounded_rect(draw, box, radius, fill=None, outline=None, width=0):
 
 # ------------------------------------------------------------------ STEP 4: build 1080x1350 portrait banner
 def build_portrait():
+    """
+    LAYOUT PLAN (1080 x 1350, nothing overlaps):
+        0-110     Top bar   : wordmark + NOW LIVE chip
+        130-770   Hero photo: 640px tall (driver + rider scene)
+        790-980   Caption   : headline + sub-headline + scan hint
+        1000-1260 QR card   : 240px QR + 18px white padding on each side
+        1290-1340 Tagline   : RIDE SMART | RIDE SAFE | 0% COMMISSION | 20 FREE TRIPS
+    """
     W, H = 1080, 1350
     canvas = Image.new("RGB", (W, H), NAVY)
 
@@ -171,76 +179,75 @@ def build_portrait():
     glow = glow.filter(ImageFilter.GaussianBlur(radius=100))
     canvas.paste(glow, (0, 0))
 
-    # Load hero scene
+    # HERO PHOTO
+    HERO_Y = 130
+    HERO_H = 640
     scene = Image.open(SCENE_PATH).convert("RGB")
-    # Crop/cover to 1080x820 (upper 60%)
-    scene = cover_resize(scene, (W, 820))
-    # Round top corners after 50px from top (padding)
-    hero_y = 150
+    scene = cover_resize(scene, (W, HERO_H))
     hero = rounded_image(scene, radius=28)
-    canvas.paste(hero, (0, hero_y))
+    canvas.paste(hero, (0, HERO_Y))
 
-    # Dark gradient overlay at bottom of hero for text legibility
-    grad = Image.new("RGBA", (W, 820), (0, 0, 0, 0))
+    # Subtle bottom gradient on hero for visual blending
+    grad = Image.new("RGBA", (W, HERO_H), (0, 0, 0, 0))
     gdraw = ImageDraw.Draw(grad)
-    for i in range(300):
-        alpha = int(255 * (i / 300) * 0.7)
-        gdraw.rectangle((0, 820 - 300 + i, W, 820 - 300 + i + 1), fill=(10, 14, 26, alpha))
-    canvas.paste(grad, (0, hero_y), grad)
+    for i in range(200):
+        alpha = int(255 * (i / 200) * 0.55)
+        gdraw.rectangle((0, HERO_H - 200 + i, W, HERO_H - 200 + i + 1),
+                        fill=(10, 14, 26, alpha))
+    canvas.paste(grad, (0, HERO_Y), grad)
 
-    # TOP BAR — wordmark only (matches designer's style — no icon here)
     draw = ImageDraw.Draw(canvas)
-    font_brand = load_font(72, "display")          # Unbounded Black
-    nex_text = "NEX"
-    ryde_text = "RYDE"
-    nex_w = draw.textlength(nex_text, font=font_brand)
-    brand_x = 60
-    brand_y = 46
-    draw_text_left(draw, (brand_x, brand_y), nex_text, font_brand, WHITE)
-    draw_text_left(draw, (brand_x + nex_w, brand_y), ryde_text, font_brand, NEON)
 
-    # "NOW LIVE" chip on top right
+    # 1. TOP BAR — wordmark (left) + NOW LIVE chip (right)
+    font_brand = load_font(64, "display")
+    nex_w = draw.textlength("NEX", font=font_brand)
+    ryde_w = draw.textlength("RYDE", font=font_brand)
+    total_brand_w = nex_w + ryde_w
+    brand_x = 60
+    brand_y = 40
+    draw_text_left(draw, (brand_x, brand_y), "NEX", font_brand, WHITE)
+    draw_text_left(draw, (brand_x + nex_w, brand_y), "RYDE", font_brand, NEON)
+
     chip_text = "NOW LIVE"
-    font_chip = load_font(26, "display_bold")
+    font_chip = load_font(24, "display_bold")
     ctw = draw.textlength(chip_text, font=font_chip)
-    chip_h = 52
-    chip_box = (W - 60 - ctw - 48, 60, W - 60, 60 + chip_h)
+    chip_h = 48
+    chip_y = 50
+    chip_box = (W - 60 - ctw - 44, chip_y, W - 60, chip_y + chip_h)
     rounded_rect(draw, chip_box, radius=chip_h // 2, fill=NEON)
-    draw_text_center(draw, ((chip_box[0] + chip_box[2]) // 2, (chip_box[1] + chip_box[3]) // 2),
+    draw_text_center(draw,
+                     ((chip_box[0] + chip_box[2]) // 2, (chip_box[1] + chip_box[3]) // 2),
                      chip_text, font_chip, NAVY)
 
-    # CAPTION — below hero
-    caption_y = hero_y + 820 + 50   # = 1020
-    font_caption_1 = load_font(68, "display")       # Unbounded Black
-    font_caption_2 = load_font(44, "display_bold")  # Unbounded Bold
+    # 2. CAPTION BLOCK  (center-aligned)
+    CAP_Y = 810
+    font_h1 = load_font(58, "display")
+    draw_text_center(draw, (W // 2, CAP_Y), "NEXRYDE IS NOW LIVE", font_h1, WHITE)
 
-    # Line 1: "NEXRYDE is now LIVE"
-    draw_text_center(draw, (W // 2, caption_y), "NEXRYDE IS NOW LIVE", font_caption_1, WHITE)
-    # Line 2: "on Google Play Store"
-    draw_text_center(draw, (W // 2, caption_y + 74), "on Google Play Store", font_caption_2, NEON)
+    font_h2 = load_font(36, "display_bold")
+    draw_text_center(draw, (W // 2, CAP_Y + 68), "on Google Play Store", font_h2, NEON)
 
-    # CTA sub-caption
-    font_sub = load_font(26, "body")
-    draw_text_center(draw, (W // 2, caption_y + 136),
+    font_sub = load_font(20, "body")
+    draw_text_center(draw, (W // 2, CAP_Y + 118),
                      "Scan the code below to download now", font_sub, GREY_300)
 
-    # QR section
-    qr_target = 420
-    qr_img = make_qr(target_size=qr_target)
-    qr_size = qr_img.size[0]   # use actual size after generation
+    # 3. QR CARD  (top at y=1010, 240px QR + 18px padding = 276px card)
+    QR_TARGET = 240
+    qr_img = make_qr(target_size=QR_TARGET)
+    qr_size = qr_img.size[0]
     qr_x = (W - qr_size) // 2
-    qr_y = caption_y + 180
-    # White card behind QR
-    card_pad = 24
+    qr_y = 1020
+    card_pad = 18
     rounded_rect(draw,
-                 (qr_x - card_pad, qr_y - card_pad, qr_x + qr_size + card_pad, qr_y + qr_size + card_pad),
-                 radius=26, fill=WHITE)
+                 (qr_x - card_pad, qr_y - card_pad,
+                  qr_x + qr_size + card_pad, qr_y + qr_size + card_pad),
+                 radius=22, fill=WHITE)
     canvas.paste(qr_img, (qr_x, qr_y))
 
-    # Tagline at bottom — use em-dashes and pipes (no bullets)
-    font_tag = load_font(22, "body_bold")
-    tag = "RIDE SMART  |  RIDE SAFE  |  0% COMMISSION  |  20 FREE TRIPS"
-    draw_text_center(draw, (W // 2, H - 42), tag, font_tag, NEON_DIM)
+    # 4. BOTTOM TAGLINE
+    font_tag = load_font(20, "body_bold")
+    tag = "RIDE SMART   |   RIDE SAFE   |   0% COMMISSION   |   20 FREE TRIPS"
+    draw_text_center(draw, (W // 2, H - 30), tag, font_tag, NEON)
 
     out = OUT_DIR / "nexryde-launch-banner.jpg"
     canvas.convert("RGB").save(out, "JPEG", quality=96, optimize=True, subsampling=0)
