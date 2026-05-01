@@ -1,5 +1,6 @@
 import "./App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -11,6 +12,8 @@ import DownloadPage from "./pages/DownloadPage";
 import ContactPage from "./pages/ContactPage";
 import SmartAppRedirect from "./pages/SmartAppRedirect";
 import FeaturesPage from "./pages/FeaturesPage";
+import BlogListPage from "./pages/BlogListPage";
+import BlogPostPage from "./pages/BlogPostPage";
 
 // Permanently remove the injected badge
 function useBadgeRemover() {
@@ -50,6 +53,8 @@ function AppLayout() {
           <Route path="/safety" element={<SafetyPage />} />
           <Route path="/download" element={<DownloadPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/blog" element={<BlogListPage />} />
+          <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/app" element={<SmartAppRedirect />} />
         </Routes>
       </main>
@@ -60,9 +65,11 @@ function AppLayout() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <AppLayout />
-    </BrowserRouter>
+    <HelmetProvider>
+      <BrowserRouter>
+        <AppLayout />
+      </BrowserRouter>
+    </HelmetProvider>
   );
 }
 

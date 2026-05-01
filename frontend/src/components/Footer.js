@@ -80,6 +80,7 @@ export default function Footer() {
                 { label: "How It Works", to: "/how-it-works" },
                 { label: "Features", to: "/features" },
                 { label: "Safety", to: "/safety" },
+                { label: "Blog", to: "/blog" },
                 { label: "Contact", to: "/contact" },
               ].map(link => (
                 <li key={link.to}>

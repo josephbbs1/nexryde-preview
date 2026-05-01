@@ -11,12 +11,34 @@ App is **now live on Google Play Store** (Feb 2026) at `com.nexryde.app`. iOS Ap
 - **Design**: Dark navy #0a0e1a, neon green #4ade80, blue #3b82f6 — Electric & Neon archetype
 - **Fonts**: Unbounded (headings) + Chivo (body) from Google Fonts
 
+## Feature Catalog & Blog Update (Feb 2026 — latest session)
+- **62-feature catalog**: `/app/frontend/src/data/features.js` centralizes all 62 features in 9 tiers + "20 Free Trips" onboarding (Phase 1/2/3 with 7-day extension). Single source of truth.
+- **`/features` page**: Dedicated Features page with tier filter chips, 62-feature grid, and a prominent 20-Free-Trips banner. Linked from HomePage "Explore all 62 features".
+- **Updated pages** to match the canonical feature list:
+  - HomePage: new driver features (Zero Commission, 20 Free Trips, Salary Mode, Anti-Surge, Earnings Vault, NEXRYDE Score) + new stats bar (0% / 100% / 20 / 62)
+  - SafetyPage: replaced with exact 12 Safety tier features + 5 Security layers + 4 Emergency tools from catalog
+  - HowItWorksPage: "48-hour free trial" step replaced with "20 Free Trips" driver onboarding
+  - AboutPage + DownloadPage: updated copy + stats to reflect 20 Free Trips and 62 features
+- **Blog system** (React Router + react-helmet-async):
+  - `/app/frontend/src/data/blog.js` — post catalog with rich body block types (lead, p, h2/h3, ul, ol, image, cta, faq)
+  - `/app/frontend/src/components/SEO.js` — reusable SEO component: title, meta, Open Graph, Twitter Card, canonical, JSON-LD Article + FAQPage schema
+  - `/blog` list page + `/blog/:slug` post page with featured card, next-posts section, tags, social meta
+  - **First post live**: `nexryde-launches-nigeria-may-2026` — SEO-optimized launch announcement (~1,800 words, 9-min read) with keyword targeting: "Nigerian ride-hailing app", "Bolt/Uber/inDrive/Rida alternative", "NEXRYDE launch", "Lagos/Abuja ride app". Built-in FAQPage schema for Google rich results.
+  - 4 Nano Banana-generated blog images in `/public/blog/nexryde-launch/` (hero.jpg, driver-earnings.jpg, rider-safety.jpg, vs-competitors.jpg) with SEO alt text on every one
+- **Launch banners** (shareable downloads at `/promo/...`):
+  - Portrait 1080×1350 (WhatsApp/Instagram): `nexryde-launch-banner.png` + .jpg
+  - Landscape 1600×900 (blog hero/social): `nexryde-launch-banner-wide.png` + .jpg
+  - Driver recruitment portrait 1080×1350: `nexryde-driver-banner.png` + .jpg ("20 FREE TRIPS" + ₦345k earnings)
+  - Driver recruitment landscape 1600×900: `nexryde-driver-banner-wide.png` + .jpg
+  - All banners: Nano Banana-generated driver/rider scenes + real scannable QR pointing to Play Store + N icon centered in QR + wordmark only (matches designer's style). Generators at `/app/backend/gen_launch_banner.py` and `gen_driver_banner.py` — easy to duplicate.
+
 ## Play Store Launch Update (Feb 2026)
 - `/app/frontend/src/config/appLinks.js` — single source of truth for `PLAY_STORE_URL`, `APP_STORE_URL`, `PLAY_STORE_QR`
 - **HomePage**: Hero & bottom CTA replaced "Coming Soon / Join Waitlist" with external `<a>` → "Download on Play Store"
 - **DownloadPage**: Fully rewritten — "Now Live on Google Play" badge, dual Play Store (live) + App Store (coming soon) store buttons, live-scannable QR code, 3-step install guide. Waitlist form removed.
 - **Navbar**: "Get the App" CTA (desktop + mobile) now points directly to Play Store
 - **Footer**: Play Store badge updated ("Get it on Google Play" + LIVE tag), new App Store "coming soon" card added
+- **Smart deep-link**: `GET /api/app` backend endpoint + `/app` frontend splash route → Android bounces to Play Store with Play Install Referrer carrying UTM params; iOS/desktop → `/download?ios=1`. All clicks logged to `app_clicks` collection; `/api/app/stats` returns per-platform totals for marketing attribution.
 
 ## What's Been Implemented (v1.0 — Feb 2026)
 
