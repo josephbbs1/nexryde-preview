@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Calendar, Clock, Share2 } from "lucide-react";
 import { RevealSection, ParticleBackground } from "../components/UIHelpers";
 import SEO, { SITE_URL } from "../components/SEO";
+import ShareWidget from "../components/ShareWidget";
 import { getPostBySlug, getAllPosts } from "../data/blog";
 import { PLAY_STORE_URL } from "../config/appLinks";
 
@@ -270,6 +271,12 @@ export default function BlogPostPage() {
           {post.body.map((node, i) => (
             <Block key={i} node={node} postSlug={post.slug} />
           ))}
+
+          <ShareWidget
+            url={`${SITE_URL}/blog/${post.slug}`}
+            title={post.title}
+            excerpt={post.excerpt}
+          />
         </div>
 
         {/* Tags */}
