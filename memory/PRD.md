@@ -12,7 +12,8 @@ App is **now live on Google Play Store** (Feb 2026) at `com.nexryde.app`. iOS Ap
 - **Fonts**: Unbounded (headings) + Chivo (body) from Google Fonts
 
 ## Feature Catalog & Blog Update (Feb 2026 — latest session)
-- **62-feature catalog**: `/app/frontend/src/data/features.js` centralizes all 62 features in 9 tiers + "20 Free Trips" onboarding (Phase 1/2/3 with 7-day extension). Single source of truth.
+- **62-feature catalog**: `/app/frontend/src/data/features.js` centralizes all 62 features in 9 tiers + "20 Free Trips" onboarding (Phase 1/2/3 with 7-day extension). Single source of truth. Estate Gate Codes description updated: save once, driver sees code automatically, shows it to security (no calls needed).
+- **Per-post OG pre-rendering** (Feb 2026): `/app/frontend/scripts/prerender-blog-og.mjs` — Node ES-module script writes `public/blog/<slug>/index.html` with baked-in og:title, og:image, og:description, og:image:alt, Twitter Card, JSON-LD Article, canonical URL, and meta-refresh + JS redirect into the React app. Static hosts (Nginx/Netlify/Vercel/S3) serve the physical file to crawlers (WhatsApp, Facebook, Twitter, Google) which DO NOT run JavaScript. Humans are bounced into the React SPA. `gen_sitemap.py` runs this script automatically after every sitemap regen. Homepage `public/index.html` og:image also updated to the launch banner for better homepage shares.
 - **`/features` page**: Dedicated Features page with tier filter chips, 62-feature grid, and a prominent 20-Free-Trips banner. Linked from HomePage "Explore all 62 features".
 - **Updated pages** to match the canonical feature list:
   - HomePage: new driver features (Zero Commission, 20 Free Trips, Salary Mode, Anti-Surge, Earnings Vault, NEXRYDE Score) + new stats bar (0% / 100% / 20 / 62)

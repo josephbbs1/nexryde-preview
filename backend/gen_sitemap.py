@@ -7,6 +7,7 @@ sitemap always reflects the current catalog. Run after any new blog post:
     cd /app/backend && python gen_sitemap.py
 """
 import re
+import subprocess
 from datetime import datetime
 from pathlib import Path
 
@@ -121,6 +122,24 @@ def main():
     )
     (PUBLIC_DIR / "robots.txt").write_text(robots, encoding="utf-8")
     print(f"[robots]  wrote {PUBLIC_DIR / 'robots.txt'}")
+
+    # Pre-render per-post OG HTML files so social previews (WhatsApp, Facebook,
+    # Twitter, iMessage, Slack) show the correct image/title/description for
+    # each blog post instead of the default homepage preview.
+    script = Path("/app/frontend/scripts/prerender-blog-og.mjs")
+    if script.exists():
+        try:
+            result = subprocess.run(
+                ["node", str(script)],
+                cwd="/app/frontend",
+                capture_output=True, text=True, timeout=30,
+            )
+            # Print only the ✔ summary line to keep output clean
+            for line in (result.stdout + result.stderr).splitlines():
+                if "wrote" in line or "rendered" in line.lower() or line.startswith("✔"):
+                    print(line)
+        except Exception as e:
+            print(f"[og] ⚠  pre-render script failed: {e}")
 
 
 if __name__ == "__main__":
