@@ -52,7 +52,7 @@ export default function AboutPage() {
                     { value: "100%", label: "Driver Earnings", color: "#4ade80" },
                     { value: "0%", label: "Commission", color: "#4ade80" },
                     { value: "All", label: "Nigerian Cities", color: "#3b82f6" },
-                    { value: "48hr", label: "Free Trial", color: "#3b82f6" },
+                    { value: "20", label: "Free Trips", color: "#3b82f6" },
                   ].map((s, i) => (
                     <motion.div
                       key={i}
@@ -104,7 +104,7 @@ export default function AboutPage() {
                   <strong className="text-[#4ade80]">100% of every fare</strong>.
                 </p>
                 <p>
-                  Powered by advanced AI technology, NEXRYDE is available in <strong className="text-white">every city across Nigeria</strong> — all 36 states and the FCT. Riders get safe, affordable, and reliable transportation with live tracking, verified drivers, multiple payment options, and AI-powered voice booking coming soon.
+                  Powered by advanced AI technology, NEXRYDE is available in <strong className="text-white">every city across Nigeria</strong> — all 36 states and the FCT. Riders get safe, affordable, and reliable transportation with live tracking, verified drivers, multiple payment options, and AI-powered voice booking.
                 </p>
               </div>
             </RevealSection>
@@ -164,7 +164,7 @@ export default function AboutPage() {
                   Nigeria's #1 AI-Advanced Ride Platform
                 </h3>
                 <p className="text-gray-400 font-['Chivo'] leading-relaxed">
-                  To be Nigeria's number one AI-advanced ride-hailing platform — fast, reliable, and available in every city across all 36 states. Voice booking, smart matching, and cutting-edge technology built for every Nigerian.
+                  To be Nigeria's number one AI-advanced ride-hailing platform — fast, reliable, and available in every city across all 36 states. Voice booking, smart matching, 12 safety layers, and 62 powerful features built for every Nigerian.
                 </p>
               </div>
             </RevealSection>

@@ -10,6 +10,7 @@ import SafetyPage from "./pages/SafetyPage";
 import DownloadPage from "./pages/DownloadPage";
 import ContactPage from "./pages/ContactPage";
 import SmartAppRedirect from "./pages/SmartAppRedirect";
+import FeaturesPage from "./pages/FeaturesPage";
 
 // Permanently remove the injected badge
 function useBadgeRemover() {
@@ -45,6 +46,7 @@ function AppLayout() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
+          <Route path="/features" element={<FeaturesPage />} />
           <Route path="/safety" element={<SafetyPage />} />
           <Route path="/download" element={<DownloadPage />} />
           <Route path="/contact" element={<ContactPage />} />

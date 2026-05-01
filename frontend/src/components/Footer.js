@@ -78,6 +78,7 @@ export default function Footer() {
                 { label: "Home", to: "/" },
                 { label: "About Us", to: "/about" },
                 { label: "How It Works", to: "/how-it-works" },
+                { label: "Features", to: "/features" },
                 { label: "Safety", to: "/safety" },
                 { label: "Contact", to: "/contact" },
               ].map(link => (

@@ -257,12 +257,13 @@ export default function DownloadPage() {
                 color: "#4ade80",
                 items: [
                   "Keep 100% of all trip earnings",
-                  "48-hour free trial after verification",
+                  "20 free trips for new drivers (7-day extension available)",
+                  "Anti-Surge Protection & Salary Mode",
+                  "Earnings Vault — secure savings with interest",
                   "Live demand heatmap",
                   "Daily, weekly & monthly earnings dashboard",
-                  "Performance challenges & badges",
-                  "Flexible scheduling — drive anytime",
-                  "Driver community tools",
+                  "NEXRYDE Score & performance leaderboards",
+                  "Black Shield legal protection for drivers",
                 ],
               },
             ].map((section, i) => (

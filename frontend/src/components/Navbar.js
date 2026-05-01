@@ -11,6 +11,7 @@ const navLinks = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "How It Works", to: "/how-it-works" },
+  { label: "Features", to: "/features" },
   { label: "Safety", to: "/safety" },
   { label: "Contact", to: "/contact" },
 ];

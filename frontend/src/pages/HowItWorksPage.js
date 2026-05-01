@@ -62,8 +62,8 @@ const driverSteps = [
   {
     step: "03",
     icon: CheckCircle,
-    title: "Start Your Free Trial",
-    desc: "Drive for 48 hours completely free after verification. No subscription fee until your trial ends — start earning immediately.",
+    title: "Get 20 Free Trips",
+    desc: "After verification, complete your first 20 trips 100% commission-free — keep every naira. Didn't finish in time? You get an automatic 7-day extension. No upfront payment required, ever.",
   },
   {
     step: "04",

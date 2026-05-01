@@ -25,23 +25,23 @@ const riderFeatures = [
   { icon: MessageCircle, title: "In-App Chat & Call", desc: "Communicate directly with your driver without sharing personal numbers." },
   { icon: Users, title: "Book for Others", desc: "Book rides for family and loved ones with ease." },
   { icon: Star, title: "Set Your Fare", desc: "Set your preferred fare and receive offers from nearby drivers." },
-  { icon: Mic, title: "Voice Booking", desc: "Simply speak to book your ride hands-free. Nigeria's first AI-powered voice booking — Coming Soon.", comingSoon: true },
+  { icon: Mic, title: "Voice Booking", desc: "Book rides hands-free — Nigeria's first AI-powered voice booking." },
 ];
 
 const driverFeatures = [
-  { icon: TrendingUp, title: "100% Earnings", desc: "Keep every naira you earn. Zero per-trip commission deducted." },
-  { icon: Clock, title: "48-Hour Free Trial", desc: "Start driving immediately — free for 48 hours after verification." },
-  { icon: Activity, title: "Demand Heatmap", desc: "See where rides are busy in real-time to maximize your earnings." },
-  { icon: Award, title: "Challenges & Badges", desc: "Earn rewards for performance milestones and consistency." },
-  { icon: CheckCircle, title: "Flexible Schedule", desc: "Drive whenever you want. You're in full control of your time." },
-  { icon: Users, title: "Driver Community", desc: "Join a growing community of professional drivers across Nigeria." },
+  { icon: TrendingUp, title: "Zero Commission", desc: "Keep 100% of every naira you earn. No per-trip platform fee — ever." },
+  { icon: Clock, title: "20 Free Trips", desc: "New drivers get 20 trips 100% commission-free. Earn ₦30k-50k+ during your trial." },
+  { icon: Award, title: "Salary Mode", desc: "Guaranteed minimum daily earnings for drivers who hit their targets." },
+  { icon: Activity, title: "Anti-Surge Protection", desc: "Automatic price cap during peak hours keeps fares fair for everyone." },
+  { icon: CheckCircle, title: "Earnings Vault", desc: "Secure in-app savings account. Store trip earnings, earn interest on balance." },
+  { icon: Users, title: "NEXRYDE Score", desc: "Transparent driver reputation score. Fair ratings, no arbitrary penalties." },
 ];
 
 const stats = [
   { value: "0%", label: "Commission", sub: "Per trip" },
   { value: "100%", label: "Driver Earnings", sub: "Kept by you" },
-  { value: "48hr", label: "Free Trial", sub: "For new drivers" },
-  { value: "All", label: "Nigeria", sub: "Nationwide" },
+  { value: "20", label: "Free Trips", sub: "For new drivers" },
+  { value: "62", label: "Features", sub: "In one app" },
 ];
 
 export default function HomePage() {
@@ -194,28 +194,18 @@ export default function HomePage() {
               </p>
             </div>
           </RevealSection>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {riderFeatures.map((feat, i) => (
-              <RevealSection key={i} delay={i * 0.08} className={i === 0 ? "md:col-span-8" : i === 6 ? "md:col-span-12" : "md:col-span-4"}>
+              <RevealSection key={i} delay={i * 0.08}>
                 <div
                   data-testid={`rider-feature-${i}`}
-                  className={`group bg-[#0d1426] border rounded-2xl p-6 transition-all duration-300 h-full cursor-default relative overflow-hidden ${feat.comingSoon ? "border-[#4ade80]/30" : "border-white/5 hover:border-[#4ade80]/40"}`}
+                  className="group bg-[#0d1426] border border-white/5 hover:border-[#4ade80]/40 rounded-2xl p-6 transition-all duration-300 h-full cursor-default"
                   style={{ transition: "border-color 0.3s, box-shadow 0.3s" }}
                   onMouseEnter={e => e.currentTarget.style.boxShadow = "0 0 30px rgba(74,222,128,0.08)"}
                   onMouseLeave={e => e.currentTarget.style.boxShadow = "none"}
                 >
-                  {feat.comingSoon && (
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#4ade80]/5 to-[#3b82f6]/5 pointer-events-none rounded-2xl" />
-                  )}
-                  <div className="flex items-start justify-between mb-4">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${feat.comingSoon ? "bg-[#4ade80]/20" : "bg-[#4ade80]/10"}`}>
-                      <feat.icon size={20} className="text-[#4ade80]" />
-                    </div>
-                    {feat.comingSoon && (
-                      <span className="text-[10px] font-black font-['Unbounded'] text-[#0a0e1a] bg-[#4ade80] px-2.5 py-1 rounded-full">
-                        COMING SOON
-                      </span>
-                    )}
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#4ade80]/10 mb-4">
+                    <feat.icon size={20} className="text-[#4ade80]" />
                   </div>
                   <h3 className="font-['Unbounded'] font-bold text-base text-white mb-2">{feat.title}</h3>
                   <p className="text-sm text-gray-400 font-['Chivo'] leading-relaxed">{feat.desc}</p>
@@ -223,6 +213,19 @@ export default function HomePage() {
               </RevealSection>
             ))}
           </div>
+
+          {/* View all features link */}
+          <RevealSection delay={0.3}>
+            <div className="text-center mt-10">
+              <Link
+                to="/features"
+                data-testid="riders-view-all-features"
+                className="inline-flex items-center gap-2 text-[#4ade80] font-['Chivo'] font-bold text-sm hover:gap-3 transition-all duration-300"
+              >
+                Explore all 62 features <ArrowRight size={14} />
+              </Link>
+            </div>
+          </RevealSection>
         </div>
       </section>
 
@@ -271,7 +274,8 @@ export default function HomePage() {
               </h2>
               <p className="text-gray-400 font-['Chivo'] leading-relaxed mb-6">
                 NEXRYDE is built for Nigerian drivers. Keep every naira from every trip.
-                No per-trip commission — just a flat monthly subscription after your free trial.
+                Zero commission — forever. And new drivers get 20 trips absolutely free before
+                anything is ever charged.
               </p>
               <Link
                 to="/how-it-works"
@@ -417,14 +421,14 @@ export default function HomePage() {
               Download NEXRYDE and ride or drive today — available{" "}
               <strong className="text-white">nationwide</strong> across all 36 states.
             </p>
-            {/* Voice Booking Teaser */}
-            <div className="inline-flex items-center gap-3 bg-[#3b82f6]/10 border border-[#3b82f6]/30 rounded-2xl px-5 py-3 mb-8">
-              <div className="w-8 h-8 rounded-full bg-[#3b82f6]/20 flex items-center justify-center">
-                <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4 text-[#3b82f6]" stroke="currentColor" strokeWidth="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
+            {/* 20 Free Trips Teaser */}
+            <div className="inline-flex items-center gap-3 bg-[#4ade80]/10 border border-[#4ade80]/30 rounded-2xl px-5 py-3 mb-8">
+              <div className="w-8 h-8 rounded-full bg-[#4ade80]/20 flex items-center justify-center">
+                <Award size={16} className="text-[#4ade80]" />
               </div>
               <div className="text-left">
-                <p className="text-[#3b82f6] font-black font-['Unbounded'] text-xs">Voice Booking — Coming Soon</p>
-                <p className="text-gray-400 text-xs font-['Chivo']">Say "Book a ride" and NEXRYDE AI handles the rest</p>
+                <p className="text-[#4ade80] font-black font-['Unbounded'] text-xs">New Driver? Get 20 Free Trips</p>
+                <p className="text-gray-400 text-xs font-['Chivo']">100% commission-free. Earn real money on day one.</p>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
