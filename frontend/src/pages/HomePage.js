@@ -6,6 +6,7 @@ import {
   Navigation, Award, Activity, Mic, Brain, Globe
 } from "lucide-react";
 import { ParticleBackground, RevealSection, SectionLabel } from "../components/UIHelpers";
+import { PLAY_STORE_URL } from "../config/appLinks";
 
 const LOGO_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/jmnsa9le_%20NEXRYDE.png";
 const APP_SCREENSHOTS = [
@@ -100,14 +101,16 @@ export default function HomePage() {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="flex flex-col sm:flex-row gap-4"
               >
-                <Link
-                  to="/download"
+                <a
+                  href={PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   data-testid="hero-download-btn"
                   className="flex items-center justify-center gap-3 bg-[#4ade80] hover:bg-[#22c55e] text-[#0a0e1a] font-black font-['Unbounded'] text-sm py-4 px-8 rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(74,222,128,0.5)] active:scale-95"
                 >
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.65.17.96 0L16.5 16.5 12.5 12.5 3.18 23.76z"/><path d="M20.84 10.19a1.5 1.5 0 000-2.38L17.5 5.92l-4.5 4.5 4.5 4.5 3.34-1.89c.32-.18.5-.52.5-.84z"/><path d="M2.48.24a1.5 1.5 0 00-.48 1.14v21.24c0 .44.17.84.48 1.14L12.5 13.5 2.48.24z"/><path d="M3.18.24L12.5 9.5l4-4L4.14.07a1 1 0 00-.96.17z"/></svg>
-                  Coming Soon on Play Store
-                </Link>
+                  Download on Play Store
+                </a>
                 <Link
                   to="/how-it-works"
                   data-testid="hero-learn-more-btn"
@@ -409,8 +412,10 @@ export default function HomePage() {
               ?
             </h2>
             <p className="text-gray-300 font-['Chivo'] text-lg mb-6">
-              Nigeria's #1 AI-advanced ride-hailing app is coming to the Google Play Store very soon.
-              Available <strong className="text-white">nationwide</strong> — every city across all 36 states.
+              Nigeria's #1 AI-advanced ride-hailing app is{" "}
+              <strong className="text-[#4ade80]">now live on Google Play</strong>.
+              Download NEXRYDE and ride or drive today — available{" "}
+              <strong className="text-white">nationwide</strong> across all 36 states.
             </p>
             {/* Voice Booking Teaser */}
             <div className="inline-flex items-center gap-3 bg-[#3b82f6]/10 border border-[#3b82f6]/30 rounded-2xl px-5 py-3 mb-8">
@@ -423,14 +428,16 @@ export default function HomePage() {
               </div>
             </div>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                to="/download"
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-testid="bottom-download-btn"
                 className="flex items-center justify-center gap-3 bg-[#4ade80] hover:bg-[#22c55e] text-[#0a0e1a] font-black font-['Unbounded'] text-sm py-4 px-10 rounded-full transition-all duration-300 hover:shadow-[0_0_40px_rgba(74,222,128,0.6)] active:scale-95 w-full sm:w-auto"
               >
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.65.17.96 0L16.5 16.5 12.5 12.5 3.18 23.76z"/><path d="M20.84 10.19a1.5 1.5 0 000-2.38L17.5 5.92l-4.5 4.5 4.5 4.5 3.34-1.89c.32-.18.5-.52.5-.84z"/><path d="M2.48.24a1.5 1.5 0 00-.48 1.14v21.24c0 .44.17.84.48 1.14L12.5 13.5 2.48.24z"/><path d="M3.18.24L12.5 9.5l4-4L4.14.07a1 1 0 00-.96.17z"/></svg>
-                Join the Waitlist
-              </Link>
+                Download on Play Store
+              </a>
               <Link
                 to="/contact"
                 data-testid="bottom-contact-btn"

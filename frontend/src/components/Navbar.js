@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { PLAY_STORE_URL } from "../config/appLinks";
 
 const LOGO_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/jmnsa9le_%20NEXRYDE.png";
 const ICON_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/bsbdyixh_nexryde%20icon.jpeg";
@@ -72,13 +73,15 @@ export default function Navbar() {
 
         {/* CTA Button */}
         <div className="hidden md:block">
-          <Link
-            to="/download"
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             data-testid="navbar-cta-button"
             className="bg-[#4ade80] hover:bg-[#22c55e] text-[#0a0e1a] font-black font-['Unbounded'] text-xs py-2.5 px-6 rounded-full transition-all duration-300 hover:shadow-[0_0_25px_rgba(74,222,128,0.5)] active:scale-95"
           >
             Get the App
-          </Link>
+          </a>
         </div>
 
         {/* Mobile Hamburger */}
@@ -116,13 +119,15 @@ export default function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <Link
-                to="/download"
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-testid="mobile-cta-button"
                 className="mt-2 bg-[#4ade80] text-[#0a0e1a] font-black font-['Unbounded'] text-xs py-3 px-6 rounded-full text-center hover:bg-[#22c55e] transition-all"
               >
                 Get the App
-              </Link>
+              </a>
             </nav>
           </motion.div>
         )}

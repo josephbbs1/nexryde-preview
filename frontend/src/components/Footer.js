@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Globe, Facebook, Instagram, Twitter } from "lucide-react";
+import { Mail, Phone, MapPin, Globe, Facebook, Instagram, Twitter, Apple } from "lucide-react";
+import { PLAY_STORE_URL } from "../config/appLinks";
 
 const ICON_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/bsbdyixh_nexryde%20icon.jpeg";
 
@@ -93,11 +94,11 @@ export default function Footer() {
           <div className="md:col-span-3">
             <h4 className="font-['Unbounded'] text-sm font-bold text-white mb-4">Get the App</h4>
             <a
-              href="https://play.google.com/store"
+              href={PLAY_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
               data-testid="footer-playstore-link"
-              className="inline-flex items-center gap-3 bg-[#0d1426] border border-[#4ade80]/20 hover:border-[#4ade80]/60 rounded-xl px-4 py-3 transition-all duration-300 mb-3 w-full"
+              className="inline-flex items-center gap-3 bg-[#0d1426] border border-[#4ade80]/30 hover:border-[#4ade80] rounded-xl px-4 py-3 transition-all duration-300 mb-3 w-full hover:shadow-[0_0_20px_rgba(74,222,128,0.2)]"
             >
               <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
                 <path d="M3.18 23.76c.3.17.65.17.96 0L16.5 16.5 12.5 12.5 3.18 23.76z" fill="#4ade80"/>
@@ -106,10 +107,22 @@ export default function Footer() {
                 <path d="M3.18.24L12.5 9.5l4-4L4.14.07a1 1 0 00-.96.17z" fill="#1d4ed8"/>
               </svg>
               <div>
-                <p className="text-[10px] text-gray-400 font-['Chivo']">Coming Soon on</p>
+                <p className="text-[10px] text-gray-400 font-['Chivo']">Get it on</p>
                 <p className="text-sm font-bold text-white font-['Unbounded']">Google Play</p>
               </div>
+              <span className="ml-auto text-[10px] bg-[#4ade80]/15 text-[#4ade80] font-bold font-['Chivo'] px-2 py-1 rounded-full">LIVE</span>
             </a>
+            <div
+              data-testid="footer-appstore-placeholder"
+              className="inline-flex items-center gap-3 bg-[#0d1426] border border-white/5 rounded-xl px-4 py-3 mb-3 w-full opacity-70 cursor-not-allowed"
+            >
+              <Apple size={22} className="text-gray-300" />
+              <div>
+                <p className="text-[10px] text-gray-500 font-['Chivo']">Coming soon on</p>
+                <p className="text-sm font-bold text-gray-300 font-['Unbounded']">App Store</p>
+              </div>
+              <span className="ml-auto text-[10px] bg-white/5 text-gray-400 font-bold font-['Chivo'] px-2 py-1 rounded-full">SOON</span>
+            </div>
             <div className="mt-4">
               <p className="text-xs text-[#4ade80] font-['Unbounded'] tracking-widest uppercase mb-2">Available Nationwide</p>
               <p className="text-sm text-gray-400 font-['Chivo'] mb-1">

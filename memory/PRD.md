@@ -3,13 +3,20 @@
 ## Original Problem Statement
 Build a professional, highly standard marketing website for NEXRYDE — Nigeria's driver-first ride hailing app.
 The site should be strictly English, mobile-optimized, dark navy + neon green theme matching brand screenshots.
-App is under Play Store review (Coming Soon). No pricing page.
+App is **now live on Google Play Store** (Feb 2026) at `com.nexryde.app`. iOS App Store still coming soon. No pricing page.
 
 ## Architecture
 - **Frontend**: React 19 + Tailwind CSS + Framer Motion + React Router
 - **Backend**: FastAPI + MongoDB (pymongo)
 - **Design**: Dark navy #0a0e1a, neon green #4ade80, blue #3b82f6 — Electric & Neon archetype
 - **Fonts**: Unbounded (headings) + Chivo (body) from Google Fonts
+
+## Play Store Launch Update (Feb 2026)
+- `/app/frontend/src/config/appLinks.js` — single source of truth for `PLAY_STORE_URL`, `APP_STORE_URL`, `PLAY_STORE_QR`
+- **HomePage**: Hero & bottom CTA replaced "Coming Soon / Join Waitlist" with external `<a>` → "Download on Play Store"
+- **DownloadPage**: Fully rewritten — "Now Live on Google Play" badge, dual Play Store (live) + App Store (coming soon) store buttons, live-scannable QR code, 3-step install guide. Waitlist form removed.
+- **Navbar**: "Get the App" CTA (desktop + mobile) now points directly to Play Store
+- **Footer**: Play Store badge updated ("Get it on Google Play" + LIVE tag), new App Store "coming soon" card added
 
 ## What's Been Implemented (v1.0 — Feb 2026)
 
