@@ -89,7 +89,7 @@ export default function Navbar() {
         {/* Mobile Hamburger */}
         <button
           data-testid="mobile-menu-toggle"
-          className="md:hidden text-white p-2"
+          className="md:hidden text-white p-2.5"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
@@ -114,7 +114,7 @@ export default function Navbar() {
                   key={link.to}
                   to={link.to}
                   data-testid={`mobile-nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
-                  className={`text-base font-medium py-2 border-b border-white/5 transition-colors ${
+                  className={`text-base font-medium py-3 border-b border-white/5 transition-colors ${
                     location.pathname === link.to ? "text-[#4ade80]" : "text-gray-300"
                   }`}
                 >

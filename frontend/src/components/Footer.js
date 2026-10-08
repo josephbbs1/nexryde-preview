@@ -24,7 +24,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer data-testid="footer" className="bg-[#060a14] border-t border-white/5 pt-16 pb-8">
+    <footer data-testid="footer" className="bg-[#060a14] border-t border-white/5 pt-12 sm:pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
           {/* Brand Column */}

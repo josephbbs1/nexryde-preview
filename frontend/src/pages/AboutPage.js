@@ -20,7 +20,7 @@ export default function AboutPage() {
   return (
     <div className="bg-[#0a0e1a] pt-20" data-testid="about-page">
       {/* Hero */}
-      <section className="relative pt-32 pb-20 neon-grid overflow-hidden">
+      <section className="relative pt-20 sm:pt-32 pb-12 sm:pb-20 neon-grid overflow-hidden">
         <ParticleBackground />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#4ade80]/5 blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#3b82f6]/5 blur-[100px] pointer-events-none" />
@@ -76,7 +76,7 @@ export default function AboutPage() {
       </section>
 
       {/* Story */}
-      <section className="py-24" data-testid="about-story">
+      <section className="py-14 sm:py-24" data-testid="about-story">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <RevealSection className="lg:col-span-5">
@@ -113,7 +113,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="py-24 bg-[#060a14]" data-testid="about-values">
+      <section className="py-14 sm:py-24 bg-[#060a14]" data-testid="about-values">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <RevealSection>
             <div className="text-center mb-16">
@@ -143,7 +143,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-24" data-testid="about-mission">
+      <section className="py-14 sm:py-24" data-testid="about-mission">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <RevealSection>
@@ -173,7 +173,7 @@ export default function AboutPage() {
       </section>
 
       {/* Developer */}
-      <section className="py-24 bg-[#060a14]" data-testid="about-developer">
+      <section className="py-14 sm:py-24 bg-[#060a14]" data-testid="about-developer">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-center">
           <RevealSection>
             <SectionLabel text="Developed By" />

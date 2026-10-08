@@ -93,7 +93,7 @@ export default function HowItWorksPage() {
   return (
     <div className="bg-[#0a0e1a] pt-20" data-testid="how-it-works-page">
       {/* Hero */}
-      <section className="relative pt-32 pb-16 neon-grid overflow-hidden">
+      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 neon-grid overflow-hidden">
         <ParticleBackground />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-[#4ade80]/5 blur-[100px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-center">
@@ -114,7 +114,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* Tabs */}
-      <section className="py-24" data-testid="how-it-works-tabs">
+      <section className="py-14 sm:py-24" data-testid="how-it-works-tabs">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12">
           {/* Tab Switcher */}
           <RevealSection>
@@ -192,7 +192,7 @@ export default function HowItWorksPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 bg-[#060a14]" data-testid="how-it-works-cta">
+      <section className="py-14 sm:py-24 bg-[#060a14]" data-testid="how-it-works-cta">
         <div className="max-w-2xl mx-auto px-4 text-center">
           <RevealSection>
             <h2 className="font-['Unbounded'] font-bold text-2xl sm:text-3xl text-white mb-4">

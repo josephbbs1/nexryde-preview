@@ -16,7 +16,7 @@ export default function FeaturesPage() {
   return (
     <div className="bg-[#0a0e1a] pt-20" data-testid="features-page">
       {/* HERO */}
-      <section className="relative pt-28 pb-20 overflow-hidden neon-grid">
+      <section className="relative pt-16 sm:pt-28 pb-12 sm:pb-20 overflow-hidden neon-grid">
         <ParticleBackground />
         <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[#4ade80]/5 blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[#3b82f6]/5 blur-[120px] pointer-events-none" />
@@ -78,7 +78,7 @@ export default function FeaturesPage() {
       </section>
 
       {/* 20 Free Trips banner */}
-      <section className="relative py-20 bg-[#060a14] border-y border-[#4ade80]/20 overflow-hidden" data-testid="free-trips-banner">
+      <section className="relative py-12 sm:py-20 bg-[#060a14] border-y border-[#4ade80]/20 overflow-hidden" data-testid="free-trips-banner">
         <div className="absolute inset-0 neon-grid opacity-40" />
         <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 rounded-full bg-[#4ade80]/8 blur-[120px] pointer-events-none" />
 
@@ -145,13 +145,13 @@ export default function FeaturesPage() {
       </section>
 
       {/* FILTER BAR */}
-      <section className="py-10 border-b border-white/5 sticky top-16 sm:top-20 z-30 bg-[#0a0e1a]/80 backdrop-blur-lg">
+      <section className="py-5 sm:py-10 border-b border-white/5 sticky top-16 sm:top-20 z-30 bg-[#0a0e1a]/80 backdrop-blur-lg">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none" data-testid="tier-filter">
             <button
               onClick={() => setActiveTier("all")}
               data-testid="tier-filter-all"
-              className={`whitespace-nowrap text-xs font-['Chivo'] font-bold px-4 py-2 rounded-full border transition-all ${
+              className={`whitespace-nowrap text-xs font-['Chivo'] font-bold px-4 py-2.5 rounded-full border transition-all ${
                 activeTier === "all"
                   ? "bg-[#4ade80] text-[#0a0e1a] border-[#4ade80]"
                   : "bg-transparent text-gray-300 border-white/10 hover:border-white/30"
@@ -164,7 +164,7 @@ export default function FeaturesPage() {
                 key={t.id}
                 onClick={() => setActiveTier(t.id)}
                 data-testid={`tier-filter-${t.id}`}
-                className={`whitespace-nowrap text-xs font-['Chivo'] font-bold px-4 py-2 rounded-full border transition-all ${
+                className={`whitespace-nowrap text-xs font-['Chivo'] font-bold px-4 py-2.5 rounded-full border transition-all ${
                   activeTier === t.id
                     ? "text-[#0a0e1a]"
                     : "bg-transparent text-gray-300 border-white/10 hover:border-white/30"
@@ -198,7 +198,7 @@ export default function FeaturesPage() {
                 key={tier.id}
                 id={`tier-${tier.id}`}
                 data-testid={`tier-section-${tier.id}`}
-                className={`py-20 ${tIdx % 2 === 0 ? "bg-[#0a0e1a]" : "bg-[#060a14]"}`}
+                className={`py-12 sm:py-20 ${tIdx % 2 === 0 ? "bg-[#0a0e1a]" : "bg-[#060a14]"}`}
               >
                 <div className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12">
                   {/* Tier header */}
@@ -274,7 +274,7 @@ export default function FeaturesPage() {
       </AnimatePresence>
 
       {/* BOTTOM CTA */}
-      <section className="relative py-24 overflow-hidden neon-grid" data-testid="features-bottom-cta">
+      <section className="relative py-14 sm:py-24 overflow-hidden neon-grid" data-testid="features-bottom-cta">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#4ade80]/5 blur-[120px] pointer-events-none" />
         <div className="max-w-3xl mx-auto px-4 sm:px-8 text-center relative z-10">
           <RevealSection>

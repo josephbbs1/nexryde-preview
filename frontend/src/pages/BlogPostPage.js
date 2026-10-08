@@ -219,7 +219,7 @@ export default function BlogPostPage() {
 
       {/* HERO */}
       <article>
-        <header className="relative pt-20 pb-10 overflow-hidden">
+        <header className="relative pt-10 sm:pt-20 pb-8 sm:pb-10 overflow-hidden">
           <ParticleBackground />
           <div className="max-w-4xl mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
             <RevealSection>
@@ -254,7 +254,7 @@ export default function BlogPostPage() {
 
         {/* Hero image */}
         <RevealSection>
-          <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12 mb-16">
+          <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12 mb-10 sm:mb-16">
             <div className="rounded-3xl overflow-hidden border border-white/5 shadow-[0_0_60px_rgba(74,222,128,0.1)]">
               <img
                 src={post.heroImage}
@@ -267,7 +267,7 @@ export default function BlogPostPage() {
         </RevealSection>
 
         {/* Body */}
-        <div className="max-w-3xl mx-auto px-4 sm:px-8 lg:px-12 pb-16">
+        <div className="max-w-3xl mx-auto px-4 sm:px-8 lg:px-12 pb-10 sm:pb-16">
           {post.body.map((node, i) => (
             <Block key={i} node={node} postSlug={post.slug} />
           ))}
@@ -280,7 +280,7 @@ export default function BlogPostPage() {
         </div>
 
         {/* Tags */}
-        <div className="max-w-3xl mx-auto px-4 sm:px-8 lg:px-12 pb-12">
+        <div className="max-w-3xl mx-auto px-4 sm:px-8 lg:px-12 pb-8 sm:pb-12">
           <div className="flex flex-wrap gap-2">
             {post.tags.map((tag) => (
               <span
@@ -296,7 +296,7 @@ export default function BlogPostPage() {
 
       {/* More posts */}
       {otherPosts.length > 0 && (
-        <section className="py-20 bg-[#060a14] border-t border-white/5">
+        <section className="py-12 sm:py-20 bg-[#060a14] border-t border-white/5">
           <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12">
             <h2 className="font-['Unbounded'] font-black text-2xl sm:text-3xl text-white mb-10">
               Keep reading

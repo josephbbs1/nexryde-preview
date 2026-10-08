@@ -52,7 +52,7 @@ export default function BlogListPage() {
       />
 
       {/* HERO */}
-      <section className="relative pt-28 pb-16 overflow-hidden neon-grid">
+      <section className="relative pt-16 sm:pt-28 pb-10 sm:pb-16 overflow-hidden neon-grid">
         <ParticleBackground />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#4ade80]/5 blur-[120px] pointer-events-none" />
         <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12 text-center">
@@ -73,7 +73,7 @@ export default function BlogListPage() {
       </section>
 
       {/* POSTS GRID */}
-      <section className="pb-24" data-testid="blog-posts">
+      <section className="pb-14 sm:pb-24" data-testid="blog-posts">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12">
           {/* Featured (first) post */}
           {posts[0] && (

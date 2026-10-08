@@ -34,7 +34,7 @@ export default function DownloadPage() {
       )}
 
       {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center neon-grid overflow-hidden py-24">
+      <section className="relative sm:min-h-screen flex items-center justify-center neon-grid overflow-hidden py-16 sm:py-24">
         <ParticleBackground />
         {/* Radar pulse */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -176,7 +176,7 @@ export default function DownloadPage() {
       </section>
 
       {/* Quick 3-step */}
-      <section className="py-20 bg-[#060a14] border-y border-white/5" data-testid="download-steps">
+      <section className="py-12 sm:py-20 bg-[#060a14] border-y border-white/5" data-testid="download-steps">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12">
           <RevealSection>
             <div className="text-center mb-12">
@@ -226,7 +226,7 @@ export default function DownloadPage() {
       </section>
 
       {/* App Features Summary */}
-      <section className="py-24 bg-[#0a0e1a]" data-testid="download-features">
+      <section className="py-14 sm:py-24 bg-[#0a0e1a]" data-testid="download-features">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12">
           <RevealSection>
             <div className="text-center mb-12">

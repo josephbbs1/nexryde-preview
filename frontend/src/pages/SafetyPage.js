@@ -23,7 +23,7 @@ export default function SafetyPage() {
   return (
     <div className="bg-[#0a0e1a] pt-20" data-testid="safety-page">
       {/* Hero */}
-      <section className="relative pt-32 pb-16 overflow-hidden neon-grid">
+      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 overflow-hidden neon-grid">
         <ParticleBackground />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#ef4444]/5 blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full bg-[#3b82f6]/5 blur-[120px] pointer-events-none" />
@@ -47,7 +47,7 @@ export default function SafetyPage() {
       </section>
 
       {/* 12 Safety Features */}
-      <section className="py-24" data-testid="safety-features">
+      <section className="py-14 sm:py-24" data-testid="safety-features">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <RevealSection>
             <div className="text-center mb-14">
@@ -96,11 +96,11 @@ export default function SafetyPage() {
       </section>
 
       {/* SOS Highlight */}
-      <section className="py-24 bg-[#060a14]" data-testid="sos-section">
+      <section className="py-14 sm:py-24 bg-[#060a14]" data-testid="sos-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <RevealSection className="lg:col-span-6">
-              <div className="relative flex items-center justify-center py-16">
+              <div className="relative flex items-center justify-center py-8 sm:py-16">
                 <div className="relative">
                   <div className="absolute inset-0 rounded-full bg-red-500/10 animate-ping" style={{ animationDuration: "2s" }} />
                   <div className="absolute inset-[-20px] rounded-full border-2 border-red-500/20 animate-pulse" />
@@ -141,7 +141,7 @@ export default function SafetyPage() {
       </section>
 
       {/* 5 Security & Verification */}
-      <section className="py-24" data-testid="security-section">
+      <section className="py-14 sm:py-24" data-testid="security-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <RevealSection>
             <div className="text-center mb-14">
@@ -176,7 +176,7 @@ export default function SafetyPage() {
       </section>
 
       {/* Our Commitment */}
-      <section className="py-24 bg-[#060a14]" data-testid="safety-commitment">
+      <section className="py-14 sm:py-24 bg-[#060a14]" data-testid="safety-commitment">
         <div className="max-w-4xl mx-auto px-4 sm:px-8 lg:px-12">
           <RevealSection>
             <div className="text-center mb-12">

@@ -33,7 +33,7 @@ export default function ContactPage() {
   return (
     <div className="bg-[#0a0e1a] pt-20" data-testid="contact-page">
       {/* Hero */}
-      <section className="relative pt-32 pb-16 neon-grid overflow-hidden">
+      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 neon-grid overflow-hidden">
         <ParticleBackground />
         <div className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full bg-[#4ade80]/5 blur-[120px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-center">
@@ -53,7 +53,7 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Grid */}
-      <section className="py-24" data-testid="contact-main">
+      <section className="py-14 sm:py-24" data-testid="contact-main">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Contact Form */}
