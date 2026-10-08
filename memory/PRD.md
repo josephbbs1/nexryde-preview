@@ -33,6 +33,15 @@ App is **now live on Google Play Store** (Feb 2026) at `com.nexryde.app`. iOS Ap
   - Driver recruitment landscape 1600×900: `nexryde-driver-banner-wide.png` + .jpg
   - All banners: Nano Banana-generated driver/rider scenes + real scannable QR pointing to Play Store + N icon centered in QR + wordmark only (matches designer's style). Generators at `/app/backend/gen_launch_banner.py` and `gen_driver_banner.py` — easy to duplicate.
 
+## Driver Onboarding Homepage Replacement (Feb 2026 — latest session)
+- User supplied a complete standalone "Drive With Nexryde" HTML/CSS/JS driver-recruitment landing page and asked to replace the entire Home Page with it.
+- **Decision (user-confirmed)**: Replace `/` entirely (old rider-focused `HomePage.js` DELETED). The new page keeps its **own standalone header/footer** (NOT the shared site `Navbar`/`Footer`) — `App.js`'s `hideSharedChrome` check now hides shared chrome on `pathname === "/"` as well as `"/app"`. All other routes (`/about`, `/features`, etc.) still show the shared Navbar/Footer unaffected.
+- New file: `/app/frontend/src/pages/DriverOnboardingPage.js` — hero with trip-receipt visual, interactive earnings calculator (React state, formula: `keepOld = gross*(1-rate)`, `keepNew = gross-18000`), 3 feature groups, 3-step onboarding, Lekki–Epe service-area route, FAQ accordion, final CTA, WhatsApp link (+234 808 929 7811), mobile sticky download bar (IntersectionObserver-driven), iOS-vs-Android store-button ordering via `navigator.userAgent`.
+- New file: `/app/frontend/src/pages/DriverOnboardingPage.css` — all selectors scoped under `.drv-onb` wrapper (dark navy `#0B0E1D` + lime green `#8FCB3F`, Archivo + IBM Plex Sans fonts) so it never leaks into the rest of the site's `#0a0e1a`/Unbounded/Chivo theme.
+- `public/index.html` default title/meta/OG updated to "Drive With Nexryde" content since `/` is now this page.
+- Meta Pixel intentionally **NOT implemented** (user chose to leave disabled). Download-button clicks are plain `<a target="_blank">` links with **no backend tracking** (user skipped that choice; default = no tracking, unlike the existing `/api/app` deep-link flow used only by the splash route).
+- Fixed during build: literal `\u20A6` escape sequences don't interpret inside raw JSX text (only inside JS string literals) — all such Naira-symbol spots wrapped in `{"\u20A6"}` expressions. Tested via `testing_agent_v3_fork`: 100% pass, 0 bugs (iteration_2.json).
+
 ## Play Store Launch Update (Feb 2026)
 - `/app/frontend/src/config/appLinks.js` — single source of truth for `PLAY_STORE_URL`, `APP_STORE_URL`, `PLAY_STORE_QR`
 - **HomePage**: Hero & bottom CTA replaced "Coming Soon / Join Waitlist" with external `<a>` → "Download on Play Store"
@@ -51,7 +60,7 @@ App is **now live on Google Play Store** (Feb 2026) at `com.nexryde.app`. iOS Ap
 - Footer updated: N icon + NEXRYDE wordmark side by side
 
 ### Pages
-- `/` — Homepage: Hero, Stats strip, Riders features, App screenshots marquee, Drivers section, City coverage, Download CTA
+- `/` — **Drive With Nexryde** driver-onboarding page (standalone header/footer, replaces old rider Homepage as of Feb 2026 — see "Driver Onboarding Homepage Replacement" above)
 - `/about` — About Us: Story, Values, Mission/Vision, Developer info
 - `/how-it-works` — How It Works: Tab switcher (Riders / Drivers), 6-step timeline each
 - `/safety` — Safety: 8 safety features, SOS highlight, Commitment list
