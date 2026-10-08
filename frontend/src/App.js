@@ -4,7 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import HomePage from "./pages/HomePage";
+import DriverOnboardingPage from "./pages/DriverOnboardingPage";
 import AboutPage from "./pages/AboutPage";
 import HowItWorksPage from "./pages/HowItWorksPage";
 import SafetyPage from "./pages/SafetyPage";
@@ -38,15 +38,17 @@ function ScrollToTop() {
 function AppLayout() {
   useBadgeRemover();
   const { pathname } = useLocation();
-  const isSplash = pathname === "/app";
+  // Home page ("/") and the splash screen ("/app") ship their own standalone
+  // header/footer, so the shared site Navbar/Footer are hidden on those routes.
+  const hideSharedChrome = pathname === "/app" || pathname === "/";
 
   return (
     <div className="App min-h-screen bg-[#0a0e1a]">
       <ScrollToTop />
-      {!isSplash && <Navbar />}
+      {!hideSharedChrome && <Navbar />}
       <main>
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<DriverOnboardingPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/features" element={<FeaturesPage />} />
@@ -58,7 +60,7 @@ function AppLayout() {
           <Route path="/app" element={<SmartAppRedirect />} />
         </Routes>
       </main>
-      {!isSplash && <Footer />}
+      {!hideSharedChrome && <Footer />}
     </div>
   );
 }
