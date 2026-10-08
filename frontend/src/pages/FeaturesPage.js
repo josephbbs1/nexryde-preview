@@ -151,7 +151,7 @@ export default function FeaturesPage() {
             <button
               onClick={() => setActiveTier("all")}
               data-testid="tier-filter-all"
-              className={`whitespace-nowrap text-xs font-['Chivo'] font-bold px-4 py-2.5 rounded-full border transition-all ${
+              className={`whitespace-nowrap text-xs font-['Chivo'] font-bold px-4 py-3 rounded-full border transition-all ${
                 activeTier === "all"
                   ? "bg-[#4ade80] text-[#0a0e1a] border-[#4ade80]"
                   : "bg-transparent text-gray-300 border-white/10 hover:border-white/30"
@@ -164,7 +164,7 @@ export default function FeaturesPage() {
                 key={t.id}
                 onClick={() => setActiveTier(t.id)}
                 data-testid={`tier-filter-${t.id}`}
-                className={`whitespace-nowrap text-xs font-['Chivo'] font-bold px-4 py-2.5 rounded-full border transition-all ${
+                className={`whitespace-nowrap text-xs font-['Chivo'] font-bold px-4 py-3 rounded-full border transition-all ${
                   activeTier === t.id
                     ? "text-[#0a0e1a]"
                     : "bg-transparent text-gray-300 border-white/10 hover:border-white/30"

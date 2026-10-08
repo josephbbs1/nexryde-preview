@@ -33,6 +33,12 @@ App is **now live on Google Play Store** (Feb 2026) at `com.nexryde.app`. iOS Ap
   - Driver recruitment landscape 1600×900: `nexryde-driver-banner-wide.png` + .jpg
   - All banners: Nano Banana-generated driver/rider scenes + real scannable QR pointing to Play Store + N icon centered in QR + wordmark only (matches designer's style). Generators at `/app/backend/gen_launch_banner.py` and `gen_driver_banner.py` — easy to duplicate.
 
+## Mobile Experience Optimization (Feb 2026 — latest session)
+- Audited all 9 pages at 390px mobile viewport. Found no horizontal overflow anywhere, but found excessive vertical whitespace on mobile from flat (non-responsive) Tailwind padding classes (`py-24`, `pt-32 pb-16`, `min-h-screen`) used identically across mobile/desktop.
+- Applied responsive padding reductions (e.g. `py-24` → `py-14 sm:py-24`) across `AboutPage.js`, `ContactPage.js`, `SafetyPage.js`, `HowItWorksPage.js`, `BlogListPage.js`, `BlogPostPage.js`, `DownloadPage.js` (also `min-h-screen` hero → `sm:min-h-screen`), `FeaturesPage.js`, and shared `Footer.js` — desktop/tablet (`sm:` 640px+) spacing is pixel-identical to before; only mobile got tighter.
+- Bumped tap targets to ~44px: mobile hamburger button (`p-2`→`p-2.5`), mobile nav links (`py-2`→`py-3`), Features page tier-filter chips (`py-2`→`py-3`, now 42px).
+- `testing_agent_v3_fork`: 95% pass, 1 low-priority cosmetic note (tier-filter chip height) — fixed immediately after, self-tested at 42px. No functional/JS changes, pure CSS pass (iteration_3.json).
+
 ## Driver Onboarding Homepage Replacement (Feb 2026 — latest session)
 - User supplied a complete standalone "Drive With Nexryde" HTML/CSS/JS driver-recruitment landing page and asked to replace the entire Home Page with it.
 - **Decision (user-confirmed)**: Replace `/` entirely (old rider-focused `HomePage.js` DELETED). The new page keeps its **own standalone header/footer** (NOT the shared site `Navbar`/`Footer`) — `App.js`'s `hideSharedChrome` check now hides shared chrome on `pathname === "/"` as well as `"/app"`. All other routes (`/about`, `/features`, etc.) still show the shared Navbar/Footer unaffected.
