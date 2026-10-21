@@ -4,7 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import DriverOnboardingPage from "./pages/DriverOnboardingPage";
+import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import HowItWorksPage from "./pages/HowItWorksPage";
 import SafetyPage from "./pages/SafetyPage";
@@ -48,7 +48,7 @@ function AppLayout() {
       {!hideSharedChrome && <Navbar />}
       <main>
         <Routes>
-          <Route path="/" element={<DriverOnboardingPage />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/features" element={<FeaturesPage />} />
