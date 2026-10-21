@@ -1,0 +1,49 @@
+{
+  "summary": "Frontend testing of the new combined Rider+Driver homepage ('/') on desktop (1920) and mobile (375), plus regression checks on 7 other routes and GET /api/app. All content, counts, links, calculator maths, FAQ toggles and anchors work. Found and fixed 2 CSS bugs: (1) the mobile sticky download bar showed up on desktop, (2) the sticky header did not stick because .nx-home had overflow-x:hidden. Also fixed the sticky-bar Download button having no fill and added scroll-margin-top so anchor targets clear the header. Remaining: the logo renders too small to read (design).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Mobile sticky bar", "issue": "FIXED: home-mobile-sticky-bar rendered on desktop (1920px) after scrolling past the hero, because no CSS hid it above mobile widths. Added @media (min-width:721px){.nx-home .mbar{display:none}}", "selector": "[data-testid=home-mobile-sticky-bar]", "priority": "HIGH"},
+      {"component": "Header", "issue": "FIXED: header.top is position:sticky, but overflow-x:hidden on its .nx-home ancestor turned that ancestor into a scroll container, so the header scrolled away. Changed it to overflow-x:clip (overflow-x:hidden kept as a fallback)", "selector": ".nx-home header.top", "priority": "MEDIUM"},
+      {"component": "Mobile sticky bar Download button", "issue": "FIXED: the .mbar .btn had no background (only the .btn class), so it showed as plain text. Gave it the green primary fill", "selector": "[data-testid=home-mobile-sticky-download-btn]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Header + footer logo", "issues": ["The logo PNG is 1536x1024 with a lot of padding and a dark box. At height 28px it renders as about 42x28 and the wordmark can't be read. Use a cropped, transparent wordmark, for example the 'N NEXRYDE' logo the shared Navbar uses."]},
+      {"screen": "Footer (mobile)", "issues": ["Footer nav links are only about 22px tall, below the 44px touch target."]},
+      {"screen": "Hero store buttons (mobile 375)", "issues": ["The stacked Google Play and App Store buttons have different widths (168px vs 202px), which looks uneven. Consider making them full width or the same width."]},
+      {"screen": "Content consistency", "issues": ["The /blog featured post still says '20 free trips for new drivers', but the homepage says 'first 30 driving days free'. Align the messaging."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Replace or crop LOGO_URL in HomePage.js so the logo can be read at 28px height (header and footer)",
+    "Optional: give footer nav links at least 44px tap height on mobile",
+    "Optional: make the hero store buttons the same width on mobile",
+    "Align the blog's '20 free trips' copy with the new '30 free driving days' offer"
+  ],
+  "critical_code_review_comments": [
+    "HomePage.js is 504 lines. The data arrays (riderFeatures, driveGroups, FAQs, towns) could move to a separate data file for maintainability.",
+    "The IntersectionObserver sticky-bar logic works. With smooth scrolling, the bar can show briefly while the page scrolls back up past the middle sections. That is expected behaviour.",
+    "The \\u20A6 and \\u2019 escapes are only inside JS string literals and render correctly; no literal escapes appear in the DOM."
+  ],
+  "verified_passing": [
+    "'/' renders home-page with no shared Navbar/Footer; the other 7 routes render the shared Navbar and Footer",
+    "Hero: title, hero image (loaded), chips showing ₦0 and 4817, path cards linking to #ride and #drive",
+    "All 8 store buttons (hero, ride-cta, drive-cta, final) have the correct Play/Apple URLs and target=_blank",
+    "8 ride features, 2 mock cards, 3 ride steps; receipt ₦6,750 / ₦0 / ₦6,750; facts 0%, ₦18,000, 30 days",
+    "Calculator: 5 gross/rate combinations match keepOld=gross*(1-rate) and keepNew=gross-18000, including the negative-gain 'pays off above ₦180,000' branch. Active chip toggles; keyboard ArrowRight moves the slider",
+    "Pause section shows 3:35 and ₦100 so far; 3 groups x 2 items; 3 join steps; 4 needs; WhatsApp link https://wa.me/2348089297811",
+    "20 towns plus 'and everywhere in between'; Rider and Driver FAQs have 5 items each with the first open, and toggling opens/closes them",
+    "Header nav anchors smooth-scroll to #ride, #drive, #areas, #faq",
+    "Mobile 375: nav hidden, no horizontal scroll, calculator and FAQ stack in one column, rate chips 67x56px, sticky bar appears after the hero and hides near the final section, Download button is 44px tall",
+    "GET /api/app returns 302 to the Play Store for Android, /download?ios=1 for iOS and /download?desktop=1 for desktop"
+  ],
+  "updated_files": ["/app/frontend/src/pages/HomePage.css"],
+  "success_rate": {"backend": "100% (regression curl only)", "frontend": "95% (all functional checks pass after CSS fixes; logo legibility outstanding)"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Iteration 4 tested the new combined Ride+Drive HomePage.js/HomePage.css. The CSS fixes for mbar desktop hiding, sticky header (overflow-x:clip), mbar button fill and section scroll-margin-top are applied and verified. The outstanding item is the tiny logo image.",
+  "rca of the issue": "Desktop sticky bar: the template likely relied on a JS matchMedia check or a CSS media query that wasn't ported, so the React version shows the bar whenever the store buttons are out of view, on any viewport. Sticky header: overflow-x:hidden on a parent makes that parent the scroll container, so position:sticky breaks; overflow-x:clip doesn't create a scroll container."
+}

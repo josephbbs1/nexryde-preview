@@ -48,6 +48,15 @@ App is **now live on Google Play Store** (Feb 2026) at `com.nexryde.app`. iOS Ap
 - Meta Pixel intentionally **NOT implemented** (user chose to leave disabled). Download-button clicks are plain `<a target="_blank">` links with **no backend tracking** (user skipped that choice; default = no tracking, unlike the existing `/api/app` deep-link flow used only by the splash route).
 - Fixed during build: literal `\u20A6` escape sequences don't interpret inside raw JSX text (only inside JS string literals) — all such Naira-symbol spots wrapped in `{"\u20A6"}` expressions. Tested via `testing_agent_v3_fork`: 100% pass, 0 bugs (iteration_2.json).
 
+## Combined Rider+Driver Homepage Replacement (Feb 2026 — latest session)
+- User uploaded a NEW `index.html` template ("Re-update the website") that combines BOTH riders and drivers on one landing page — this fully replaces the prior driver-only `DriverOnboardingPage.js` (deleted).
+- New files: `/app/frontend/src/pages/HomePage.js` + `/app/frontend/src/pages/HomePage.css` (scoped under `.nx-home`, dark navy `#0A0E1A` + lime `#8BB956`, Instrument Sans font). `App.js` route `/` now renders `<HomePage />`; shared Navbar/Footer still hidden on `/` and `/app` only.
+- Sections: combined hero (two path CTAs to `#ride`/`#drive`) with a rider photo + live chip overlays (₦0 commission, pickup code 4817) → `#ride` (8 rider features, trust/pickup-code mock cards, 3 steps) → `#drive` (real trip receipt ₦6,750/₦0/₦6,750, 3 facts: 0%/₦18,000/30 days free, earnings calculator — same formula `keepOld=gross*(1-rate)`, `keepNew=gross-18000`, "Pause trip" amber meter spotlight, 3 feature groups ×2 items, 3 join steps + needs list + WhatsApp link) → `#areas` (20 Lagos town chips) → `#faq` (Rider FAQ + Driver FAQ, 5 items each) → final duo download CTA → footer.
+- Logo fixed to use the same icon+wordmark pattern as the shared `Navbar.js` (`ICON_URL` square mark + "NEX"/"RYDE" text) instead of the illegible padded PNG — matches brand consistency.
+- WhatsApp (+234 808 929 7811), Play Store (`com.nexryde.app`) and Apple Store (`id6766440778`) links reused as-is; Meta Pixel stays disabled; no backend `/api/app` tracking wired to these buttons (same defaults as prior driver-page build).
+- `testing_agent_v3_fork`: found & fixed 3 CSS bugs (mobile sticky bar showing on desktop, sticky header broken by `overflow-x:hidden` ancestor, sticky-bar button missing fill) — all fixed and verified (iteration_4.json). Main agent follow-up fixed logo legibility, footer nav 44px tap targets, and equal-width mobile store buttons.
+- **Known backlog (not fixed, flagged by testing agent)**: `/blog` launch post and `DownloadPage.js` still say "20 free trips for new drivers" — now inconsistent with the homepage's "30 driving days free" offer. Left untouched this session since it's a business-copy decision affecting blog/download content outside this task's scope.
+
 ## Play Store Launch Update (Feb 2026)
 - `/app/frontend/src/config/appLinks.js` — single source of truth for `PLAY_STORE_URL`, `APP_STORE_URL`, `PLAY_STORE_QR`
 - **HomePage**: Hero & bottom CTA replaced "Coming Soon / Join Waitlist" with external `<a>` → "Download on Play Store"
@@ -66,7 +75,7 @@ App is **now live on Google Play Store** (Feb 2026) at `com.nexryde.app`. iOS Ap
 - Footer updated: N icon + NEXRYDE wordmark side by side
 
 ### Pages
-- `/` — **Drive With Nexryde** driver-onboarding page (standalone header/footer, replaces old rider Homepage as of Feb 2026 — see "Driver Onboarding Homepage Replacement" above)
+- `/` — **Nexryde: Your Ride, Your Money** combined rider+driver homepage (standalone header/footer, replaces the driver-only onboarding page as of Feb 2026 — see "Combined Rider+Driver Homepage Replacement" above)
 - `/about` — About Us: Story, Values, Mission/Vision, Developer info
 - `/how-it-works` — How It Works: Tab switcher (Riders / Drivers), 6-step timeline each
 - `/safety` — Safety: 8 safety features, SOS highlight, Commitment list

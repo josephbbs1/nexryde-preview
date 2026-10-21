@@ -4,7 +4,7 @@ import "./HomePage.css";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.nexryde.app";
 const APPLE_STORE_URL = "https://apps.apple.com/app/id6766440778";
 const WHATSAPP_URL = "https://wa.me/2348089297811";
-const LOGO_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/jmnsa9le_%20NEXRYDE.png";
+const ICON_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/bsbdyixh_nexryde%20icon.jpeg";
 const HERO_IMAGE_URL = "https://images.unsplash.com/photo-1618298363483-e31a31f1a1e2?crop=entropy&cs=srgb&fm=jpg&q=85";
 const SUB_FEE = 18000;
 
@@ -151,8 +151,9 @@ export default function HomePage() {
     <div className="nx-home" data-testid="home-page">
       <header className="top">
         <div className="wrap">
-          <a href="#top" aria-label="Nexryde home" data-testid="home-header-logo">
-            <img src={LOGO_URL} alt="Nexryde" width="104" height="28" />
+          <a href="#top" aria-label="Nexryde home" className="brand" data-testid="home-header-logo">
+            <img src={ICON_URL} alt="" width="36" height="36" />
+            <span className="wordmark">NEX<em>RYDE</em></span>
           </a>
           <nav className="nav" aria-label="Sections">
             <a href="#ride" data-testid="home-nav-ride">Ride</a>
@@ -474,7 +475,10 @@ export default function HomePage() {
 
       <footer data-testid="home-footer">
         <div className="wrap">
-          <img src={LOGO_URL} alt="Nexryde" width="94" height="26" />
+          <a href="#top" aria-label="Nexryde home" className="brand" data-testid="home-footer-logo">
+            <img src={ICON_URL} alt="" width="30" height="30" />
+            <span className="wordmark">NEX<em>RYDE</em></span>
+          </a>
           <nav aria-label="Footer">
             <a href="#ride" data-testid="home-footer-ride">Ride</a>
             <a href="#drive" data-testid="home-footer-drive">Drive</a>
