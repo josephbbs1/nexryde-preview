@@ -1,0 +1,48 @@
+{
+  "summary": "Checked the mobile layout of the new homepage ('/') at 360, 390, 414 and 768px (plus 600px for the 481-720 range) using real Playwright viewports. Also spot-checked 8 secondary routes at 375 and 390px. For each, measured horizontal overflow, elements running past the screen edge, text overflow and tap-target sizes, and took section screenshots. No page has horizontal scroll at any width. The header logo and 'Get the app' button stay on one line. Hero text, image and chips do not overlap. The receipt total of ₦6,750 does not wrap. FAQ columns stack. Town chips wrap. The sticky bar appears after the hero store buttons, stays at the bottom and is hidden near the final download section. The hamburger menu opens, closes, navigates and closes itself after a link tap. Found and fixed 8 CSS/className-only mobile issues (listed in action_items/updated_files). After the fixes every homepage tap target is at least 44px at all four widths.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "HomePage store buttons (481px and up, tablet/desktop)", "issue": "FIXED: .stores was not a flex container, so the Google Play and App Store buttons touched with 0px gap at 768px and on desktop", "selector": ".nx-home .stores", "priority": "HIGH"},
+      {"component": "HomePage store buttons (480px and below)", "issue": "FIXED: at 360px the labels wrapped to 4 lines ('Google/Play', 'Download/on the/App/Store') and the buttons were 94px tall. They are now 57px, single line, with no overflow. In the final card at 400px and below the icon is hidden so the pair fits the card padding at 360px", "selector": "[data-testid=home-hero-google-btn]", "priority": "MEDIUM"},
+      {"component": "HomePage WhatsApp onboarding link", "issue": "FIXED: tap height was 25px at 414/768px. It now has min-height 44px, with the underline moved to text-decoration", "selector": "[data-testid=home-whatsapp-link]", "priority": "MEDIUM"},
+      {"component": "HomePage nav links (tablet 721-960px)", "issue": "FIXED: tap height was 24px, now 44px", "selector": "[data-testid=home-nav-ride]", "priority": "LOW"},
+      {"component": "HomePage rider steps (721-960px)", "issue": "FIXED: in the 3-column layout the number badge squeezed the text to about 130px ('Say / where you / are going'). The number now sits above the text in this range", "selector": "[data-testid^=home-ride-step-]", "priority": "LOW"},
+      {"component": "Shared Footer.js (all secondary pages)", "issue": "FIXED: on mobile the footer nav links were 17px tall, email/phone 20px, social icons 36px and legal links 17px. All are now 44px or more on mobile (md: desktop sizing unchanged)", "selector": "[data-testid^=footer-nav-], [data-testid=footer-email], [data-testid^=footer-social-]", "priority": "MEDIUM"},
+      {"component": "Shared Navbar mobile menu CTA", "issue": "FIXED: 'Get the App' in the mobile menu was 40px tall, now 44px", "selector": "[data-testid=mobile-cta-button]", "priority": "LOW"},
+      {"component": "Blog post static page /blog/nexryde-launches-nigeria-may-2026 (served from public/blog/.../index.html, not the React BlogPostPage)", "issue": "FIXED: the '← All posts' back link was 23px tall, now 44px. Its header logo/CTA (36/40px) were left as they are", "selector": ".back-link", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Homepage footer (720px and below)", "issues": ["footer .wrap has padding-bottom 110px to make room for the sticky bar, but the bar is hidden when the page is scrolled to the very bottom (final store buttons still in view). This leaves about 110px of empty space under the footer text. Consider reducing it to about 40px, or only adding the space while the bar is shown"]},
+      {"screen": "Homepage FAQ", "issues": ["In the open state the rotated 28px '+' circle overflows the summary box by 4px (scrollWidth 324 vs 320). It is not visible and needs no action"]},
+      {"screen": "/features tier filter chips", "issues": ["Chips are 42px tall, slightly under 44px. The row scrolls sideways (overflow-x-auto) without causing page overflow. Acceptable"]},
+      {"screen": "Navbar on secondary pages (below the sm breakpoint)", "issues": ["Only the N icon shows; the wordmark is hidden below 640px ('hidden sm:block'). The homepage header shows icon + wordmark at all widths, so the branding differs between pages on mobile"]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: reduce .nx-home footer .wrap padding-bottom (110px) on mobile, because the sticky bar is hidden at the very bottom of the page",
+    "Optional: show the NEXRYDE wordmark in the shared Navbar below 640px (it fits at 360px, as the homepage header shows) so branding matches the homepage",
+    "Optional: remove dead CSS '.nx-home .store{height:48px}' (no element uses the .store class)"
+  ],
+  "critical_code_review_comments": [
+    "HomePage.css: '.nx-home .stores' had no base layout rule. It only became a grid at 480px and below, so between 481px and desktop the buttons touched. Fixed with a base 'display:flex;flex-wrap:wrap;gap:12px'.",
+    "HomePage.css: '.nx-home .store{height:48px}' is dead code.",
+    "HomePage.js is 508 lines, which is fine. The large static data arrays could move to a separate data file for maintainability.",
+    "The static public/blog/<slug>/index.html bypasses the React BlogPostPage for that slug, so React BlogPostPage fixes do not reach this URL. Keep both in sync."
+  ],
+  "updated_files": [
+    "/app/frontend/src/pages/HomePage.css",
+    "/app/frontend/src/components/Footer.js",
+    "/app/frontend/src/components/Navbar.js",
+    "/app/frontend/src/pages/BlogPostPage.js",
+    "/app/frontend/public/blog/nexryde-launches-nigeria-may-2026/index.html"
+  ],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "100% after the 8 CSS fixes (8 layout/tap-target issues found and fixed; 0 open bugs)"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Iteration 5 was a multi-breakpoint mobile UX audit (360/390/414/600/768px) of '/' plus 375/390px spot-checks of /about, /how-it-works, /features, /safety, /download, /contact, /blog and /blog/nexryde-launches-nigeria-may-2026. index.css sets html scroll-behavior:smooth, so set document.documentElement.style.scrollBehavior='auto' before window.scrollTo in Playwright, or screenshots are taken mid-scroll. The blog slug URL is served from a static public HTML file, not the React route.",
+  "rca of the issue": "Store buttons touching on tablet/desktop: the .stores wrapper had no display rule, so the inline-flex anchors sat side by side with no gap. They only got layout through the max-width:480px grid rule. Fixed with a base flex rule. Store label wrapping at 360px: about 77px of usable text width after padding, icon and gap. Fixed with tighter padding, an 18px icon, 15px text and nowrap labels at 480px and below."
+}

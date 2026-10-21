@@ -47,7 +47,7 @@ export default function Navbar() {
             alt="NEXRYDE Icon"
             className="h-9 w-9 rounded-xl object-cover flex-shrink-0"
           />
-          <span className="font-['Unbounded'] font-black text-lg tracking-tight hidden sm:block">
+          <span className="font-['Unbounded'] font-black text-lg tracking-tight">
             <span className="text-white">NEX</span><span className="text-[#4ade80]" style={{ textShadow: "0 0 12px rgba(74,222,128,0.7)" }}>RYDE</span>
           </span>
         </Link>
@@ -126,7 +126,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="mobile-cta-button"
-                className="mt-2 bg-[#4ade80] text-[#0a0e1a] font-black font-['Unbounded'] text-xs py-3 px-6 rounded-full text-center hover:bg-[#22c55e] transition-all"
+                className="mt-2 min-h-[44px] flex items-center justify-center bg-[#4ade80] text-[#0a0e1a] font-black font-['Unbounded'] text-xs py-3 px-6 rounded-full text-center hover:bg-[#22c55e] transition-all"
               >
                 Get the App
               </a>

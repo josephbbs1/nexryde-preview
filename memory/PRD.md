@@ -57,6 +57,12 @@ App is **now live on Google Play Store** (Feb 2026) at `com.nexryde.app`. iOS Ap
 - `testing_agent_v3_fork`: found & fixed 3 CSS bugs (mobile sticky bar showing on desktop, sticky header broken by `overflow-x:hidden` ancestor, sticky-bar button missing fill) — all fixed and verified (iteration_4.json). Main agent follow-up fixed logo legibility, footer nav 44px tap targets, and equal-width mobile store buttons.
 - **Known backlog (not fixed, flagged by testing agent)**: `/blog` launch post and `DownloadPage.js` still say "20 free trips for new drivers" — now inconsistent with the homepage's "30 driving days free" offer. Left untouched this session since it's a business-copy decision affecting blog/download content outside this task's scope.
 
+## Mobile Experience Deep Audit — Round 2 (Feb 2026 — latest session)
+- User re-requested a dedicated mobile review, this time covering the brand-new combined homepage plus a regression spot-check of the rest of the site, at 360/390/414/600/768px via `testing_agent_v3_fork` (main agent's own screenshot tool could not render non-desktop viewports this session).
+- Found & fixed 8 real mobile bugs: `.nx-home .stores` had no base flex layout (store buttons touched with 0 gap on tablet/desktop); store button labels wrapped to 3-4 lines at ≤480px (now single-line, smaller icon/text); WhatsApp onboarding link and nav links/rider-step cards had sub-44px tap targets (now ≥44px); shared `Footer.js` nav/email/phone/social/legal links were 17-36px tall on mobile (now ≥44px, desktop unchanged via `md:` overrides); shared `Navbar.js` mobile menu "Get the App" CTA was 40px (now 44px); the static pre-rendered blog page's "← All posts" back-link was 23px (now 44px).
+- Main agent follow-up polish: fixed the homepage footer's sticky-bar logic to also hide once the `<footer>` scrolls into view (added a `footerRef` IntersectionObserver target) instead of leaving a 110px dead-space hack; showed the NEXRYDE wordmark in the shared `Navbar.js` on all widths (previously hidden below 640px, inconsistent with the homepage header) since it fits comfortably down to 360px; removed dead `.nx-home .store{height:48px}` CSS rule.
+- All fixes verified via `testing_agent_v3_fork` (iteration_5.json): 100% pass, 0 open bugs.
+
 ## Play Store Launch Update (Feb 2026)
 - `/app/frontend/src/config/appLinks.js` — single source of truth for `PLAY_STORE_URL`, `APP_STORE_URL`, `PLAY_STORE_QR`
 - **HomePage**: Hero & bottom CTA replaced "Coming Soon / Join Waitlist" with external `<a>` → "Download on Play Store"

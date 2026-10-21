@@ -35,16 +35,17 @@
 .nx-home .btn.ghost:hover{border-color:var(--green);background:var(--panel)}
 .nx-home .btn:focus-visible,.nx-home .faqs summary:focus-visible,.nx-home .chips label:focus-within{outline:3px solid #fff;outline-offset:3px}
 .nx-home .cta .btn{flex:1 1 200px;min-width:0}
+.nx-home .stores{display:flex;flex-wrap:wrap;gap:12px}
 
 /* ---- top bar ---- */
 .nx-home .top{position:sticky;top:0;z-index:40;background:rgba(10,14,26,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nx-home .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.nx-home .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nx-home .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
 .nx-home .brand img{height:36px;width:36px;border-radius:10px;object-fit:cover;flex:none}
 .nx-home .wordmark{font-weight:700;font-size:19px;letter-spacing:-.01em;color:var(--fg)}
 .nx-home .wordmark em{font-style:normal;color:var(--green)}
 .nx-home .nav{display:flex;gap:26px;font-size:15px;font-weight:500}
-.nx-home .nav a{text-decoration:none;color:var(--soft)}
+.nx-home .nav a{text-decoration:none;color:var(--soft);display:inline-flex;align-items:center;min-height:44px}
 .nx-home .nav a:hover{color:var(--fg)}
 .nx-home .top .btn{padding:13px 18px;font-size:14px;min-height:44px}
 
@@ -216,8 +217,8 @@
 .nx-home .needs li{display:flex;gap:11px;font-size:15px;line-height:1.45}
 .nx-home .needs .ico{width:19px;height:19px;color:var(--green);stroke-width:2.4;margin-top:2px;flex:none}
 .nx-home .needs .small{font-size:14px;color:var(--muted);margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.nx-home .wa{display:inline-flex;align-items:center;gap:10px;color:var(--green);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(139,185,86,.45);padding-bottom:2px}
-.nx-home .wa:hover{border-bottom-color:var(--green)}
+.nx-home .wa{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding-block:8px;color:var(--green);font-weight:600;text-decoration:underline;text-decoration-color:rgba(139,185,86,.45);text-underline-offset:4px}
+.nx-home .wa:hover{text-decoration-color:var(--green)}
 .nx-home .wa .ico{width:20px;height:20px}
 .nx-home .wa-num{font-size:14px;color:var(--muted);margin-top:6px}
 .nx-home .wa-num span{color:var(--fg);font-weight:600;user-select:all}
@@ -280,6 +281,9 @@
   .nx-home .groups{grid-template-columns:1fr}
   .nx-home .faqs{grid-template-columns:1fr;gap:28px}
 }
+@media (min-width:721px) and (max-width:960px){
+  .nx-home .wrap > .steps3 li{flex-direction:column;gap:12px}
+}
 @media (max-width:720px){
   .nx-home .nav{display:none}
   .nx-home .sec{padding-block:56px}
@@ -295,16 +299,22 @@
   .nx-home .towns li{font-size:14px;padding:8px 13px}
   .nx-home .final{padding:36px 20px;border-radius:22px}
   .nx-home .duo{grid-template-columns:1fr}
-  .nx-home footer .wrap{padding-bottom:110px}
+  .nx-home footer .wrap{padding-bottom:40px}
 }
 @media (max-width:480px){
   .nx-home .sec{padding-block:44px}
   .nx-home .hero .wrap{padding-block:32px 44px}
-  .nx-home .store{height:48px}
   .nx-home .chip{padding:10px 12px}
   .nx-home .chip-code .digits span{width:24px;height:28px;font-size:15px}
   .nx-home footer .wrap{padding-top:28px}
-  .nx-home .stores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .nx-home .stores .btn{flex:none;width:100%}
+  .nx-home .stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .nx-home .sec-cta .stores{width:100%}
+  .nx-home .stores .btn{flex:none;width:100%;padding:12px 12px;gap:8px;font-size:15px;white-space:nowrap}
+  .nx-home .stores .btn .ico{width:18px;height:18px}
+  .nx-home .stores .btn small{font-size:10px;letter-spacing:.04em}
+}
+@media (max-width:400px){
+  .nx-home .final .stores .btn{padding-inline:14px}
+  .nx-home .final .stores .btn .ico{display:none}
 }
 @media (prefers-reduced-motion:reduce){.nx-home *{transition:none!important;scroll-behavior:auto!important}}

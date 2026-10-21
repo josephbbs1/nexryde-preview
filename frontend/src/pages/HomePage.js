@@ -119,6 +119,7 @@ export default function HomePage() {
   const [showMobileBar, setShowMobileBar] = useState(false);
   const heroStoresRef = useRef(null);
   const finalStoresRef = useRef(null);
+  const footerRef = useRef(null);
 
   useEffect(() => {
     const ua = navigator.userAgent || "";
@@ -127,7 +128,7 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    const targets = [heroStoresRef.current, finalStoresRef.current].filter(Boolean);
+    const targets = [heroStoresRef.current, finalStoresRef.current, footerRef.current].filter(Boolean);
     if (!targets.length || !("IntersectionObserver" in window)) return;
     const seen = new Map();
     const io = new IntersectionObserver((entries) => {
@@ -473,7 +474,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer data-testid="home-footer">
+      <footer data-testid="home-footer" ref={footerRef}>
         <div className="wrap">
           <a href="#top" aria-label="Nexryde home" className="brand" data-testid="home-footer-logo">
             <img src={ICON_URL} alt="" width="30" height="30" />

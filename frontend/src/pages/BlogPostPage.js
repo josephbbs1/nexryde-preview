@@ -226,7 +226,7 @@ export default function BlogPostPage() {
               <Link
                 to="/blog"
                 data-testid="back-to-blog"
-                className="inline-flex items-center gap-2 text-[#4ade80] font-['Chivo'] text-sm mb-6 hover:gap-3 transition-all"
+                className="inline-flex items-center gap-2 min-h-[44px] text-[#4ade80] font-['Chivo'] text-sm mb-6 hover:gap-3 transition-all"
               >
                 <ArrowLeft size={14} /> All posts
               </Link>

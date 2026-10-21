@@ -39,11 +39,11 @@ export default function Footer() {
               Nigeria's driver-first ride hailing app. Book affordable rides or drive and keep 100% of your earnings.
             </p>
             <div className="flex flex-col gap-2">
-              <a href="mailto:admoblordgroup@gmail.com" data-testid="footer-email" className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#4ade80] transition-colors">
+              <a href="mailto:admoblordgroup@gmail.com" data-testid="footer-email" className="flex items-center gap-2 min-h-[44px] md:min-h-0 text-sm text-gray-400 hover:text-[#4ade80] transition-colors">
                 <Mail size={14} className="text-[#4ade80]" />
                 admoblordgroup@gmail.com
               </a>
-              <a href="tel:+2348089297811" data-testid="footer-phone" className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#4ade80] transition-colors">
+              <a href="tel:+2348089297811" data-testid="footer-phone" className="flex items-center gap-2 min-h-[44px] md:min-h-0 text-sm text-gray-400 hover:text-[#4ade80] transition-colors">
                 <Phone size={14} className="text-[#4ade80]" />
                 +234 808 929 7811
               </a>
@@ -61,7 +61,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     data-testid={`footer-social-${s.label.toLowerCase().replace(/\s+\/\s+|\s+/g, "-")}`}
                     aria-label={s.label}
-                    className="w-9 h-9 rounded-xl bg-[#0d1426] border border-white/5 hover:border-[#4ade80]/40 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200 hover:scale-110"
+                    className="w-11 h-11 md:w-9 md:h-9 rounded-xl bg-[#0d1426] border border-white/5 hover:border-[#4ade80]/40 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200 hover:scale-110"
                   >
                     <s.icon size={16} />
                   </a>
@@ -73,7 +73,7 @@ export default function Footer() {
           {/* Navigation */}
           <div className="md:col-span-2">
             <h4 className="font-['Unbounded'] text-sm font-bold text-white mb-4">Company</h4>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-0 md:gap-3">
               {[
                 { label: "Home", to: "/" },
                 { label: "About Us", to: "/about" },
@@ -84,7 +84,7 @@ export default function Footer() {
                 { label: "Contact", to: "/contact" },
               ].map(link => (
                 <li key={link.to}>
-                  <Link to={link.to} data-testid={`footer-nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`} className="text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
+                  <Link to={link.to} data-testid={`footer-nav-${link.label.toLowerCase().replace(/\s+/g, "-")}`} className="inline-flex items-center min-h-[44px] md:min-h-0 text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
                     {link.label}
                   </Link>
                 </li>
@@ -141,19 +141,19 @@ export default function Footer() {
           {/* Legal */}
           <div className="md:col-span-3">
             <h4 className="font-['Unbounded'] text-sm font-bold text-white mb-4">Legal</h4>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-0 md:gap-3">
               <li>
-                <a href="https://nexryde-backend-993913300770.us-central1.run.app/privacy-policy" target="_blank" rel="noopener noreferrer" data-testid="footer-privacy-link" className="text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
+                <a href="https://nexryde-backend-993913300770.us-central1.run.app/privacy-policy" target="_blank" rel="noopener noreferrer" data-testid="footer-privacy-link" className="inline-flex items-center min-h-[44px] md:min-h-0 text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
                   Privacy Policy
                 </a>
               </li>
               <li>
-                <a href="https://nexryde-backend-993913300770.us-central1.run.app/terms-of-service" target="_blank" rel="noopener noreferrer" data-testid="footer-terms-link" className="text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
+                <a href="https://nexryde-backend-993913300770.us-central1.run.app/terms-of-service" target="_blank" rel="noopener noreferrer" data-testid="footer-terms-link" className="inline-flex items-center min-h-[44px] md:min-h-0 text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
                   Terms of Service
                 </a>
               </li>
               <li>
-                <a href="https://nexryde-backend-993913300770.us-central1.run.app/support-page" target="_blank" rel="noopener noreferrer" data-testid="footer-support-link" className="text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
+                <a href="https://nexryde-backend-993913300770.us-central1.run.app/support-page" target="_blank" rel="noopener noreferrer" data-testid="footer-support-link" className="inline-flex items-center min-h-[44px] md:min-h-0 text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
                   Support Center
                 </a>
               </li>
