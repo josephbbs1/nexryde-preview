@@ -5,7 +5,7 @@ const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.nexryd
 const APPLE_STORE_URL = "https://apps.apple.com/app/id6766440778";
 const WHATSAPP_URL = "https://wa.me/2348089297811";
 const ICON_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/bsbdyixh_nexryde%20icon.jpeg";
-const HERO_IMAGE_URL = "https://images.unsplash.com/photo-1618298363483-e31a31f1a1e2?crop=entropy&cs=srgb&fm=jpg&q=85";
+const HERO_IMAGE_URL = "https://images.unsplash.com/photo-1618298363483-e31a31f1a1e2?crop=entropy&cs=srgb&fm=jpg&w=1000&q=80";
 const SUB_FEE = 18000;
 
 function naira(n) {
@@ -190,7 +190,7 @@ export default function HomePage() {
               </div>
             </div>
             <figure className="hero-media">
-              <img src={HERO_IMAGE_URL} alt="A rider smiling inside a Nexryde car" width="1080" height="945" data-testid="home-hero-image" />
+              <img src={HERO_IMAGE_URL} alt="A rider smiling inside a Nexryde car" width="1080" height="945" fetchpriority="high" data-testid="home-hero-image" />
               <div className="chip chip-keep" data-testid="home-chip-keep"><span>Nexryde commission<b className="num">{naira(0)}</b></span></div>
               <div className="chip chip-code" data-testid="home-chip-code"><span>Your pickup code<span className="digits num" aria-label="4 8 1 7"><span>4</span><span>8</span><span>1</span><span>7</span></span></span></div>
             </figure>

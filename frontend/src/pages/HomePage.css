@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap');
-
+/* Instrument Sans is loaded via the single shared Google Fonts <link> in public/index.html
+   (combined with the other font families) so it doesn't add a second render-blocking request. */
 /* Scoped to .nx-home so it never leaks into the rest of the site */
 .nx-home {
   --ink:#0A0E1A;--panel:#111727;--panel-2:#182036;--line:#252E49;

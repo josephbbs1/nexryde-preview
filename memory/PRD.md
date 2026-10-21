@@ -63,6 +63,13 @@ App is **now live on Google Play Store** (Feb 2026) at `com.nexryde.app`. iOS Ap
 - Main agent follow-up polish: fixed the homepage footer's sticky-bar logic to also hide once the `<footer>` scrolls into view (added a `footerRef` IntersectionObserver target) instead of leaving a 110px dead-space hack; showed the NEXRYDE wordmark in the shared `Navbar.js` on all widths (previously hidden below 640px, inconsistent with the homepage header) since it fits comfortably down to 360px; removed dead `.nx-home .store{height:48px}` CSS rule.
 - All fixes verified via `testing_agent_v3_fork` (iteration_5.json): 100% pass, 0 open bugs.
 
+## Landing Page Speed Fix (Feb 2026 — latest session)
+- User flagged that paid ads ("Landing Page Views" campaign, ₦38.67/view) point to `https://nexrydeapp.com` and asked to monitor/optimize load speed to cut bounce rate.
+- Root cause found via curl: the new homepage's hero image (`HomePage.js`) was requested from Unsplash with **no size/quality constraint**, downloading the full original photo at **5.5MB** — by far the single biggest contributor to slow load on the most important ad-landing page. Fixed to `?...&w=1000&q=80`, now **~180KB** (96% smaller), no visible quality loss (verified via screenshot). Also added `fetchpriority="high"` to the hero `<img>` since it's the LCP element.
+- Also removed a render-blocking CSS `@import` for the "Instrument Sans" Google Font inside `HomePage.css` (which forced an extra serial network round-trip before any homepage styles could apply) and merged that font family into the site's single existing `<link rel="stylesheet">` Google Fonts request in `public/index.html`.
+- JS (604KB) and CSS (96KB) bundles were already gzip-compressed with long-lived immutable cache headers (platform default via Cloudflare) — not a bottleneck. `AboutPage.js`'s Unsplash image was already correctly size-constrained (`w=800&q=80`); it was only the brand-new `HomePage.js` hero image that was missing this.
+- Self-tested via curl (file size before/after) and a visual screenshot confirming no quality loss; deployed to production (`nexrydeapp.com`) via the deployment pipeline.
+
 ## Play Store Launch Update (Feb 2026)
 - `/app/frontend/src/config/appLinks.js` — single source of truth for `PLAY_STORE_URL`, `APP_STORE_URL`, `PLAY_STORE_QR`
 - **HomePage**: Hero & bottom CTA replaced "Coming Soon / Join Waitlist" with external `<a>` → "Download on Play Store"
