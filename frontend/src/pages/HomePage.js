@@ -190,7 +190,7 @@ export default function HomePage() {
               </div>
             </div>
             <figure className="hero-media">
-              <img src={HERO_IMAGE_URL} alt="A rider smiling inside a Nexryde car" width="1080" height="945" fetchpriority="high" data-testid="home-hero-image" />
+              <img src={HERO_IMAGE_URL} alt="A rider smiling inside a Nexryde car" width="1080" height="945" fetchPriority="high" data-testid="home-hero-image" />
               <div className="chip chip-keep" data-testid="home-chip-keep"><span>Nexryde commission<b className="num">{naira(0)}</b></span></div>
               <div className="chip chip-code" data-testid="home-chip-code"><span>Your pickup code<span className="digits num" aria-label="4 8 1 7"><span>4</span><span>8</span><span>1</span><span>7</span></span></span></div>
             </figure>

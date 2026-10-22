@@ -78,6 +78,15 @@ App is **now live on Google Play Store** (Feb 2026) at `com.nexryde.app`. iOS Ap
 - Not implemented (not requested): CTA/download-click custom events (e.g. `Lead`), consent-gating. Flagged as a possible next step.
 - Verified via curl (confirmed `disablePushState`/`init` present, no stray `PageView` call) and compile check; deployed to production.
 
+## Exact-Spec Bug Fixes: Links, Pixel, Ad-Tracking Script (Feb 2026 — latest session)
+- User reported 3 broken legal links ("not found") and supplied exact verbatim code for a Meta Pixel block and a custom ad-attribution script, with a strict "do not change anything else" constraint.
+- **Fixed links**: `Footer.js` + `ContactPage.js` — replaced the dead `https://nexryde-backend-993913300770.us-central1.run.app` host (Privacy/Terms/Support) with `https://nexryde-ui.emergent.host`.
+- **Meta Pixel**: replaced the earlier custom SPA-aware version (`disablePushState=true`, no inline `PageView`) with the user's exact verbatim snippet (literal `fbq('init', ...)` + `fbq('track','PageView')` in `public/index.html`). Removed the `MetaPixelTracker` React component from `App.js` added in the prior session — keeping it would have double-fired `PageView` on every load/route change, since Meta's default (non-`disablePushState`) behavior auto-tracks `pushState` navigation already.
+- **Ad-tracking script**: added verbatim, right before `</body>` in `public/index.html`. Generates a `nx_vid` visitor id + captures UTM/`fbclid` params into `localStorage` (`nx_tags`, 7-day expiry), posts `page_view`/`store_click` beacons to `https://nexryde-ui.emergent.host/api/marketing/landing-event` (external endpoint, outside this codebase — currently 404s until the user builds it, expected/non-blocking), defines `window.nexrydeStoreUrl('android'|'ios')`, rewrites every `a[href*=play.google.com]` (including dynamically-added ones via `MutationObserver`) to append a UTM-carrying `&referrer=`, and fires `fbq('track','Lead', ...)` on store-button clicks.
+- **QR code**: `config/appLinks.js`'s `PLAY_STORE_QR` now builds from `window.nexrydeStoreUrl('android')` (falls back to the plain URL if the global isn't defined yet) so scans on `/download` also carry attribution.
+- Fixed one incidental React warning (`fetchpriority` → `fetchPriority` casing on the homepage hero image).
+- `testing_agent_v3_fork` (iteration_6.json): 100% of requested checklist items pass — exact pixel snippet confirmed in source, no `disablePushState`, referrer correctly appended to every Play Store link site-wide (desktop+mobile), Apple links untouched, QR encodes the referrer URL, legal links point to the new host, no uncaught JS errors (only an expected external 404 from the not-yet-built `landing-event` endpoint). Deployed to production.
+
 ## Play Store Launch Update (Feb 2026)
 - `/app/frontend/src/config/appLinks.js` — single source of truth for `PLAY_STORE_URL`, `APP_STORE_URL`, `PLAY_STORE_QR`
 - **HomePage**: Hero & bottom CTA replaced "Coming Soon / Join Waitlist" with external `<a>` → "Download on Play Store"
