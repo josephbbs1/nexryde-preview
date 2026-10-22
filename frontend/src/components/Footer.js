@@ -143,17 +143,17 @@ export default function Footer() {
             <h4 className="font-['Unbounded'] text-sm font-bold text-white mb-4">Legal</h4>
             <ul className="flex flex-col gap-0 md:gap-3">
               <li>
-                <a href="https://nexryde-backend-993913300770.us-central1.run.app/privacy-policy" target="_blank" rel="noopener noreferrer" data-testid="footer-privacy-link" className="inline-flex items-center min-h-[44px] md:min-h-0 text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
+                <a href="https://nexryde-ui.emergent.host/privacy-policy" target="_blank" rel="noopener noreferrer" data-testid="footer-privacy-link" className="inline-flex items-center min-h-[44px] md:min-h-0 text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
                   Privacy Policy
                 </a>
               </li>
               <li>
-                <a href="https://nexryde-backend-993913300770.us-central1.run.app/terms-of-service" target="_blank" rel="noopener noreferrer" data-testid="footer-terms-link" className="inline-flex items-center min-h-[44px] md:min-h-0 text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
+                <a href="https://nexryde-ui.emergent.host/terms-of-service" target="_blank" rel="noopener noreferrer" data-testid="footer-terms-link" className="inline-flex items-center min-h-[44px] md:min-h-0 text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
                   Terms of Service
                 </a>
               </li>
               <li>
-                <a href="https://nexryde-backend-993913300770.us-central1.run.app/support-page" target="_blank" rel="noopener noreferrer" data-testid="footer-support-link" className="inline-flex items-center min-h-[44px] md:min-h-0 text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
+                <a href="https://nexryde-ui.emergent.host/support-page" target="_blank" rel="noopener noreferrer" data-testid="footer-support-link" className="inline-flex items-center min-h-[44px] md:min-h-0 text-sm text-gray-400 hover:text-[#4ade80] transition-colors font-['Chivo']">
                   Support Center
                 </a>
               </li>

@@ -194,7 +194,7 @@ export default function ContactPage() {
                   <h3 className="font-['Unbounded'] font-bold text-base text-white mb-4">Legal & Support</h3>
                   <div className="space-y-3">
                     <a
-                      href="https://nexryde-backend-993913300770.us-central1.run.app/privacy-policy"
+                      href="https://nexryde-ui.emergent.host/privacy-policy"
                       target="_blank"
                       rel="noopener noreferrer"
                       data-testid="contact-privacy-link"
@@ -203,7 +203,7 @@ export default function ContactPage() {
                       Privacy Policy <span className="text-xs text-gray-600">→</span>
                     </a>
                     <a
-                      href="https://nexryde-backend-993913300770.us-central1.run.app/terms-of-service"
+                      href="https://nexryde-ui.emergent.host/terms-of-service"
                       target="_blank"
                       rel="noopener noreferrer"
                       data-testid="contact-terms-link"
@@ -212,7 +212,7 @@ export default function ContactPage() {
                       Terms of Service <span className="text-xs text-gray-600">→</span>
                     </a>
                     <a
-                      href="https://nexryde-backend-993913300770.us-central1.run.app/support-page"
+                      href="https://nexryde-ui.emergent.host/support-page"
                       target="_blank"
                       rel="noopener noreferrer"
                       data-testid="contact-support-link"
