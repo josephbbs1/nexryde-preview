@@ -35,6 +35,17 @@ function ScrollToTop() {
   return null;
 }
 
+// Fires a Meta Pixel PageView on first load and on every client-side route
+// change (the base script in public/index.html only initializes the pixel
+// and intentionally does not call PageView itself, to avoid double-counting).
+function MetaPixelTracker() {
+  const location = useLocation();
+  useEffect(() => {
+    window.fbq?.("track", "PageView");
+  }, [location.pathname, location.search]);
+  return null;
+}
+
 function AppLayout() {
   useBadgeRemover();
   const { pathname } = useLocation();
@@ -45,6 +56,7 @@ function AppLayout() {
   return (
     <div className="App min-h-screen bg-[#0a0e1a]">
       <ScrollToTop />
+      <MetaPixelTracker />
       {!hideSharedChrome && <Navbar />}
       <main>
         <Routes>

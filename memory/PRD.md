@@ -70,6 +70,14 @@ App is **now live on Google Play Store** (Feb 2026) at `com.nexryde.app`. iOS Ap
 - JS (604KB) and CSS (96KB) bundles were already gzip-compressed with long-lived immutable cache headers (platform default via Cloudflare) — not a bottleneck. `AboutPage.js`'s Unsplash image was already correctly size-constrained (`w=800&q=80`); it was only the brand-new `HomePage.js` hero image that was missing this.
 - Self-tested via curl (file size before/after) and a visual screenshot confirming no quality loss; deployed to production (`nexrydeapp.com`) via the deployment pipeline.
 
+## Meta Pixel Activated (Feb 2026 — latest session)
+- User provided their real Meta Pixel ID (3704259373055072) and the standard base snippet, previously left disabled by their own choice during the driver-onboarding page build.
+- Called `integration_playbook_expert_v2` for the correct SPA pattern (raw script tags only fire `PageView` once on full page load; this app is a client-side-routed React SPA so that alone would under-report page views).
+- Implemented: base `fbq('init', ...)` script added to `public/index.html` with `fbq.disablePushState = true` (disables Meta's own automatic history-listener to avoid double counting) and intentionally **no** inline `PageView` call. A new `MetaPixelTracker` component in `App.js` (same `useLocation` pattern as the existing `ScrollToTop` component) calls `fbq('track', 'PageView')` on initial mount and on every client-side route change, so every page (not just the first load) is tracked exactly once.
+- Pixel ID is hardcoded (not a secret — it's a public client-side identifier, same category as a Google Analytics ID) per the integration playbook's guidance.
+- Not implemented (not requested): CTA/download-click custom events (e.g. `Lead`), consent-gating. Flagged as a possible next step.
+- Verified via curl (confirmed `disablePushState`/`init` present, no stray `PageView` call) and compile check; deployed to production.
+
 ## Play Store Launch Update (Feb 2026)
 - `/app/frontend/src/config/appLinks.js` — single source of truth for `PLAY_STORE_URL`, `APP_STORE_URL`, `PLAY_STORE_QR`
 - **HomePage**: Hero & bottom CTA replaced "Coming Soon / Join Waitlist" with external `<a>` → "Download on Play Store"
