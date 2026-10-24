@@ -87,6 +87,10 @@ App is **now live on Google Play Store** (Feb 2026) at `com.nexryde.app`. iOS Ap
 - Fixed one incidental React warning (`fetchpriority` → `fetchPriority` casing on the homepage hero image).
 - `testing_agent_v3_fork` (iteration_6.json): 100% of requested checklist items pass — exact pixel snippet confirmed in source, no `disablePushState`, referrer correctly appended to every Play Store link site-wide (desktop+mobile), Apple links untouched, QR encodes the referrer URL, legal links point to the new host, no uncaught JS errors (only an expected external 404 from the not-yet-built `landing-event` endpoint). Deployed to production.
 
+## App Store Campaign Link (Feb 2026 — latest session)
+- Follow-up surgical edit (3 exact lines) to the same ad-tracking script: App Store buttons now resolve to `https://apps.apple.com/app/apple-store/id6766440778?pt=128351096&ct=<utm_campaign|utm_source|'nexryde', sanitized, 40 chars>&mt=8` instead of the plain App Store URL, so Apple Search Ads / App Store Connect can attribute iPhone installs per campaign. `tagPlayLinks()` (in `public/index.html`) now also retags every `a[href*=apps.apple.com]` the same way Google Play links are retagged (initial pass + `MutationObserver`). No App Store QR exists anywhere in the codebase, so that part of the request was a confirmed no-op.
+- `testing_agent_v3_fork` (iteration_7.json): 100% pass — exact Apple URL verified on all 4 homepage Apple buttons + iOS mobile sticky bar across multiple UTM scenarios (campaign present, source-only fallback, no-UTM fallback to `nexryde`, special-character sanitization), Google Play referrer logic confirmed unaffected, zero console errors. Deployed to production.
+
 ## Play Store Launch Update (Feb 2026)
 - `/app/frontend/src/config/appLinks.js` — single source of truth for `PLAY_STORE_URL`, `APP_STORE_URL`, `PLAY_STORE_QR`
 - **HomePage**: Hero & bottom CTA replaced "Coming Soon / Join Waitlist" with external `<a>` → "Download on Play Store"

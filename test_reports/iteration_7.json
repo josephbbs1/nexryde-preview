@@ -1,0 +1,17 @@
+{
+  "summary": "Frontend-only verification of the App Store campaign-link change in public/index.html. ALL PASS. git diff confirms only the 3 intended edits in index.html (IOS const, nexrydeStoreUrl('ios') ct query, Apple loop in tagPlayLinks). (a) PASS - on /?utm_source=facebook&utm_campaign=test at 390x844 (iPhone UA and Android UA), all 4 Apple buttons (home-hero/ride-cta/drive-cta/final -apple-btn) plus the iOS mobile sticky bar Download button (home-mobile-sticky-download-btn, appears on mid-page scroll and is rendered later -> confirms MutationObserver tagging) have href EXACTLY https://apps.apple.com/app/apple-store/id6766440778?pt=128351096&ct=test&mt=8. No App Store links exist on Navbar/Footer/Download/other pages (they show 'coming soon', not links) - confirmed 0 apps.apple.com anchors on /features,/download,/about,/contact,/blog,/safety,/how-it-works. (b) PASS - Google Play hrefs still carry &referrer=utm_source%3Dfacebook%26utm_campaign%3Dtest%26nx_vid%3Dv_... on all pages. (c) PASS - zero console errors and zero pageerrors across homepage and 7 other pages (the landing-event beacon is sent via sendBeacon so no 404 console line appeared this run). Extra ct cases: utm_campaign=NEXRYDE_RIDER_TEST -> ct=NEXRYDE_RIDER_TEST; no UTM (fresh context) -> ct=nexryde; utm_source only (tiktok) -> ct=tiktok; 'Summer Sale!/2026' -> ct=Summer-Sale-2026. Regression: fbq defined; clicking Apple/Play fires store_click beacons (3 landing-event POSTs incl. page_view) and fbq('track','Lead',{content_name:'App Store'|'Google Play'}); Apple href unchanged after click; /download QR still Play Store URL with &referrer=; no horizontal scroll at 390px; homepage visuals intact.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "MutationObserver watches childList only; if a React re-render ever swaps an existing anchor's href attribute from a Play URL to an Apple URL in-place (e.g. sticky bar isIOS toggle after it is already mounted) it would not be retagged. Currently not an issue because isIOS is set on mount before the sticky bar can appear. Optional hardening: add attributes:true, attributeFilter:['href'] (safe because the function only rewrites untagged hrefs, so no loop).",
+    "Function name tagPlayLinks now also tags Apple links - cosmetic naming only, left as-is per user's 'change nothing else' constraint."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Iteration 7 verified Apple campaign link (pt=128351096&ct=<campaign|source|nexryde>&mt=8) on the 4 homepage Apple buttons + iOS sticky bar. Apple links only exist on HomePage.js. Use fresh browser contexts when testing UTM fallback because nx_tags persists in localStorage for 7 days."
+}
