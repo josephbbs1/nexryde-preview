@@ -6,7 +6,7 @@ const APPLE_STORE_URL = "https://apps.apple.com/app/id6766440778";
 const WHATSAPP_URL = "https://wa.me/2348089297811";
 const ICON_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/bsbdyixh_nexryde%20icon.jpeg";
 const HERO_IMAGE_URL = "https://images.unsplash.com/photo-1618298363483-e31a31f1a1e2?crop=entropy&cs=srgb&fm=jpg&w=1000&q=80";
-const SUB_FEE = 18000;
+const PLANS = { monthly: 18000, weekly: (5000 * 52) / 12 };
 
 function naira(n) {
   return "\u20A6" + Math.round(n).toLocaleString("en-NG");
@@ -17,7 +17,7 @@ const CheckIcon = () => <path d="M5 12.5l4.5 4.5L19 7.5" />;
 const WhatsAppIcon = () => <path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1121 11.5z" />;
 
 const riderFeatures = [
-  { icon: <><path d="M3 12V4h8l10 10-8 8L3 12z" /><circle cx="7.5" cy="8.5" r="1.3" /></>, title: "Good fares on long trips", desc: "Our pricing stays fair over long distances, so a trip across town does not have to hurt." },
+  { icon: <><path d="M3 12V4h8l10 10-8 8L3 12z" /><circle cx="7.5" cy="8.5" r="1.3" /></>, title: "Launch discount on every trip", desc: "25% to 50% off every ride for a full year, on top of fair pricing over long distances." },
   { icon: <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.3 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z" />, title: "Ride again with drivers you trust", desc: "Save the drivers you like. When one is online, tap Ride with them and book in one step." },
   { icon: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></>, title: "Pickup code on every ride", desc: "Give your driver your 4-digit code before the trip starts, so you know you are in the right car." },
   { icon: <><path d="M12 3l9.5 17h-19L12 3z" /><path d="M12 10v4M12 17.2v.1" /></>, title: "SOS with direct police contact", desc: "Emergency help is one tap away during every trip, with direct contact to the police." },
@@ -35,7 +35,7 @@ const riderSteps = [
 
 const driveFacts = [
   { k: "0%", v: <>Commission on every trip you drive. <b>The whole fare is yours.</b></> },
-  { k: naira(18000), v: "Flat per month, however much you earn. Fifty trips or five hundred, the price is the same." },
+  { k: naira(5000), v: <>A week, or <b>{naira(18000)} a month</b>. Pick the plan that suits you. Fifty trips or five hundred, your price stays the same.</> },
   { k: "30 days", v: <>Free driving to start. <b>A day only counts when you drive</b>, so you see the app work before you pay.</> },
 ];
 
@@ -79,7 +79,8 @@ const needsList = [
 const towns = ["Ikeja", "Victoria Island", "Ikoyi", "Lekki", "Ajah", "Yaba", "Surulere", "Gbagada", "Maryland", "Magodo", "Ogba", "Ikorodu", "Oshodi", "Festac", "Apapa", "Ikotun", "Agege", "Ojo", "Epe", "Badagry"];
 
 const riderFaqs = [
-  { q: "How do I pay for my ride?", a: <>You pay your driver directly at the end of the trip, <b>in cash or by bank transfer</b>. You do not need a card or a wallet in the app.</>, open: true },
+  { q: "Is there a discount for riders?", a: <>Yes. Our launch discount gives riders <b>25% to 50% off every trip for a full year</b>.</>, open: true },
+  { q: "How do I pay for my ride?", a: <>You pay your driver directly at the end of the trip, <b>in cash or by bank transfer</b>. You do not need a card or a wallet in the app.</> },
   { q: "How do I know I am in the right car?", a: <>Every ride has a <b>4-digit pickup code</b>. Give it to your driver before the trip starts. Check the car and the driver&rsquo;s name in the app too.</> },
   { q: "Can I ride with the same driver again?", a: <>Yes. Save a driver you like and they appear under Drivers you trust. When they are online, tap <b>Ride with</b> their name.</> },
   { q: "What if something goes wrong on a trip?", a: <>Tap SOS for emergency help with <b>direct police contact</b>, and share your live trip with family or friends so they can follow you.</> },
@@ -87,11 +88,11 @@ const riderFaqs = [
 ];
 
 const driverFaqs = [
-  { q: "How much does Nexryde cost?", a: <><b>{naira(18000)} a month, flat.</b> There is no commission on any trip. Your first 30 driving days are free, and a day only counts when you drive.</>, open: true },
+  { q: "How much does Nexryde cost?", a: <><b>{naira(5000)} a week or {naira(18000)} a month.</b> You choose the plan that suits you, and the monthly plan works out cheaper. There is no commission on any trip. Your first 30 driving days are free, and a day only counts when you drive.</>, open: true },
   { q: "How do I get paid?", a: "The rider pays you directly at the end of every trip, in cash or by bank transfer. Nexryde never holds your money, so there is nothing to withdraw and nothing to wait for." },
   { q: "Can I still drive on other apps?", a: "Yes. Nexryde does not lock you in. You can keep other apps while you build up your passengers on Nexryde." },
   { q: "What if a rider refuses to pay?", a: "Report it in the app through Nexryde Shield. Our team reviews every report and acts on the rider's account." },
-  { q: "How do I pay the subscription?", a: "Inside the app, by card or bank transfer. You only start paying after your 30 free driving days are used." },
+  { q: "How do I pay the subscription?", a: "Inside the app, by card or bank transfer, weekly or monthly. You only start paying after your 30 free driving days are used." },
 ];
 
 const rateOptions = [0.10, 0.20, 0.25, 0.30];
@@ -116,6 +117,7 @@ export default function HomePage() {
   const [isIOS, setIsIOS] = useState(false);
   const [gross, setGross] = useState(400000);
   const [rate, setRate] = useState(0.25);
+  const [plan, setPlan] = useState("monthly");
   const [showMobileBar, setShowMobileBar] = useState(false);
   const heroStoresRef = useRef(null);
   const finalStoresRef = useRef(null);
@@ -142,7 +144,7 @@ export default function HomePage() {
   }, []);
 
   const keepOld = gross * (1 - rate);
-  const keepNew = gross - SUB_FEE;
+  const keepNew = gross - PLANS[plan];
   const gain = keepNew - keepOld;
   const grossPct = ((gross - 100000) / (1000000 - 100000)) * 100;
   const oldBarPct = Math.max(0, (keepOld / gross) * 100);
@@ -150,6 +152,13 @@ export default function HomePage() {
 
   return (
     <div className="nx-home" data-testid="home-page">
+      <div className="promo" data-testid="home-promo-bar">
+        <div className="wrap promo-in">
+          <span className="promo-tag">Launch offer</span>
+          <span>Riders get <b>25% to 50% off every trip</b> for a full year. Drivers pay <b>0% commission</b>.</span>
+          <a href="#download">Get the app</a>
+        </div>
+      </div>
       <header className="top">
         <div className="wrap">
           <a href="#top" aria-label="Nexryde home" className="brand" data-testid="home-header-logo">
@@ -178,10 +187,22 @@ export default function HomePage() {
                 <StoreButtons isIOS={isIOS} testPrefix="home-hero" />
               </div>
               <p className="free">Free to download on Android and iPhone.</p>
+              <div className="deal" aria-label="Launch offer" data-testid="home-hero-deal-card">
+                <div>
+                  <p className="deal-k">Riders &middot; launch discount</p>
+                  <p className="deal-v">Up to 50% off</p>
+                  <p className="deal-s">25% to 50% off every trip for a full year</p>
+                </div>
+                <div>
+                  <p className="deal-k">Drivers</p>
+                  <p className="deal-v">0% commission</p>
+                  <p className="deal-s">Keep 100% of every fare. First 30 driving days free</p>
+                </div>
+              </div>
               <div className="paths">
                 <a className="path" href="#ride" data-testid="home-path-ride">
                   <span className="path-k">I want to ride <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><ArrowIcon /></svg></span>
-                  <span className="path-v">Good fares, pickup code and direct police contact</span>
+                  <span className="path-v">Up to 50% off every trip for a year, plus a pickup code and police contact</span>
                 </a>
                 <a className="path" href="#drive" data-testid="home-path-drive">
                   <span className="path-k">I want to drive <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><ArrowIcon /></svg></span>
@@ -205,6 +226,7 @@ export default function HomePage() {
             <div className="sec-head">
               <p className="eyebrow">For riders</p>
               <h2>Ride with drivers <em>you trust.</em></h2>
+              <p>Our launch discount gives you 25% to 50% off every trip for a full year. You pay your driver directly at the end of the ride, in cash or by transfer.</p>
             </div>
             <div className="ride-grid">
               <ul className="feats">
@@ -257,6 +279,7 @@ export default function HomePage() {
             <div className="sec-head">
               <p className="eyebrow">For drivers</p>
               <h2>Drive and keep <em>100% of every fare.</em></h2>
+              <p>Nexryde takes no commission. Your rider pays you directly, and you pay a small weekly or monthly subscription instead.</p>
             </div>
 
             <div className="offer">
@@ -281,7 +304,7 @@ export default function HomePage() {
             <div className="calc" id="calculator" data-testid="home-calculator-section">
               <div className="calc-in">
                 <h3>See how much more you would keep</h3>
-                <p className="calc-sub">Set what you collect in fares in a normal month, then pick the commission you pay now.</p>
+                <p className="calc-sub">Set what you collect in fares in a normal month, pick the commission you pay now, then pick your Nexryde plan.</p>
                 <label className="lbl" htmlFor="gross">Your fares in a month</label>
                 <p className="gross num"><span data-testid="home-gross-output">{naira(gross)}</span></p>
                 <input
@@ -306,6 +329,17 @@ export default function HomePage() {
                   ))}
                 </div>
                 <p className="hint">Not sure? Most ride-hailing apps take between 20% and 30%.</p>
+                <span className="lbl" id="planLbl">Your Nexryde plan</span>
+                <div className="chips plans" role="radiogroup" aria-labelledby="planLbl">
+                  <label className={plan === "monthly" ? "on" : ""}>
+                    <input type="radio" name="plan" checked={plan === "monthly"} onChange={() => setPlan("monthly")} data-testid="home-plan-monthly" />
+                    {naira(18000)} a month
+                  </label>
+                  <label className={plan === "weekly" ? "on" : ""}>
+                    <input type="radio" name="plan" checked={plan === "weekly"} onChange={() => setPlan("weekly")} data-testid="home-plan-weekly" />
+                    {naira(5000)} a week
+                  </label>
+                </div>
               </div>
               <div className="calc-out" aria-live="polite">
                 <div className="bars">
@@ -326,14 +360,14 @@ export default function HomePage() {
                     </>
                   ) : (
                     <>
-                      <p className="gain-m">Nexryde pays off above <b className="num">{naira(SUB_FEE / rate)}</b> a month</p>
-                      <p className="gain-y">At {Math.round(rate * 100)}% commission, the flat subscription costs less once you collect more than that. Every extra trip after it is yours in full.</p>
+                      <p className="gain-m">Nexryde pays off above <b className="num">{naira(PLANS[plan] / rate)}</b> a month</p>
+                      <p className="gain-y">At {Math.round(rate * 100)}% commission, your Nexryde plan costs less once you collect more than that. Every extra trip after it is yours in full.</p>
                     </>
                   )}
                 </div>
               </div>
             </div>
-            <p className="foot">The Nexryde figure is your monthly fares minus the {naira(18000)} subscription. Fuel and car costs are the same on any app, so both sides leave them out.</p>
+            <p className="foot">The Nexryde figure is your monthly fares minus your plan: {naira(18000)} a month, or {naira(5000)} a week (about {naira(PLANS.weekly)} a month). Fuel and car costs are the same on any app, so both sides leave them out.</p>
 
             <div className="pause" data-testid="home-pause-trip-section">
               <div>
@@ -466,8 +500,8 @@ export default function HomePage() {
                 <StoreButtons isIOS={isIOS} testPrefix="home-final" />
               </div>
               <div className="duo">
-                <div><b>Riding?</b><span>Good fares, pickup code, police contact and drivers you trust.</span></div>
-                <div><b>Driving?</b><span>0% commission, paid waiting time and your first 30 driving days free.</span></div>
+                <div><b>Riding?</b><span>Up to 50% off every trip for a year, plus a pickup code, police contact and drivers you trust.</span></div>
+                <div><b>Driving?</b><span>0% commission, so you keep 100% of every fare. Your first 30 driving days are free.</span></div>
               </div>
             </div>
           </div>
@@ -492,7 +526,7 @@ export default function HomePage() {
 
       {showMobileBar && (
         <div className="mbar" data-testid="home-mobile-sticky-bar">
-          <div><strong>Get Nexryde</strong><span>Free for riders and drivers</span></div>
+          <div><strong>Up to 50% off rides</strong><span>0% commission for drivers</span></div>
           <a
             className="btn"
             href={isIOS ? APPLE_STORE_URL : PLAY_STORE_URL}
