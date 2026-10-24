@@ -165,7 +165,7 @@
         (function () {
           var API = 'https://nexryde-ui.emergent.host/api/marketing/landing-event';
           var PLAY = 'https://play.google.com/store/apps/details?id=com.nexryde.app';
-          var IOS = 'https://apps.apple.com/app/id6766440778';
+          var IOS = 'https://apps.apple.com/app/apple-store/id6766440778';
           var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
           function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
           function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -187,7 +187,10 @@
             try { fetch(API, { method: 'POST', body: data, keepalive: true, mode: 'no-cors', headers: { 'Content-Type': 'text/plain' } }); } catch (e) {}
           }
           window.nexrydeStoreUrl = function (which) {
-            if (which === 'ios') return IOS;
+            if (which === 'ios') {
+              var ct = String(tags.utm_campaign || tags.utm_source || 'nexryde').replace(/[^A-Za-z0-9_-]+/g, '-').slice(0, 40) || 'nexryde';
+              return IOS + '?pt=128351096&ct=' + encodeURIComponent(ct) + '&mt=8';
+            }
             var ref = [];
             KEYS.forEach(function (k) { if (tags[k]) ref.push(k + '=' + encodeURIComponent(tags[k])); });
             ref.push('nx_vid=' + vid);
@@ -198,6 +201,10 @@
             var links = document.querySelectorAll('a[href*="play.google.com"]');
             for (var i = 0; i < links.length; i++) {
               if ((links[i].getAttribute('href') || '').indexOf('referrer=') === -1) links[i].setAttribute('href', window.nexrydeStoreUrl('android'));
+            }
+            var apple = document.querySelectorAll('a[href*="apps.apple.com"]');
+            for (var j = 0; j < apple.length; j++) {
+              if ((apple[j].getAttribute('href') || '').indexOf('pt=128351096') === -1) apple[j].setAttribute('href', window.nexrydeStoreUrl('ios'));
             }
           }
           function startTagging() {
