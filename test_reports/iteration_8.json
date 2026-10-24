@@ -1,0 +1,28 @@
+{
+  "summary": "Frontend-only test of the NEXRYDE Launch Offer rollout on '/' (desktop 1920x1080 + mobile 360/390/414). All 12 review items PASS. Promo bar is the first child of home-page, position static (scrolls away, top=-6317 after scrolling), sits above the sticky header, shows the LAUNCH OFFER tag and copy, and 'Get the app' goes to #download. Hero deal card sits right after the '.free' line and before '.paths'. It has 2 columns on desktop (257px 257px) and 1 column on mobile. Copy matches the spec exactly. Rider path card is updated and the driver path card is unchanged. #ride has the new intro. Ride feature 0 is 'Launch discount on every trip'; features 1-7 are unchanged (checked with git diff and in the DOM). #drive has the new intro. Drive facts are 0% / ₦5,000 (with '...or ₦18,000 a month') / 30 days. Calculator plan radiogroup: monthly is the default, and switching updates outputs live. Math checked: 400k@25% gives ₦382,000/+₦82,000 on monthly and ₦378,333/+₦78,333 on weekly. 100k@10% gives 'pays off above ₦180,000' on monthly and '₦216,667' on weekly. 100k@20% weekly gives '₦108,333'. 100k@30% weekly gives +₦8,333. 1m@30% weekly gives ₦978,333. Bar widths update. Clicking a label and pressing arrow keys both work, and there is a visible focus outline. The foot note shows both plans (about ₦21,667/month). Rider FAQ has 6 items with item 0 open by default and item 1 closed. Driver FAQ has 5 items with the updated item 0 and item 4 answers. Accordions open and close. Download duo cards and the mobile sticky bar copy are updated. Mobile: no horizontal scroll at 360/390/414, deal card stacks, plan chips are 54px tall with no text overflow. Regression: fbq and nexrydeStoreUrl are defined. All 4 Apple links carry pt=128351096&ct=nexryde&mt=8. Play links carry the referrer nx_vid. No console or page errors. git diff HEAD~1 shows only the intended changes. Privacy/Terms/Support links live in the shared Footer.js on other routes; it was not modified and the homepage has never shown them. One environment finding: the public/index.html meta changes were NOT being served by the CRA dev server until I restarted the frontend. After 'supervisorctl restart frontend' the new description/og/twitter tags are served.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "public/index.html meta tags", "issue": "The CRA dev server does not hot-reload public/index.html, so the old description/og/twitter text kept being served until the frontend was restarted. Fixed by restarting the frontend; production builds will pick up the change.", "affected_selectors": ["meta[name=description]", "meta[property='og:description']", "meta[name='twitter:description']"]}
+    ],
+    "design_issues": [
+      {"screen": "Promo bar at 360-414px", "issues": ["The bar is about 122px tall (tag, 2 lines of copy, 'Get the app' on its own line), which pushes the hero down noticeably on small phones. Optional: shorten the copy or put the link inline. Not a bug."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "None blocking. Remember to restart the frontend (or rebuild) after editing public/index.html in preview so the new meta tags are served.",
+    "Optional: make the mobile promo bar more compact."
+  ],
+  "critical_code_review_comments": [
+    "HomePage.js is 544 lines, under the 700-line limit. The PLANS constant is used consistently for keepNew, gain, pays-off and the foot note.",
+    "Plan radios have data-testids and role=radiogroup with aria-labelledby=planLbl. Good for accessibility."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Iteration 8 checked the launch-offer content and the calculator plan selector (home-plan-monthly/weekly; weekly = 5000*52/12). The homepage uses its own footer (home-footer) with section anchors only; legal links are in components/Footer.js on other routes. After editing public/index.html, restart the frontend in preview to see the change."
+}

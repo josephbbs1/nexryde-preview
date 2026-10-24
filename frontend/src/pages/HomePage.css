@@ -318,7 +318,8 @@
   .nx-home footer .wrap{padding-bottom:40px}
   .nx-home .deal{grid-template-columns:1fr;max-width:420px}
   .nx-home .deal > div + div{border-left:0;border-top:1.5px dashed var(--line)}
-  .nx-home .promo-in{font-size:13.5px}
+  .nx-home .promo-in{font-size:13.5px;padding-block:8px;gap:4px 10px}
+  .nx-home .promo-tag{font-size:10.5px;padding:2px 8px}
 }
 @media (max-width:480px){
   .nx-home .sec{padding-block:44px}
