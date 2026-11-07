@@ -393,7 +393,7 @@ function renderPost(post) {
         <a href="/blog">Blog</a>
         <a href="/download">Download</a>
       </div>
-      <a class="nav-cta" href="${esc(PLAY_STORE_URL)}" target="_blank" rel="noopener">Get the App</a>
+      <a class="nav-cta" href="${esc(SITE_URL)}/api/app" rel="noopener">Get the App</a>
     </div>
   </nav>
 

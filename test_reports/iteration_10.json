@@ -1,0 +1,26 @@
+{
+  "summary": "Iteration 10 checked the fixes for the iteration_9 bugs. Backend: 18/18 pytest passed. Coverage: /api/app on Android stays 302 to the Play Store with the referrer; on iPhone and iPad it is now 302 directly to apps.apple.com/app/apple-store/id6766440778?pt=128351096&ct=<campaign>&mt=8, with ct falling back to utm_source and then to 'nexryde', and sanitized; on desktop it is 302 to /download?desktop=1 with UTMs; earlier contact/waitlist tests still pass. Static blog HTML (served directly): it has fbq init 3704259373055072, nexrydeStoreUrl and landing-event. Its bottom CTA has 2 buttons, Play Store and App Store, and at runtime both carry tracking tags (App Store gets pt/ct=TESTC/mt=8). The FAQ now says nexrydeapp.com/app and has no 'coming soon'. /download: appstore-download-btn is a real <a> link to the App Store with pt/ct/mt and is not disabled; there is no SOON badge; the eyebrow reads 'Now Live on Google Play & App Store' (shown in uppercase by CSS); the QR img is width/height 220 and renders at 220x220; CLS is 0 on desktop and mobile. The ?ios=1 banner now says NEXRYDE is live on the App Store. The footer-appstore-link on /about, /features and /download is a real <a> with target=_blank and a LIVE badge. /features bottom CTA has features-playstore-btn and features-appstore-btn, both real links, and no 'coming soon' text. Regression on the homepage (390px wide): fbq and nexrydeStoreUrl are defined; Play links get the referrer and App Store links get ct=TESTH; the promo bar, hero deal card, calculator and weekly plan selection work; the mobile sticky bar stays fixed. No console errors on any page tested.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Static blog post header", "issues": ["The 'Get the App' header button in the static blog HTML always points to the Play Store, even on iPhone. Optional: point it to /app (smart redirect) so iOS users reach the App Store."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_app_redirect_iter10.py", "/app/backend/tests/test_nexryde.py", "/app/test_reports/pytest/pytest_results_iter10.xml"],
+  "action_items": [
+    "OPTIONAL: In prerender-blog-og.mjs, point the header 'Get the App' button to /app (smart redirect) instead of a hardcoded Play Store link.",
+    "OPTIONAL: The SmartAppRedirect.js doc comment still uses the nexryde.com domain (only a comment)."
+  ],
+  "critical_code_review_comments": [
+    "In the server.py /api/app route, db.app_clicks.insert_one is a synchronous pymongo call inside an async route, so it blocks the event loop. This was already there before; consider motor or run_in_threadpool.",
+    "_detect_platform: Android is checked first, which is correct. iPadOS desktop-mode Safari UAs ('Macintosh' without 'Mobile') will be routed to /download. That is acceptable."
+  ],
+  "updated_files": ["/app/backend/tests/test_app_redirect_iter10.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None. The earlier test_nexryde.py waitlist/contact tests insert test records, as in previous iterations. The /api/app redirect tests log about 7 records in app_clicks.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "New regression file: test_app_redirect_iter10.py (iOS redirect to App Store directly, plus static blog HTML content assertions). Text styled with CSS uppercase (eyebrow) comes back in uppercase from inner_text, so compare without case. Homepage plan radios: click label:has([data-testid=home-plan-weekly])."
+}
