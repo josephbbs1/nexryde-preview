@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, Globe, Facebook, Instagram, Twitter, Apple } from "lucide-react";
-import { PLAY_STORE_URL } from "../config/appLinks";
+import { PLAY_STORE_URL, APP_STORE_URL } from "../config/appLinks";
 
 const ICON_URL = "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/bsbdyixh_nexryde%20icon.jpeg";
 
@@ -114,17 +114,20 @@ export default function Footer() {
               </div>
               <span className="ml-auto text-[10px] bg-[#4ade80]/15 text-[#4ade80] font-bold font-['Chivo'] px-2 py-1 rounded-full">LIVE</span>
             </a>
-            <div
-              data-testid="footer-appstore-placeholder"
-              className="inline-flex items-center gap-3 bg-[#0d1426] border border-white/5 rounded-xl px-4 py-3 mb-3 w-full opacity-70 cursor-not-allowed"
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="footer-appstore-link"
+              className="inline-flex items-center gap-3 bg-[#0d1426] border border-white/10 hover:border-[#4ade80]/50 rounded-xl px-4 py-3 mb-3 w-full transition-all duration-300 hover:shadow-[0_0_20px_rgba(74,222,128,0.15)]"
             >
-              <Apple size={22} className="text-gray-300" />
+              <Apple size={22} className="text-gray-200" />
               <div>
-                <p className="text-[10px] text-gray-500 font-['Chivo']">Coming soon on</p>
-                <p className="text-sm font-bold text-gray-300 font-['Unbounded']">App Store</p>
+                <p className="text-[10px] text-gray-400 font-['Chivo']">Download on the</p>
+                <p className="text-sm font-bold text-white font-['Unbounded']">App Store</p>
               </div>
-              <span className="ml-auto text-[10px] bg-white/5 text-gray-400 font-bold font-['Chivo'] px-2 py-1 rounded-full">SOON</span>
-            </div>
+              <span className="ml-auto text-[10px] bg-[#4ade80]/15 text-[#4ade80] font-bold font-['Chivo'] px-2 py-1 rounded-full">LIVE</span>
+            </a>
             <div className="mt-4">
               <p className="text-xs text-[#4ade80] font-['Unbounded'] tracking-widest uppercase mb-2">Available Nationwide</p>
               <p className="text-sm text-gray-400 font-['Chivo'] mb-1">

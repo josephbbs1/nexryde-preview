@@ -262,7 +262,7 @@ export const BLOG_POSTS = [
       {
         type: "ol",
         items: [
-          "<strong>Download NEXRYDE</strong> on the Google Play Store (iOS coming soon). The easiest link: <a href=\"/app\">nexryde.com/app</a> — it auto-routes to the store.",
+          "<strong>Download NEXRYDE</strong> on the Google Play Store or the App Store. The easiest link: <a href=\"/app\">nexrydeapp.com/app</a> — it auto-routes to the store.",
           "<strong>Sign up</strong> with your email and phone number.",
           "<strong>For drivers</strong>: submit your driver's license, vehicle documents, and a quick background check. Verification usually takes 24–48 hours.",
           "<strong>For riders</strong>: you're done — book your first ride instantly.",
@@ -317,7 +317,7 @@ export const BLOG_POSTS = [
           },
           {
             q: "How do I download NEXRYDE?",
-            a: "Open the Google Play Store and search 'NEXRYDE', or go to nexryde.com/app to be auto-redirected to the store. iOS App Store version is coming soon.",
+            a: "Open the Google Play Store or the App Store and search 'NEXRYDE', or go to nexrydeapp.com/app to be auto-redirected to the store.",
           },
         ],
       },

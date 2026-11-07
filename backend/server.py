@@ -82,6 +82,8 @@ async def health():
 # ----- Smart App Redirect (ASO deep-link) -----
 PLAY_STORE_BASE = "https://play.google.com/store/apps/details"
 PLAY_STORE_PACKAGE = "com.nexryde.app"
+APP_STORE_BASE = "https://apps.apple.com/app/apple-store/id6766440778"
+APP_STORE_PT = "128351096"
 UTM_KEYS = ("utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content")
 
 
@@ -135,11 +137,16 @@ async def smart_app_redirect(request: Request):
             params["referrer"] = urlencode(utms)
         return RedirectResponse(url=f"{PLAY_STORE_BASE}?{urlencode(params)}", status_code=302)
 
-    # iOS and desktop → bounce back to the download page
+    if platform == "ios":
+        ct_raw = utms.get("utm_campaign") or utms.get("utm_source") or "nexryde"
+        ct = re.sub(r"[^A-Za-z0-9_-]+", "-", ct_raw)[:40] or "nexryde"
+        params = {"pt": APP_STORE_PT, "ct": ct, "mt": "8"}
+        return RedirectResponse(url=f"{APP_STORE_BASE}?{urlencode(params)}", status_code=302)
+
+    # Desktop → bounce back to the download page
     origin = _frontend_origin(request)
-    ios_flag = "ios=1" if platform == "ios" else "desktop=1"
     extras = urlencode(utms)
-    tail = f"?{ios_flag}" + (f"&{extras}" if extras else "")
+    tail = "?desktop=1" + (f"&{extras}" if extras else "")
     target = f"{origin}/download{tail}" if origin else f"/download{tail}"
     return RedirectResponse(url=target, status_code=302)
 

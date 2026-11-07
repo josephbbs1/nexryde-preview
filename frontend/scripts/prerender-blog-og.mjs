@@ -27,6 +27,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = join(__dirname, "..", "public");
 const SITE_URL = (process.env.SITE_URL || "https://nexrydeapp.com").replace(/\/+$/, "");
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.nexryde.app";
+const APP_STORE_URL = "https://apps.apple.com/app/apple-store/id6766440778";
 
 const esc = (s = "") =>
   String(s)
@@ -138,6 +139,24 @@ function renderPost(post) {
   <meta name="author" content="${esc(post.author || "NEXRYDE Editorial")}" />
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
   <link rel="canonical" href="${esc(url)}" />
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '3704259373055072');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=3704259373055072&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="NEXRYDE" />
@@ -426,13 +445,82 @@ function renderPost(post) {
   </article>
 
   <div class="bottom-app-cta">
-    <a class="btn btn-primary" href="${esc(PLAY_STORE_URL)}" target="_blank" rel="noopener">Download NEXRYDE on Play Store</a>
+    <div class="cta-btns">
+      <a class="btn btn-primary" href="${esc(PLAY_STORE_URL)}" target="_blank" rel="noopener">Download NEXRYDE on Play Store</a>
+      <a class="btn btn-secondary" href="${esc(APP_STORE_URL)}" target="_blank" rel="noopener">Download on the App Store</a>
+    </div>
     <p>Nigeria's #1 driver-first ride-hailing app · 0% commission · 20 free trips</p>
   </div>
 
   <footer>
     © ${new Date().getFullYear()} NEXRYDE. Built in Nigeria, for Nigeria.
   </footer>
+
+  <script>
+  /* NEXRYDE ad tracking: counts visits and store-button taps. No name, phone or email is sent. */
+  (function () {
+    var API = 'https://nexryde-ui.emergent.host/api/marketing/landing-event';
+    var PLAY = 'https://play.google.com/store/apps/details?id=com.nexryde.app';
+    var IOS = 'https://apps.apple.com/app/apple-store/id6766440778';
+    var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    var vid = get('nx_vid');
+    if (!vid) { vid = 'v_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); put('nx_vid', vid); }
+    var q = new URLSearchParams(location.search);
+    var tags = {};
+    KEYS.forEach(function (k) { var v = q.get(k); if (v) tags[k] = v.slice(0, 100); });
+    var fbclid = !!q.get('fbclid');
+    if (fbclid && !tags.utm_source) tags.utm_source = 'facebook';
+    if (Object.keys(tags).length) { put('nx_tags', JSON.stringify({ t: tags, at: Date.now() })); }
+    else { try { var s = JSON.parse(get('nx_tags') || 'null'); if (s && Date.now() - s.at < 7 * 864e5) tags = s.t; } catch (e) {} }
+    function send(event, extra) {
+      var body = { event: event, vid: vid, path: location.pathname, ref: document.referrer || '', fbclid: fbclid };
+      KEYS.forEach(function (k) { if (tags[k]) body[k] = tags[k]; });
+      for (var k in extra) body[k] = extra[k];
+      var data = JSON.stringify(body);
+      try { if (navigator.sendBeacon && navigator.sendBeacon(API, new Blob([data], { type: 'text/plain' }))) return; } catch (e) {}
+      try { fetch(API, { method: 'POST', body: data, keepalive: true, mode: 'no-cors', headers: { 'Content-Type': 'text/plain' } }); } catch (e) {}
+    }
+    window.nexrydeStoreUrl = function (which) {
+      var ct = String(tags.utm_campaign || tags.utm_source || 'nexryde').replace(/[^A-Za-z0-9_-]+/g, '-').slice(0, 40) || 'nexryde';
+      if (which === 'ios') return IOS + '?pt=128351096&ct=' + encodeURIComponent(ct) + '&mt=8';
+      var ref = [];
+      KEYS.forEach(function (k) { if (tags[k]) ref.push(k + '=' + encodeURIComponent(tags[k])); });
+      ref.push('nx_vid=' + vid);
+      return PLAY + '&referrer=' + encodeURIComponent(ref.join('&'));
+    };
+    function tagLinks() {
+      var links = document.querySelectorAll('a[href*="play.google.com"]');
+      for (var i = 0; i < links.length; i++) {
+        if ((links[i].getAttribute('href') || '').indexOf('referrer=') === -1) links[i].setAttribute('href', window.nexrydeStoreUrl('android'));
+      }
+      var apple = document.querySelectorAll('a[href*="apps.apple.com"]');
+      for (var j = 0; j < apple.length; j++) {
+        if ((apple[j].getAttribute('href') || '').indexOf('pt=128351096') === -1) apple[j].setAttribute('href', window.nexrydeStoreUrl('ios'));
+      }
+    }
+    function startTagging() {
+      tagLinks();
+      try { new MutationObserver(tagLinks).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startTagging); else startTagging();
+    send('page_view', {});
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('play.google.com') !== -1) {
+        if (href.indexOf('referrer=') === -1) a.setAttribute('href', window.nexrydeStoreUrl('android'));
+        send('store_click', { store: 'android' });
+        if (window.fbq) window.fbq('track', 'Lead', { content_name: 'Google Play' });
+      } else if (href.indexOf('apps.apple.com') !== -1) {
+        send('store_click', { store: 'ios' });
+        if (window.fbq) window.fbq('track', 'Lead', { content_name: 'App Store' });
+      }
+    }, true);
+  })();
+  </script>
 </body>
 </html>
 `;

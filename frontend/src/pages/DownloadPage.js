@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { useMemo } from "react";
 import { CheckCircle, Smartphone, ArrowRight, Apple, QrCode, Sparkles } from "lucide-react";
 import { RevealSection, SectionLabel, ParticleBackground } from "../components/UIHelpers";
-import { PLAY_STORE_URL, PLAY_STORE_QR } from "../config/appLinks";
+import { PLAY_STORE_URL, PLAY_STORE_QR, APP_STORE_URL } from "../config/appLinks";
 
 const APP_SCREENSHOTS = [
   "https://customer-assets.emergentagent.com/job_nexryde-preview/artifacts/7l80k71g_nex2.jpg",
@@ -26,8 +26,8 @@ export default function DownloadPage() {
           <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12 py-3.5 flex items-center justify-center gap-3 text-center">
             <Apple size={18} className="text-[#3b82f6] flex-shrink-0" />
             <p className="text-sm text-gray-100 font-['Chivo']">
-              <strong className="text-[#3b82f6]">iOS coming soon.</strong>{" "}
-              NEXRYDE is live on Google Play — we'll ping you the moment the App Store build drops.
+              <strong className="text-[#3b82f6]">You're on iPhone.</strong>{" "}
+              NEXRYDE is live on the App Store — tap the App Store button below to install.
             </p>
           </div>
         </div>
@@ -52,7 +52,7 @@ export default function DownloadPage() {
                 transition={{ duration: 0.5 }}
               >
                 <span className="inline-flex items-center gap-2 text-xs tracking-[0.25em] uppercase font-bold text-[#4ade80] mb-4 font-['Chivo'] border border-[#4ade80]/30 rounded-full px-4 py-1">
-                  <Sparkles size={12} /> Now Live on Google Play
+                  <Sparkles size={12} /> Now Live on Google Play &amp; App Store
                 </span>
               </motion.div>
 
@@ -75,7 +75,7 @@ export default function DownloadPage() {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="text-gray-300 font-['Chivo'] text-lg leading-relaxed mb-8"
               >
-                NEXRYDE is officially live on the Google Play Store. Install the app in seconds
+                NEXRYDE is officially live on the Google Play Store and the App Store. Install the app in seconds
                 and start riding or driving with <strong className="text-white">100% earnings</strong>{" "}
                 — available nationwide across Nigeria.
               </motion.p>
@@ -106,17 +106,19 @@ export default function DownloadPage() {
                   </div>
                 </a>
 
-                <div
-                  data-testid="appstore-coming-soon-btn"
-                  className="flex items-center gap-3 bg-[#0d1426] border border-white/10 rounded-2xl px-5 py-4 opacity-80 cursor-not-allowed"
+                <a
+                  href={APP_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="appstore-download-btn"
+                  className="group flex items-center gap-3 bg-[#0d1426] border border-white/10 hover:border-[#4ade80]/40 rounded-2xl px-5 py-4 transition-all duration-300 hover:shadow-[0_0_25px_rgba(74,222,128,0.25)] active:scale-95"
                 >
                   <Apple size={30} className="text-gray-200" />
                   <div className="text-left">
-                    <p className="text-[10px] font-['Chivo'] uppercase tracking-widest text-gray-500">Coming soon on</p>
-                    <p className="font-black font-['Unbounded'] text-base leading-tight text-gray-200">App Store</p>
+                    <p className="text-[10px] font-['Chivo'] uppercase tracking-widest text-gray-400">Download on the</p>
+                    <p className="font-black font-['Unbounded'] text-base leading-tight text-white">App Store</p>
                   </div>
-                  <span className="ml-1 text-[10px] bg-white/5 text-gray-400 font-bold font-['Chivo'] px-2 py-0.5 rounded-full">SOON</span>
-                </div>
+                </a>
               </motion.div>
 
               <motion.p
@@ -126,7 +128,7 @@ export default function DownloadPage() {
                 className="text-xs text-gray-500 font-['Chivo'] mt-6 flex items-center gap-2"
               >
                 <CheckCircle size={12} className="text-[#4ade80]" />
-                Free download — Android 7.0 and above
+                Free download — Android 7.0+ and iOS 15+
               </motion.p>
             </div>
 
@@ -150,7 +152,9 @@ export default function DownloadPage() {
                     src={PLAY_STORE_QR}
                     alt="Scan QR to download NEXRYDE on Google Play"
                     data-testid="playstore-qr-image"
-                    className="w-full max-w-[220px] rounded-lg"
+                    width="220"
+                    height="220"
+                    className="w-full max-w-[220px] aspect-square rounded-lg"
                   />
                 </div>
                 <p className="text-center text-xs text-gray-400 font-['Chivo'] mt-4 leading-relaxed">

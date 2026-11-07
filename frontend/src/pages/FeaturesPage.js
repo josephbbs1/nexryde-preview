@@ -1,9 +1,9 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Sparkles, CheckCircle } from "lucide-react";
+import { ArrowRight, Sparkles, CheckCircle, Apple } from "lucide-react";
 import { RevealSection, SectionLabel, ParticleBackground } from "../components/UIHelpers";
 import { TIERS, ONBOARDING, FEATURE_COUNTS } from "../data/features";
-import { PLAY_STORE_URL } from "../config/appLinks";
+import { PLAY_STORE_URL, APP_STORE_URL } from "../config/appLinks";
 
 export default function FeaturesPage() {
   const [activeTier, setActiveTier] = useState("all");
@@ -283,18 +283,30 @@ export default function FeaturesPage() {
               {FEATURE_COUNTS.total} features. One app. Your Nigeria.
             </h2>
             <p className="text-gray-300 font-['Chivo'] mb-8">
-              Available nationwide on Google Play — iOS coming soon.
+              Available nationwide on Google Play and the App Store.
             </p>
-            <a
-              href={PLAY_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="features-playstore-btn"
-              className="inline-flex items-center gap-3 bg-[#4ade80] hover:bg-[#22c55e] text-[#0a0e1a] font-black font-['Unbounded'] text-sm py-4 px-10 rounded-full transition-all duration-300 hover:shadow-[0_0_40px_rgba(74,222,128,0.6)] active:scale-95"
-            >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.65.17.96 0L16.5 16.5 12.5 12.5 3.18 23.76z"/><path d="M20.84 10.19a1.5 1.5 0 000-2.38L17.5 5.92l-4.5 4.5 4.5 4.5 3.34-1.89c.32-.18.5-.52.5-.84z"/><path d="M2.48.24a1.5 1.5 0 00-.48 1.14v21.24c0 .44.17.84.48 1.14L12.5 13.5 2.48.24z"/><path d="M3.18.24L12.5 9.5l4-4L4.14.07a1 1 0 00-.96.17z"/></svg>
-              Download on Play Store
-            </a>
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="features-playstore-btn"
+                className="inline-flex items-center gap-3 bg-[#4ade80] hover:bg-[#22c55e] text-[#0a0e1a] font-black font-['Unbounded'] text-sm py-4 px-10 rounded-full transition-all duration-300 hover:shadow-[0_0_40px_rgba(74,222,128,0.6)] active:scale-95"
+              >
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.65.17.96 0L16.5 16.5 12.5 12.5 3.18 23.76z"/><path d="M20.84 10.19a1.5 1.5 0 000-2.38L17.5 5.92l-4.5 4.5 4.5 4.5 3.34-1.89c.32-.18.5-.52.5-.84z"/><path d="M2.48.24a1.5 1.5 0 00-.48 1.14v21.24c0 .44.17.84.48 1.14L12.5 13.5 2.48.24z"/><path d="M3.18.24L12.5 9.5l4-4L4.14.07a1 1 0 00-.96.17z"/></svg>
+                Download on Play Store
+              </a>
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="features-appstore-btn"
+                className="inline-flex items-center gap-3 bg-transparent border border-white/20 hover:border-[#4ade80] text-white font-black font-['Unbounded'] text-sm py-4 px-10 rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(74,222,128,0.3)] active:scale-95"
+              >
+                <Apple size={18} />
+                Download on App Store
+              </a>
+            </div>
           </RevealSection>
         </div>
       </section>
