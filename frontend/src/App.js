@@ -11,6 +11,7 @@ import SafetyPage from "./pages/SafetyPage";
 import DownloadPage from "./pages/DownloadPage";
 import ContactPage from "./pages/ContactPage";
 import SmartAppRedirect from "./pages/SmartAppRedirect";
+import ReferralRedirect from "./pages/ReferralRedirect";
 import FeaturesPage from "./pages/FeaturesPage";
 import BlogListPage from "./pages/BlogListPage";
 import BlogPostPage from "./pages/BlogPostPage";
@@ -38,9 +39,10 @@ function ScrollToTop() {
 function AppLayout() {
   useBadgeRemover();
   const { pathname } = useLocation();
-  // Home page ("/") and the splash screen ("/app") ship their own standalone
-  // header/footer, so the shared site Navbar/Footer are hidden on those routes.
-  const hideSharedChrome = pathname === "/app" || pathname === "/";
+  // Home page ("/"), the splash screen ("/app"), and driver invite links
+  // ("/r/:code") ship their own standalone (or no) header/footer, so the
+  // shared site Navbar/Footer are hidden on those routes.
+  const hideSharedChrome = pathname === "/app" || pathname === "/" || pathname.startsWith("/r/");
 
   return (
     <div className="App min-h-screen bg-[#0a0e1a]">
@@ -58,6 +60,7 @@ function AppLayout() {
           <Route path="/blog" element={<BlogListPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/app" element={<SmartAppRedirect />} />
+          <Route path="/r/:code" element={<ReferralRedirect />} />
         </Routes>
       </main>
       {!hideSharedChrome && <Footer />}
