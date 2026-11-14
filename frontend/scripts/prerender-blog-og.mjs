@@ -534,16 +534,13 @@ function renderPost(post) {
       if (href.indexOf('play.google.com') !== -1) {
         if (href.indexOf('referrer=') === -1) a.setAttribute('href', window.nexrydeStoreUrl('android'));
         send('store_click', { store: 'android' });
-        if (window.fbq) {
-          window.fbq('trackCustom', 'StoreClick', { store: 'android', utm_campaign: tags.utm_campaign || '' });
-          window.fbq('track', 'Lead', { content_name: 'Google Play' });
-        }
+        // A store tap is not a completed signup. StoreClick is the only Meta event fired here.
+        // CompleteRegistration is never fired from a tap; it must only ever come from the
+        // app/backend confirming a real account was created.
+        if (window.fbq) window.fbq('trackCustom', 'StoreClick', { store: 'android', utm_campaign: tags.utm_campaign || '' });
       } else if (href.indexOf('apps.apple.com') !== -1) {
         send('store_click', { store: 'ios' });
-        if (window.fbq) {
-          window.fbq('trackCustom', 'StoreClick', { store: 'ios', utm_campaign: tags.utm_campaign || '' });
-          window.fbq('track', 'Lead', { content_name: 'App Store' });
-        }
+        if (window.fbq) window.fbq('trackCustom', 'StoreClick', { store: 'ios', utm_campaign: tags.utm_campaign || '' });
       }
     }, true);
   })();
