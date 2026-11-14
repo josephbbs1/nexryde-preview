@@ -1,0 +1,25 @@
+{
+  "summary": "Narrow regression for Meta Pixel 'Lead' removal from store taps. Source grep: 0 fbq Lead calls and 0 fbq CompleteRegistration calls in public/index.html, prerender-blog-og.mjs, static blog index.html and src/** (only explanatory comments mention them). Git history (git log -S) shows 'Lead' only ever existed in the store-click handlers of those 3 files (never in ContactPage/DownloadPage/waitlist), and CompleteRegistration never existed as an fbq call (only appears in comments added in the last 2 commits). FINDING: at test start the preview frontend dev server was still SERVING the OLD index.html (with both Lead calls) even though the file on disk was edited — CRA dev server did not re-template public/index.html. After `supervisorctl restart frontend` the served page is correct. Browser test (390x844, UTM URL #drive): Play click -> exactly 1 fbq call ['trackCustom','StoreClick',{store:'android',utm_campaign:...}], App Store click -> exactly 1 ['trackCustom','StoreClick',{store:'ios',...}], no Lead/CompleteRegistration; first-party store_click sendBeacon fires with store android/ios and full UTMs. Play href referrer decodes to utm_source/medium/campaign/content/term + nx_vid; App Store href = https://apps.apple.com/app/id6766440778?pt=128351096&ct=nexryde_driver_lagos_120251029169820507&mt=8. /api/app: iPhone 302 App Store (pt/ct/mt), Android 302 Play with referrer, desktop 302 /download. Visual: drive-section buttons render unchanged. 35/35 pytest pass.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Preview serving of public/index.html", "issue": "Dev server served stale index.html (still firing Lead) after the on-disk edit; fixed by restarting frontend. Not a code bug, but production must be redeployed for the change to reach nexrydeapp.com.", "affected_selectors": []}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_iter12_lead_removal.py", "/app/backend/tests/test_iter11_offer_tracking.py", "/app/test_reports/pytest/pytest_results_iter12.xml"],
+  "action_items": [
+    "Redeploy production so nexrydeapp.com picks up the Lead-free index.html (preview needed a frontend restart before it served the new file; edits to public/index.html are not hot-reloaded reliably)."
+  ],
+  "critical_code_review_comments": [
+    "Handler change is clean and minimal; StoreClick fires once per tap, send('store_click') and href decoration untouched.",
+    "Comments in the shipped HTML mention 'Lead'/'CompleteRegistration' — harmless, but the old iter11 test asserted the literal string 'CompleteRegistration' absent; updated it to check fbq calls only."
+  ],
+  "updated_files": ["/app/backend/tests/test_iter12_lead_removal.py", "/app/backend/tests/test_iter11_offer_tracking.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Store-button testids: home-{hero|ride-cta|drive-cta|final}-{google|apple}-btn. Spy fbq by wrapping window.fbq after load (handler reads window.fbq at click time); spy navigator.sendBeacon for store_click. If served HTML differs from disk, restart frontend. test_iter12_lead_removal.py checks served HTML too."
+}

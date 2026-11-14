@@ -80,7 +80,8 @@ def test_pixel_and_events(which, request):
     assert len(re.findall(r"fbq\(\s*'init'", html)) == 1
     assert len(re.findall(r"fbq\(\s*'track'\s*,\s*'PageView'", html)) == 1
     assert html.count("'StoreClick'") == 2
-    assert "CompleteRegistration" not in html and "'Purchase'" not in html
+    # iter12: comments may mention CompleteRegistration; assert no fbq call fires it
+    assert not re.search(r"fbq\([^)]*CompleteRegistration", html) and "'Purchase'" not in html
     assert "apple-store" not in html
     assert "https://apps.apple.com/app/id6766440778" in html
     assert "store_click" in html
