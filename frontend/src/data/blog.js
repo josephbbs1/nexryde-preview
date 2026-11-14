@@ -9,7 +9,7 @@ export const BLOG_POSTS = [
     title:
       "NEXRYDE Officially Launches in Nigeria — The Driver-First Ride-Hailing Revolution Has Arrived",
     excerpt:
-      "After years of drivers being squeezed by commissions and riders dealing with surge prices, a new Nigerian-built ride-hailing app is here. NEXRYDE launched on May 1st, 2026 with 0% commission, 20 free trips for new drivers, and 62 features — including 12 safety tools. Here's why NEXRYDE is the biggest shake-up Nigerian mobility has ever seen.",
+      "After years of drivers being squeezed by commissions and riders dealing with surge prices, a new Nigerian-built ride-hailing app is here. NEXRYDE launched on May 1st, 2026 with 0% commission, 30 free trips for new drivers, and 62 features — including 12 safety tools. Here's why NEXRYDE is the biggest shake-up Nigerian mobility has ever seen.",
     heroImage: "/blog/nexryde-launch/hero.jpg",
     heroAlt:
       "Nigerian NEXRYDE driver standing next to his car in Lagos at golden hour — the official launch of NEXRYDE ride-hailing app on May 1, 2026",
@@ -33,7 +33,7 @@ export const BLOG_POSTS = [
       title:
         "NEXRYDE Launches May 1, 2026 — Nigeria's #1 Driver-First Ride-Hailing App",
       description:
-        "NEXRYDE is officially live in Nigeria from May 1, 2026. 0% commission for drivers, 20 free trips for new drivers, 12 safety features, and 62 total features. Why NEXRYDE is better than Bolt, Uber, inDrive & Rida for Nigerian drivers and riders.",
+        "NEXRYDE is officially live in Nigeria from May 1, 2026. 0% commission for drivers, 30 free trips for new drivers, 12 safety features, and 62 total features. Why NEXRYDE is better than Bolt, Uber, inDrive & Rida for Nigerian drivers and riders.",
       keywords: [
         "NEXRYDE",
         "NEXRYDE launch",
@@ -43,7 +43,7 @@ export const BLOG_POSTS = [
         "best ride-hailing app Nigeria 2026",
         "driver-first ride app Nigeria",
         "0% commission ride app Nigeria",
-        "20 free trips NEXRYDE",
+        "30 free trips NEXRYDE",
         "Bolt alternative Nigeria",
         "Uber alternative Nigeria",
         "inDrive alternative Nigeria",
@@ -115,8 +115,8 @@ export const BLOG_POSTS = [
       {
         type: "ol",
         items: [
-          "<strong>20 Free Trips for New Drivers.</strong> Every verified new driver gets their first 20 trips completely commission-free — keep ₦30,000 to ₦50,000+ in your first week. Didn't hit 20 trips? We automatically extend the trial by 7 more days. You pay the platform only after you've already started earning.",
-          "<strong>0% Commission, Always.</strong> After the free trial, drivers pay a simple flat monthly subscription and keep every naira of every fare. That's it.",
+          "<strong>30 Free Trips for New Drivers.</strong> Every verified new driver completes their first 30 trips with no subscription fee — keep ₦30,000 to ₦50,000+ in your first week. You pay the platform only after you've already started earning.",
+          "<strong>0% Commission, Always.</strong> After the free trial, drivers pay a flat ₦18,000 a month (or ₦5,000 a week) and keep every naira of every fare. That's it.",
           "<strong>Salary Mode.</strong> Hit your daily target and NEXRYDE guarantees a minimum daily income — something no other Nigerian ride app offers.",
           "<strong>Anti-Surge Protection.</strong> Prices are automatically capped during peak hours so riders don't get fleeced and drivers don't get blamed.",
           "<strong>Earnings Vault.</strong> A secure in-app savings account where drivers can park earnings, earn monthly interest, and send money to other users instantly.",
@@ -180,15 +180,15 @@ export const BLOG_POSTS = [
       },
       {
         type: "p",
-        text: "Bolt and Uber charge 15–25% per ride. inDrive positions itself as lower-commission but still takes a cut. Rida varies. NEXRYDE charges <strong>0% per trip — forever</strong>. Drivers pay a flat monthly subscription instead, and that's only after their 20 free trips.",
+        text: "Bolt and Uber charge 15–25% per ride. inDrive positions itself as lower-commission but still takes a cut. Rida varies. NEXRYDE charges <strong>0% per trip — forever</strong>. Drivers pay a flat monthly subscription instead, and that's only after their 30 free trips.",
       },
       {
         type: "h3",
-        text: "2. Onboarding: NEXRYDE's 20 Free Trips vs. Nothing",
+        text: "2. Onboarding: NEXRYDE's 30 Free Trips vs. Nothing",
       },
       {
         type: "p",
-        text: "None of the major platforms offer a meaningful free trial. NEXRYDE lets new drivers complete 20 trips, 100% commission-free, before a single naira is ever charged. New drivers make real money from day one without any financial risk.",
+        text: "None of the major platforms offer a meaningful free trial. NEXRYDE lets new drivers complete 30 trips with no subscription fee, before a single naira of subscription cost is ever charged. New drivers make real money from day one without any financial risk.",
       },
       {
         type: "h3",
@@ -266,7 +266,7 @@ export const BLOG_POSTS = [
           "<strong>Sign up</strong> with your email and phone number.",
           "<strong>For drivers</strong>: submit your driver's license, vehicle documents, and a quick background check. Verification usually takes 24–48 hours.",
           "<strong>For riders</strong>: you're done — book your first ride instantly.",
-          "<strong>Drivers</strong>: complete your 20 free trips, keep every naira, and build your NEXRYDE Score from day one.",
+          "<strong>Drivers</strong>: complete your 30 free trips, keep every naira, and build your NEXRYDE Score from day one.",
         ],
       },
       {
@@ -301,15 +301,15 @@ export const BLOG_POSTS = [
           },
           {
             q: "How much commission does NEXRYDE take from drivers?",
-            a: "Zero. NEXRYDE charges 0% per-trip commission. Drivers keep 100% of every fare. After the 20-free-trip onboarding period, drivers pay a simple flat monthly subscription — no per-trip cuts, ever.",
+            a: "Zero. NEXRYDE charges 0% per-trip commission. Drivers keep 100% of every fare. After the 30-free-trip onboarding period, drivers pay a flat ₦18,000 a month (or ₦5,000 a week) — no per-trip cuts, ever.",
           },
           {
-            q: "What are the 20 Free Trips for new drivers?",
-            a: "Every verified new NEXRYDE driver gets their first 20 trips completely commission-free. You keep every naira. If you don't complete 20 trips in the initial period, you automatically get a 7-day extension. Drivers only start paying the platform after completing the free trial.",
+            q: "What are the 30 Free Trips for new drivers?",
+            a: "Every verified new NEXRYDE driver completes their first 30 trips with no subscription fee. You keep every naira. Drivers only start paying the ₦18,000/month (or ₦5,000/week) subscription after completing the free trial.",
           },
           {
             q: "Is NEXRYDE better than Bolt, Uber, inDrive, or Rida?",
-            a: "For drivers, yes — NEXRYDE has 0% commission vs. 15–25% on Bolt/Uber, 20 free trips for new drivers, Salary Mode, Anti-Surge Protection, Earnings Vault, and Black Shield legal protection. For riders, NEXRYDE offers Set-Your-Fare, Anti-Surge, Voice Booking, and 12 safety features — more than any competitor.",
+            a: "For drivers, yes — NEXRYDE has 0% commission vs. 15–25% on Bolt/Uber, 30 free trips for new drivers, Salary Mode, Anti-Surge Protection, Earnings Vault, and Black Shield legal protection. For riders, NEXRYDE offers Set-Your-Fare, Anti-Surge, Voice Booking, and 12 safety features — more than any competitor.",
           },
           {
             q: "Is NEXRYDE available in Lagos, Abuja, Port Harcourt, Kano?",

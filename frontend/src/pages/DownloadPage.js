@@ -261,7 +261,7 @@ export default function DownloadPage() {
                 color: "#4ade80",
                 items: [
                   "Keep 100% of all trip earnings",
-                  "20 free trips for new drivers (7-day extension available)",
+                  "30 free trips for new drivers, then ₦18,000/month (0% commission)",
                   "Anti-Surge Protection & Salary Mode",
                   "Earnings Vault — secure savings with interest",
                   "Live demand heatmap",

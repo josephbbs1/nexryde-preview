@@ -82,7 +82,7 @@ async def health():
 # ----- Smart App Redirect (ASO deep-link) -----
 PLAY_STORE_BASE = "https://play.google.com/store/apps/details"
 PLAY_STORE_PACKAGE = "com.nexryde.app"
-APP_STORE_BASE = "https://apps.apple.com/app/apple-store/id6766440778"
+APP_STORE_BASE = "https://apps.apple.com/app/id6766440778"
 APP_STORE_PT = "128351096"
 UTM_KEYS = ("utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content")
 
@@ -112,6 +112,11 @@ def _frontend_origin(request: Request) -> str:
 async def smart_app_redirect(request: Request):
     qp = dict(request.query_params)
     utms = {k: qp[k] for k in UTM_KEYS if k in qp and qp[k]}
+    # Meta's extra ad macros (placement, site_source) are not part of the 5
+    # standard UTM fields and are not forwarded to the Play Store referrer or
+    # the App Store ct param, but they are kept in our own click log so this
+    # source stays available for reporting.
+    extra_ad_params = {k: qp[k] for k in ("placement", "site_source") if k in qp and qp[k]}
 
     ua = request.headers.get("user-agent", "")
     platform = _detect_platform(ua)
@@ -122,6 +127,7 @@ async def smart_app_redirect(request: Request):
             "platform": platform,
             "user_agent": ua[:500],
             "utms": utms,
+            "extra_ad_params": extra_ad_params,
             "referrer": request.headers.get("referer", ""),
             "ip": request.client.host if request.client else None,
             "created_at": datetime.now(timezone.utc).isoformat(),

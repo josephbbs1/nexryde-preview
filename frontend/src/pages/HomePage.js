@@ -36,7 +36,7 @@ const riderSteps = [
 const driveFacts = [
   { k: "0%", v: <>Commission on every trip you drive. <b>The whole fare is yours.</b></> },
   { k: naira(5000), v: <>A week, or <b>{naira(18000)} a month</b>. Pick the plan that suits you. Fifty trips or five hundred, your price stays the same.</> },
-  { k: "30 days", v: <>Free driving to start. <b>A day only counts when you drive</b>, so you see the app work before you pay.</> },
+  { k: "30 trips", v: <>Subscription-free to start. <b>Free until you complete 30 trips</b>, so you see the app work before you pay.</> },
 ];
 
 const driveGroups = [
@@ -66,7 +66,7 @@ const driveGroups = [
 const driveSteps = [
   { title: "Download Nexryde", desc: "Free on Google Play and the App Store." },
   { title: "Register and get verified", desc: "Add your licence, vehicle papers and NIN. You only do this once." },
-  { title: "Go online and start earning", desc: "Your first 30 driving days are free. Drive, count your money, then decide." },
+  { title: "Go online and start earning", desc: "Your first 30 trips are subscription-free. Drive, count your money, then decide." },
 ];
 
 const needsList = [
@@ -88,11 +88,11 @@ const riderFaqs = [
 ];
 
 const driverFaqs = [
-  { q: "How much does Nexryde cost?", a: <><b>{naira(5000)} a week or {naira(18000)} a month.</b> You choose the plan that suits you, and the monthly plan works out cheaper. There is no commission on any trip. Your first 30 driving days are free, and a day only counts when you drive.</>, open: true },
+  { q: "How much does Nexryde cost?", a: <><b>{naira(5000)} a week or {naira(18000)} a month.</b> You choose the plan that suits you, and the monthly plan works out cheaper. There is no commission on any trip. Your first 30 trips are subscription-free, so you drive and earn before you pay anything.</>, open: true },
   { q: "How do I get paid?", a: "The rider pays you directly at the end of every trip, in cash or by bank transfer. Nexryde never holds your money, so there is nothing to withdraw and nothing to wait for." },
   { q: "Can I still drive on other apps?", a: "Yes. Nexryde does not lock you in. You can keep other apps while you build up your passengers on Nexryde." },
   { q: "What if a rider refuses to pay?", a: "Report it in the app through Nexryde Shield. Our team reviews every report and acts on the rider's account." },
-  { q: "How do I pay the subscription?", a: "Inside the app, by card or bank transfer, weekly or monthly. You only start paying after your 30 free driving days are used." },
+  { q: "How do I pay the subscription?", a: "Inside the app, by card or bank transfer, weekly or monthly. You only start paying after your first 30 trips are used." },
 ];
 
 const rateOptions = [0.10, 0.20, 0.25, 0.30];
@@ -141,6 +141,39 @@ export default function HomePage() {
     });
     targets.forEach((t) => io.observe(t));
     return () => io.disconnect();
+  }, []);
+
+  // Direct ad links land on https://nexrydeapp.com/#ride or /#drive. The browser's
+  // native anchor-jump can miss because the target <section> isn't painted yet on first
+  // load in this client-rendered app, so we scroll to it ourselves once the DOM has
+  // committed, offset for the sticky header. A second, bounded correction runs once all
+  // page fonts have finished loading (document.fonts.ready), since a late web-font swap
+  // can reflow text and shift section positions — this is not a timer or a polling loop,
+  // it is a one-time promise the browser resolves itself. This also covers in-page
+  // navigation between hashes and the browser Back/Forward buttons; it never touches the
+  // query string.
+  useEffect(() => {
+    let cancelled = false;
+    function scrollToHash(hash) {
+      if (cancelled) return;
+      const id = (hash || "").replace(/^#/, "");
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      const header = document.querySelector(".nx-home .top");
+      const headerHeight = header ? header.getBoundingClientRect().height : 0;
+      const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+      window.scrollTo({ top: Math.max(top, 0), behavior: "auto" });
+    }
+    function run() { scrollToHash(window.location.hash); }
+    const raf = requestAnimationFrame(run);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    window.addEventListener("hashchange", run);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      window.removeEventListener("hashchange", run);
+    };
   }, []);
 
   const keepOld = gross * (1 - rate);
@@ -196,7 +229,7 @@ export default function HomePage() {
                 <div>
                   <p className="deal-k">Drivers</p>
                   <p className="deal-v">0% commission</p>
-                  <p className="deal-s">Keep 100% of every fare. First 30 driving days free</p>
+                  <p className="deal-s">Keep 100% of every fare. First 30 trips subscription-free</p>
                 </div>
               </div>
               <div className="paths">
@@ -206,7 +239,7 @@ export default function HomePage() {
                 </a>
                 <a className="path" href="#drive" data-testid="home-path-drive">
                   <span className="path-k">I want to drive <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><ArrowIcon /></svg></span>
-                  <span className="path-v">0% commission and your first 30 driving days free</span>
+                  <span className="path-v">0% commission and your first 30 trips subscription-free</span>
                 </a>
               </div>
             </div>
@@ -431,7 +464,7 @@ export default function HomePage() {
               <div className="stores">
                 <StoreButtons isIOS={isIOS} testPrefix="home-drive-cta" />
               </div>
-              <p>Start your 30 free driving days.</p>
+              <p>Start your 30 subscription-free trips.</p>
             </div>
           </div>
         </section>
@@ -501,7 +534,7 @@ export default function HomePage() {
               </div>
               <div className="duo">
                 <div><b>Riding?</b><span>Up to 50% off every trip for a year, plus a pickup code, police contact and drivers you trust.</span></div>
-                <div><b>Driving?</b><span>0% commission, so you keep 100% of every fare. Your first 30 driving days are free.</span></div>
+                <div><b>Driving?</b><span>0% commission, so you keep 100% of every fare. Your first 30 trips are subscription-free.</span></div>
               </div>
             </div>
           </div>

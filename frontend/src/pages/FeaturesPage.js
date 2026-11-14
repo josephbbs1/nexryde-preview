@@ -35,7 +35,7 @@ export default function FeaturesPage() {
               {FEATURE_COUNTS.total} carefully-built features across{" "}
               <strong className="text-white">{TIERS.length} tiers</strong> —
               from ride booking to a full in-app bank, plus {" "}
-              <strong className="text-[#4ade80]">20 Free Trips</strong> for every new driver.
+              <strong className="text-[#4ade80]">30 Free Trips</strong> for every new driver.
             </p>
           </RevealSection>
 
@@ -77,7 +77,7 @@ export default function FeaturesPage() {
         </div>
       </section>
 
-      {/* 20 Free Trips banner */}
+      {/* 30 Free Trips banner */}
       <section className="relative py-12 sm:py-20 bg-[#060a14] border-y border-[#4ade80]/20 overflow-hidden" data-testid="free-trips-banner">
         <div className="absolute inset-0 neon-grid opacity-40" />
         <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 rounded-full bg-[#4ade80]/8 blur-[120px] pointer-events-none" />
@@ -90,14 +90,13 @@ export default function FeaturesPage() {
               </span>
               <h2 className="font-['Unbounded'] font-black text-3xl sm:text-4xl lg:text-5xl text-white leading-tight mb-5">
                 <span className="text-[#4ade80]" style={{ textShadow: "0 0 28px rgba(74,222,128,0.6)" }}>
-                  20 Free Trips.
+                  30 Free Trips.
                 </span>
                 <br />
                 Zero Commission.
               </h2>
               <p className="text-gray-300 font-['Chivo'] text-base sm:text-lg mb-6 leading-relaxed">
-                {ONBOARDING.tagline} New drivers complete their first 20 trips 100% commission-free.
-                Didn't finish them? Get an automatic 7-day extension.
+                {ONBOARDING.tagline} After that, pay a flat ₦18,000 a month (or ₦5,000 a week), still 0% commission.
               </p>
               <ul className="space-y-3 mb-6">
                 {ONBOARDING.highlights.map((h, i) => (

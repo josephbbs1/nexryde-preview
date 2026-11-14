@@ -62,8 +62,8 @@ const driverSteps = [
   {
     step: "03",
     icon: CheckCircle,
-    title: "Get 20 Free Trips",
-    desc: "After verification, complete your first 20 trips 100% commission-free — keep every naira. Didn't finish in time? You get an automatic 7-day extension. No upfront payment required, ever.",
+    title: "Get 30 Free Trips",
+    desc: "After verification, complete your first 30 trips with no subscription fee — keep every naira. After that, pay a flat ₦18,000 a month (or ₦5,000 a week), still 0% commission. No upfront payment required, ever.",
   },
   {
     step: "04",

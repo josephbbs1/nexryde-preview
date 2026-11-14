@@ -3,7 +3,7 @@ export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.nexryde.app";
 
 // iOS App Store — now live.
-export const APP_STORE_URL = "https://apps.apple.com/app/apple-store/id6766440778";
+export const APP_STORE_URL = "https://apps.apple.com/app/id6766440778";
 export const APP_STORE_COMING_SOON = false;
 
 // Ad-tagged referrer links built by the inline tracking script in

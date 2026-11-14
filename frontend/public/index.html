@@ -13,7 +13,7 @@
         <!-- Open Graph / Social -->
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Nexryde: your ride, your money" />
-        <meta property="og:description" content="Riders get 25% to 50% off every trip for a full year. Drivers pay 0% commission and get their first 30 driving days free." />
+        <meta property="og:description" content="Riders get 25% to 50% off every trip for a full year. Drivers pay 0% commission and get their first 30 trips subscription-free." />
         <meta property="og:image" content="https://nexrydeapp.com/promo/nexryde-launch-banner-wide.jpg" />
         <meta property="og:image:alt" content="Nexryde — your ride, your money" />
         <meta property="og:image:width" content="1600" />
@@ -25,7 +25,7 @@
         <!-- Twitter Card -->
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Nexryde: your ride, your money" />
-        <meta name="twitter:description" content="Riders get 25% to 50% off every trip for a full year. Drivers pay 0% commission and get their first 30 driving days free." />
+        <meta name="twitter:description" content="Riders get 25% to 50% off every trip for a full year. Drivers pay 0% commission and get their first 30 trips subscription-free." />
         <meta name="twitter:image" content="https://nexrydeapp.com/promo/nexryde-launch-banner-wide.jpg" />
 
         <!-- Favicon & App Icons -->
@@ -165,22 +165,43 @@
         (function () {
           var API = 'https://nexryde-ui.emergent.host/api/marketing/landing-event';
           var PLAY = 'https://play.google.com/store/apps/details?id=com.nexryde.app';
-          var IOS = 'https://apps.apple.com/app/apple-store/id6766440778';
+          var IOS = 'https://apps.apple.com/app/id6766440778';
+          // The 5 standard UTM fields. Campaign ID lives inside utm_campaign, ad ID inside
+          // utm_content, ad-set ID inside utm_term — we do not rely on utm_id.
           var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+          // Extra Meta ad macros kept for first-party reporting only. They are not added to
+          // the Play Store `referrer` or the App Store `ct` param so the already-live app's
+          // existing referrer-parsing contract is untouched.
+          var EXTRA_KEYS = ['placement', 'site_source'];
           function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
           function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
           var vid = get('nx_vid');
           if (!vid) { vid = 'v_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); put('nx_vid', vid); }
           var q = new URLSearchParams(location.search);
-          var tags = {};
-          KEYS.forEach(function (k) { var v = q.get(k); if (v) tags[k] = v.slice(0, 100); });
+          var urlTags = {};
+          KEYS.concat(EXTRA_KEYS).forEach(function (k) { var v = q.get(k); if (v) urlTags[k] = v.slice(0, 100); });
           var fbclid = !!q.get('fbclid');
-          if (fbclid && !tags.utm_source) tags.utm_source = 'facebook';
-          if (Object.keys(tags).length) { put('nx_tags', JSON.stringify({ t: tags, at: Date.now() })); }
-          else { try { var s = JSON.parse(get('nx_tags') || 'null'); if (s && Date.now() - s.at < 7 * 864e5) tags = s.t; } catch (e) {} }
+          if (fbclid && !urlTags.utm_source) urlTags.utm_source = 'facebook';
+          var stored = null;
+          try { var s0 = JSON.parse(get('nx_tags') || 'null'); if (s0 && Date.now() - s0.at < 7 * 864e5) stored = s0.t; } catch (e) {}
+          // Attribution rule: a visit carrying utm_campaign is a genuine tagged ad click and
+          // always becomes the current record (last-campaign-click wins). Otherwise we keep a
+          // valid, unexpired stored record intact rather than letting a weaker or untagged
+          // later visit (e.g. a bare fbclid with no campaign) blank it out. A weak signal only
+          // seeds a fresh record when there is nothing stored yet to protect.
+          var tags = {};
+          if (urlTags.utm_campaign) {
+            tags = urlTags;
+            put('nx_tags', JSON.stringify({ t: tags, at: Date.now() }));
+          } else if (stored) {
+            tags = stored;
+          } else if (Object.keys(urlTags).length) {
+            tags = urlTags;
+            put('nx_tags', JSON.stringify({ t: tags, at: Date.now() }));
+          }
           function send(event, extra) {
             var body = { event: event, vid: vid, path: location.pathname, ref: document.referrer || '', fbclid: fbclid };
-            KEYS.forEach(function (k) { if (tags[k]) body[k] = tags[k]; });
+            KEYS.concat(EXTRA_KEYS).forEach(function (k) { if (tags[k]) body[k] = tags[k]; });
             for (var k in extra) body[k] = extra[k];
             var data = JSON.stringify(body);
             try { if (navigator.sendBeacon && navigator.sendBeacon(API, new Blob([data], { type: 'text/plain' }))) return; } catch (e) {}
@@ -220,10 +241,19 @@
             if (href.indexOf('play.google.com') !== -1) {
               if (href.indexOf('referrer=') === -1) a.setAttribute('href', window.nexrydeStoreUrl('android'));
               send('store_click', { store: 'android' });
-              if (window.fbq) window.fbq('track', 'Lead', { content_name: 'Google Play' });
+              // A store tap is not a completed signup. StoreClick is the honest custom event;
+              // Lead is kept alongside it only so any existing campaign reporting/optimization
+              // that already depends on Lead does not lose data — both are store-click activity.
+              if (window.fbq) {
+                window.fbq('trackCustom', 'StoreClick', { store: 'android', utm_campaign: tags.utm_campaign || '' });
+                window.fbq('track', 'Lead', { content_name: 'Google Play' });
+              }
             } else if (href.indexOf('apps.apple.com') !== -1) {
               send('store_click', { store: 'ios' });
-              if (window.fbq) window.fbq('track', 'Lead', { content_name: 'App Store' });
+              if (window.fbq) {
+                window.fbq('trackCustom', 'StoreClick', { store: 'ios', utm_campaign: tags.utm_campaign || '' });
+                window.fbq('track', 'Lead', { content_name: 'App Store' });
+              }
             }
           }, true);
         })();

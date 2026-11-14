@@ -52,7 +52,7 @@ export default function AboutPage() {
                     { value: "100%", label: "Driver Earnings", color: "#4ade80" },
                     { value: "0%", label: "Commission", color: "#4ade80" },
                     { value: "All", label: "Nigerian Cities", color: "#3b82f6" },
-                    { value: "20", label: "Free Trips", color: "#3b82f6" },
+                    { value: "30", label: "Free Trips", color: "#3b82f6" },
                   ].map((s, i) => (
                     <motion.div
                       key={i}

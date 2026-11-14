@@ -1,4 +1,4 @@
-// NEXRYDE — Canonical feature catalog (62 features in 9 tiers + 20 Free Trips onboarding)
+// NEXRYDE — Canonical feature catalog (62 features in 9 tiers + 30 Free Trips onboarding)
 // Single source of truth. Update features here, the site auto-reflects.
 import {
   Car, Navigation, Clock, Route, WifiOff, History, Star,
@@ -170,33 +170,27 @@ export const TIERS = [
 
 export const ONBOARDING = {
   id: "onboarding",
-  label: "20 Free Trips",
-  tagline: "Earn Real Money. Zero Risk. Zero Commission.",
+  label: "30 Free Trips",
+  tagline: "Your First 30 Trips Are Subscription-Free.",
   icon: Rocket,
   color: "#4ade80",
   highlights: [
-    "Complete 20 trips — keep 100% of everything you earn",
+    "Complete your first 30 trips with no subscription fee — keep every naira you earn",
     "No upfront payment required — start driving the day you're verified",
-    "Earn ₦30,000 – ₦50,000+ during your trial period",
+    "0% commission on every trip, always",
     "Full access to all 62 features from day one",
-    "Didn't hit 20 trips? Get an automatic 7-day extension",
-    "Drive with confidence before any commission ever kicks in",
+    "After your trial, pay a flat ₦18,000 a month (or ₦5,000 a week) — still 0% commission",
   ],
   phases: [
     {
       step: "Phase 1",
-      title: "20 Free Trips",
-      desc: "Complete up to 20 trips, 100% commission-free. Full feature access. Earn real money while you test NEXRYDE.",
+      title: "30 Free Trips",
+      desc: "Complete your first 30 trips with no subscription fee. Full feature access. Earn real money while you try NEXRYDE.",
     },
     {
       step: "Phase 2",
-      title: "Trial Review",
-      desc: "Completed 20 trips? Commission remains 0% — you simply continue. Didn't hit 20? Automatic 7-day extension.",
-    },
-    {
-      step: "Phase 3",
-      title: "7-Day Extension",
-      desc: "Still 100% commission-free. Full features. Finish your remaining free trips, then keep earning.",
+      title: "After Your Trial",
+      desc: "Pay a flat ₦18,000 a month (or ₦5,000 a week). Still 0% commission — you keep 100% of every fare.",
     },
   ],
 };
