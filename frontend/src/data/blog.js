@@ -116,7 +116,7 @@ export const BLOG_POSTS = [
         type: "ol",
         items: [
           "<strong>30 Free Trips for New Drivers.</strong> Every verified new driver completes their first 30 trips with no subscription fee — keep ₦30,000 to ₦50,000+ in your first week. You pay the platform only after you've already started earning.",
-          "<strong>0% Commission, Always.</strong> After the free trial, drivers pay a flat ₦18,000 a month (or ₦5,000 a week) and keep every naira of every fare. That's it.",
+          "<strong>0% Commission, Always.</strong> After your 30 free trips, drivers pay a flat ₦18,000 a month (or ₦5,000 a week) and keep every naira of every fare. That's it.",
           "<strong>Salary Mode.</strong> Hit your daily target and NEXRYDE guarantees a minimum daily income — something no other Nigerian ride app offers.",
           "<strong>Anti-Surge Protection.</strong> Prices are automatically capped during peak hours so riders don't get fleeced and drivers don't get blamed.",
           "<strong>Earnings Vault.</strong> A secure in-app savings account where drivers can park earnings, earn monthly interest, and send money to other users instantly.",
@@ -188,7 +188,7 @@ export const BLOG_POSTS = [
       },
       {
         type: "p",
-        text: "None of the major platforms offer a meaningful free trial. NEXRYDE lets new drivers complete 30 trips with no subscription fee, before a single naira of subscription cost is ever charged. New drivers make real money from day one without any financial risk.",
+        text: "None of the major platforms let new drivers earn risk-free before paying anything. NEXRYDE lets new drivers complete their first 30 trips with no subscription fee, before a single naira of subscription cost is ever charged. New drivers make real money from day one without any financial risk.",
       },
       {
         type: "h3",
@@ -305,7 +305,7 @@ export const BLOG_POSTS = [
           },
           {
             q: "What are the 30 Free Trips for new drivers?",
-            a: "Every verified new NEXRYDE driver completes their first 30 trips with no subscription fee. You keep every naira. Drivers only start paying the ₦18,000/month (or ₦5,000/week) subscription after completing the free trial.",
+            a: "Every verified new NEXRYDE driver completes their first 30 trips with no subscription fee. You keep every naira. Drivers only start paying the ₦18,000/month (or ₦5,000/week) subscription after completing their first 30 trips.",
           },
           {
             q: "Is NEXRYDE better than Bolt, Uber, inDrive, or Rida?",

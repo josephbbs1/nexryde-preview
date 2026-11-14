@@ -34,13 +34,13 @@ def test_android_redirect_with_utms():
 def test_iphone_redirect_app_store_with_campaign():
     r = _get("/api/app?utm_campaign=TEST", IPHONE_UA)
     assert r.status_code == 302
-    assert r.headers["location"] == "https://apps.apple.com/app/apple-store/id6766440778?pt=128351096&ct=TEST&mt=8"
+    assert r.headers["location"] == "https://apps.apple.com/app/id6766440778?pt=128351096&ct=TEST&mt=8"
 
 
 def test_iphone_redirect_default_ct():
     r = _get("/api/app", IPHONE_UA)
     assert r.status_code == 302
-    assert r.headers["location"] == "https://apps.apple.com/app/apple-store/id6766440778?pt=128351096&ct=nexryde&mt=8"
+    assert r.headers["location"] == "https://apps.apple.com/app/id6766440778?pt=128351096&ct=nexryde&mt=8"
 
 
 def test_iphone_redirect_source_fallback_and_sanitize():
@@ -53,7 +53,7 @@ def test_iphone_redirect_source_fallback_and_sanitize():
 def test_ipad_redirect_app_store():
     r = _get("/api/app", IPAD_UA)
     assert r.status_code == 302
-    assert r.headers["location"].startswith("https://apps.apple.com/app/apple-store/id6766440778")
+    assert r.headers["location"].startswith("https://apps.apple.com/app/id6766440778")
 
 
 # Smart redirect - Desktop (regression)
@@ -83,7 +83,7 @@ def test_blog_has_tracking_script(blog_html):
 
 def test_blog_has_both_store_buttons(blog_html):
     assert "play.google.com/store/apps/details?id=com.nexryde.app" in blog_html
-    assert "apple-store/id6766440778" in blog_html
+    assert "apps.apple.com/app/id6766440778" in blog_html
 
 
 def test_blog_no_stale_text(blog_html):
